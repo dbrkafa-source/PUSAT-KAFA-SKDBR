@@ -268,6 +268,7 @@
     .pg>img.bg{position:absolute;inset:0;width:100%;height:100%}
     .pv{position:absolute;display:flex;align-items:flex-end;justify-content:flex-end;overflow:hidden;font-family:'Noto Naskh Arabic','Traditional Arabic',Arial,sans-serif;color:#111;line-height:1.2;padding:0 .5cqw}
     .pv span{display:block;max-width:100%;text-align:right;white-space:pre-line;overflow-wrap:anywhere;unicode-bidi:plaintext}
+    .pv.k{font-family:Arial,'Noto Naskh Arabic','Geeza Pro',Tahoma,sans-serif;font-weight:700;color:#000;line-height:1.15}
     .pv.t{align-items:flex-start}.pv.mid{align-items:center;justify-content:center}.pv.mid span{text-align:center}
     .pft{position:absolute;object-fit:cover}
     .thn{position:absolute;display:flex;align-items:center;justify-content:center;gap:1.2cqw;font:700 3cqw/1 Arial,'Noto Naskh Arabic',sans-serif;color:#0d584a;white-space:nowrap}
@@ -865,7 +866,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         .signup(payload);
     }
     /* Maklumat sistem untuk pengaki (footer). Tukar mengikut keperluan. */
-    const SYS = { versi: '1.4.0', kemaskini: '9 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
+    const SYS = { versi: '1.5.0', kemaskini: '9 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
     let LBL = {};
     const hakcipta = () => {
       const o = SYS.pemilik || (T.cfg && T.cfg.org) || (T.pub && T.pub.org) || '';
@@ -1643,18 +1644,28 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
     const pgHari = (x = {}) => {
       const d = x.d || {}, hr = x.tarikh ? ((T.cfg.hari || [])[(new Date(x.tarikh + 'T12:00:00').getDay() + 6) % 7] || '') : '';
       const blok = (q, o) => {
+        const K = (x, y, w, h, v, cl = '') => pv(x, y, w, h, v, 2.1, 'k ' + cl);
         const Y0 = y => y + o, ob = tiga(q.objektif), ak = tiga(q.aktiviti);
-        return pv(701, Y0(256), 112, 33, q.masa) + pv(701, Y0(292), 112, 33, q.kelas) + pv(701, Y0(328), 112, 33, q.bidang)
-          + pv(262, Y0(256), 348, 33, q.subjek) + pv(262, Y0(292), 366, 33, q.tajuk) + pv(262, Y0(328), 344, 33, q.kecil)
-          + ob.map((t, i) => pv(262, Y0(436 + i * 36), 398, 33, t)).join('') + ak.map((t, i) => pv(262, Y0(616 + i * 36), 398, 33, t)).join('')
-          + pv(51, Y0(292), 200, 104, q.induksi, 1.6, 't') + pv(51, Y0(436), 200, 104, q.bbm, 1.6, 't') + pv(51, Y0(580), 200, 68, q.kemahiran, 1.6, 't') + pv(51, Y0(652), 150, 66, q.refleksi, 1.5, 't');
+        return K(701, Y0(256), 112, 33, q.masa) + K(701, Y0(292), 112, 33, q.kelas) + K(701, Y0(328), 112, 33, q.bidang)
+          + K(262, Y0(256), 348, 33, q.subjek) + K(262, Y0(292), 366, 33, q.tajuk) + K(262, Y0(328), 344, 33, q.kecil)
+          + ob.map((t, i) => K(250, Y0(436 + i * 36), 412, 33, t)).join('') + ak.map((t, i) => K(250, Y0(616 + i * 36), 412, 33, t)).join('')
+          + K(51, Y0(292), 200, 104, q.induksi, 't') + K(51, Y0(436), 200, 104, q.bbm, 't') + K(51, Y0(580), 200, 68, q.kemahiran, 't') + K(51, Y0(652), 150, 66, q.refleksi, 't');
       };
-      const s1 = { ...(d.s1 || {}), masa: x.masa, kelas: x.kelasNama ? 'Darjah ' + x.kelasNama : '', subjek: x.subjek, tajuk: x.tajuk, objektif: x.objektif, aktiviti: x.aktiviti, bbm: x.bbm, refleksi: x.refleksi };
+      const s1 = { ...(d.s1 || {}), masa: x.masa, kelas: x.kelasNama || '', subjek: x.subjek, tajuk: x.tajuk, objektif: x.objektif, aktiviti: x.aktiviti, bbm: x.bbm, refleksi: x.refleksi };
       const s2 = d.s2 || {};
-      return pg(RPBG.hari, pv(735, 176, 84, 24, d.minggu, 1.8, 'mid') + pv(403, 176, 116, 24, hr, 1.8, 'mid') + pv(58, 176, 134, 24, x.tarikh ? tkh(x.tarikh) : '', 1.8, 'mid') + blok(s1, 0) + blok({ ...s2, kelas: s2.kelasNama ? 'Darjah ' + s2.kelasNama : '' }, 468));
+      return pg(RPBG.hari, pv(735, 176, 84, 24, d.minggu, 1.8, 'mid') + pv(403, 176, 116, 24, hr, 1.8, 'mid') + pv(58, 176, 134, 24, x.tarikh ? tkh(x.tarikh) : '', 1.8, 'mid') + blok(s1, 0) + blok({ ...s2, kelas: s2.kelasNama || '' }, 468));
     };
-    /* kecilkan tulisan yang panjang supaya muat dalam petak */
-    const muat = () => document.querySelectorAll('#dlg .pv').forEach(b => { let f = +b.dataset.fs; b.style.fontSize = f + 'cqw'; const s = b.firstElementChild; while (f > .8 && (s.offsetHeight > b.clientHeight + 1 || s.scrollWidth > b.clientWidth + 1)) { f -= .1; b.style.fontSize = f.toFixed(1) + 'cqw'; } });
+    /* kecilkan tulisan yang panjang supaya muat dalam petak. Kotak rancangan harian (.k) berkongsi SATU saiz bagi setiap muka */
+    const muat = () => {
+      const set = (b, f) => { b.style.fontSize = f.toFixed(1) + 'cqw'; };
+      const had = (b, min) => { let f = +b.dataset.fs; set(b, f); const s = b.firstElementChild; while (f > min + .01 && (s.offsetHeight > b.clientHeight + 1 || s.scrollWidth > b.clientWidth + 1)) { f -= .1; set(b, f); } return f; };
+      document.querySelectorAll('#dlg .pv:not(.k)').forEach(b => had(b, .8));
+      document.querySelectorAll('#dlg .pg').forEach(pg => {
+        const k = [...pg.querySelectorAll('.pv.k')]; if (!k.length) return;
+        const f = Math.min(...k.map(b => had(b, 1.5)));
+        k.forEach(b => { set(b, f); const s = b.firstElementChild; if (s.offsetHeight > b.clientHeight + 1 || s.scrollWidth > b.clientWidth + 1) had(b, .9); }); // hanya teks terlalu panjang dikecilkan lagi
+      });
+    };
     const papar = html => {
       info('', `${html}<div class="bt noprint"><button class="p" id="ctk">🖨 Cetak / Simpan PDF (A4)</button></div>`, 1);
       muat(); setTimeout(muat, 250); $('#ctk').onclick = () => print();
@@ -1828,6 +1839,12 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       const lukis = () => { const a = r.filter(x => x.kelasKafa === kini()); $('#jkv').innerHTML = a.length ? jadualMurid(a) + tbl([['hari', 'Hari'], ['mula', 'Masa', x => esc(x.mula) + ' – ' + esc(x.tamat)], ['subjek', 'Subjek']], a, x => `<button data-a="jke" data-id="${x.id}">Sunting</button><button class="d" data-a="jkd" data-id="${x.id}">Padam</button>`) : '<p class="em">Belum ada jadual untuk kelas ini. Tekan + Tambah Waktu.</p>'; };
       $('#jkk').onchange = () => { V.jkafa.k = kini(); lukis(); }; lukis();
     };
+    /* Gambar telefon biasanya melebihi 3MB: kecilkan ke JPG (sisi terpanjang 1800px) sebelum dihantar. PDF dihantar seperti asal */
+    const kecilResit = f => !/^image\/(jpeg|png)$/.test(f.type) || f.size < 1e6 ? Promise.resolve(f) : new Promise((ok, no) => {
+      const im = new Image(), u = URL.createObjectURL(f);
+      im.onload = () => { const k = Math.min(1, 1800 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob(b => b ? ok(new File([b], f.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' })) : no(new Error('Gambar tidak dapat diproses')), 'image/jpeg', .85); };
+      im.onerror = () => no(new Error('Gambar tidak dapat dibaca')); im.src = u;
+    });
     /* ===== Resit pembelian (Guru & Pentadbir) ===== */
     V.blj = async () => {
       const AD = T.u.peranan === 'Pentadbir', r = await D('blj.list');
@@ -1835,9 +1852,9 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       ACT.bla = () => form('Muat Naik Resit Pembelian', [
         { k: 'jenis', l: 'Jenis', t: 'select', o: [['Tuntutan', 'Guna duit sendiri (mohon claim)'], ['Duit KAFA', 'Guna duit KAFA (bukti perbelanjaan)']] },
         { k: 'program', l: 'Nama Program', r: 1 }, { k: 'tarikh', l: 'Tarikh', t: 'date', v: td(), r: 1 }, { k: 'jumlah', l: 'Jumlah (RM)', t: 'number', r: 1 },
-        { k: 'resit', l: 'Resit (PDF / JPG / PNG, maks 3MB)', t: 'file', r: 1 }
+        { k: 'resit', l: 'Resit (gambar JPG / PNG, atau PDF maks 3MB)', t: 'file', r: 1 }
       ], async o => {
-        const f = o.resit; if (!f) throw new Error('Pilih fail resit'); if (f.size > 3e6) throw new Error('Fail melebihi 3MB');
+        if (!o.resit) throw new Error('Pilih fail resit'); const f = await kecilResit(o.resit); if (f.size > 3e6) throw new Error('Fail melebihi 3MB');
         await call('blj.save', { jenis: o.jenis, program: o.program, tarikh: o.tarikh, jumlah: o.jumlah, nama: f.name, mime: f.type, data: await b64(f) });
         toast('Resit disimpan'); V.blj(); return true;
       });
