@@ -865,7 +865,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         .signup(payload);
     }
     /* Maklumat sistem untuk pengaki (footer). Tukar mengikut keperluan. */
-    const SYS = { versi: '1.3.0', kemaskini: '8 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
+    const SYS = { versi: '1.4.0', kemaskini: '9 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
     let LBL = {};
     const hakcipta = () => {
       const o = SYS.pemilik || (T.cfg && T.cfg.org) || (T.pub && T.pub.org) || '';
@@ -1021,6 +1021,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         ['Mengapa saya dilog keluar sendiri?', 'Demi keselamatan, sistem melog keluar akaun selepas 30 minit tanpa aktiviti.'],
         ['Pentadbir diminta kod pengesahan. Apa itu?', 'Pentadbir menggunakan pengesahan 2 langkah. Kod 6 digit dihantar ke e-mel pentadbir dan sah selama 10 minit.'],
         ['Di mana ibu bapa melihat kehadiran dan keputusan anak?', 'Menu Anak untuk kehadiran dan rekod lepas, dan menu Pentaksiran untuk keputusan dan perkembangan.'],
+        ['Bagaimana memohon salinan, pembetulan atau pemadaman data saya?', 'Guru dan ibu bapa: buka menu <b>Data Saya</b>, kemudian muat turun salinan data atau hantar permohonan. Pentadbir mesti bertindak dalam tempoh 21 hari.'],
         ['Bagaimana data saya dilindungi?', 'Sila baca <a href="#" data-a="privasi">Notis Privasi</a> untuk data yang dikumpul, tujuan dan hak anda.'],
         ['Siapa dihubungi jika ada masalah?', h + '.']
       ];
@@ -1687,7 +1688,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       const AD = T.u.peranan === 'Pentadbir', [bank, r, kf] = await Promise.all([D('rphbank.list'), D('rph.list'), D('kafa.list')]);
       const mine = kf.filter(c => c.dj <= 5 && (AD || c.guruId === T.u.id)), sj = T.cfg.subjek;
       $('#main').innerHTML = `<div class="bar"><h2>RPH — Rancangan Pengajaran Harian</h2><span><button class="p" data-a="rpn">+ RPH Baharu</button> <button data-a="rpm">✏️ Isi Muka Hadapan &amp; Biodata</button> <button data-a="rpmc">📕 Cetak Muka Hadapan &amp; Biodata</button> <button data-a="rpk">📄 Cetak RPH Kosong</button></span></div>
-        <p class="nt">Isi <b>Muka Hadapan &amp; Biodata</b> sekali sahaja. Untuk setiap hari, tekan <b>+ RPH Baharu</b> (satu muka A4 memuatkan dua waktu mengajar). Tajuk daripada <b>Bank RPH</b> mengisi objektif, aktiviti dan bahan secara automatik. ${bank.length ? 'Bank RPH: <b>' + bank.length + '</b> tajuk.' : '<b>Bank RPH masih kosong</b>' + (AD ? ' — tambah atau import di bawah.' : '. Anda masih boleh menaip tajuk sendiri.')}</p>
+        <p class="nt">Isi <b>Muka Hadapan &amp; Biodata</b> sekali sahaja. Untuk setiap hari, tekan <b>+ RPH Baharu</b> (satu muka A4 memuatkan dua waktu mengajar). Tajuk daripada <b>Bank RPH</b> mengisi objektif, aktiviti dan bahan secara automatik. ${bank.length ? 'Bank RPH: <b>' + bank.length + '</b> tajuk.' : '<b>Bank RPH masih kosong</b>' + (AD ? ' — tambah, import atau muat bank siap di bawah.' : '. Anda masih boleh menaip tajuk sendiri.')}</p>
         <div class="row"><input id="rq" placeholder="Cari tajuk / subjek..."><select id="rs">${opt([['', 'Semua subjek'], ...sj], '')}</select></div><div id="rt"></div>${AD ? '<div id="rbk"></div>' : ''}`;
       let cur = r, bc = bank;
       const draw = () => {
@@ -1695,7 +1696,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         $('#rt').innerHTML = tbl([['tarikh', 'Tarikh'], ...(AD ? [['guru', 'Guru']] : []), ['kelasNama', 'Kelas'], ['subjek', 'Subjek'], ['tajuk', 'Tajuk'], ['masa', 'Masa']], cur, (x, i) => `<button class="p" data-a="rpp" data-i="${i}">🖨 Cetak</button><button data-a="rpl" data-i="${i}">📚 Cetak lengkap</button><button data-a="rpe" data-i="${i}">Sunting</button><button class="d" data-a="rpd" data-i="${i}">Padam</button>`);
         if (AD) bankDraw();
       };
-      const bankDraw = () => { $('#rbk').innerHTML = `<div class="bar" style="margin-top:22px"><h3>📚 Bank RPH (${bc.length})</h3><span><button class="p" data-a="rba">+ Tambah tajuk</button> <button data-a="rbi">📥 Import (tampal dari Excel)</button></span></div>` + tbl([['darjah', 'Darjah', x => x.darjah ? esc(x.darjah) : 'Semua'], ['subjek', 'Subjek'], ['tajuk', 'Tajuk'], ['objektif', 'Objektif', x => esc(String(x.objektif || '').slice(0, 60))]], bc, (x, i) => `<button data-a="rbe" data-i="${i}">Sunting</button><button class="d" data-a="rbd" data-i="${i}">Padam</button>`); };
+      const bankDraw = () => { $('#rbk').innerHTML = `<div class="bar" style="margin-top:22px"><h3>📚 Bank RPH (${bc.length})</h3><span><button class="p" data-a="rba">+ Tambah tajuk</button> <button data-a="rbi">📥 Import (tampal dari Excel)</button> <button data-a="rbs">📚 Muat bank siap: Adab Darjah 3</button></span></div>` + tbl([['darjah', 'Darjah', x => x.darjah ? esc(x.darjah) : 'Semua'], ['subjek', 'Subjek'], ['tajuk', 'Tajuk besar'], ['kecil', 'Tajuk kecil'], ['objektif', 'Objektif', x => esc(String(x.objektif || '').slice(0, 60))]], bc, (x, i) => `<button data-a="rbe" data-i="${i}">Sunting</button><button class="d" data-a="rbd" data-i="${i}">Padam</button>`); };
       $('#rq').oninput = draw; $('#rs').onchange = draw;
       const bukaRPH = (x = {}) => {
         if (!mine.length) return toast('Tiada kelas KAFA Darjah 1-5 untuk anda. Pentadbir menetapkan guru kelas di tab Kelas KAFA.', 1);
@@ -1722,11 +1723,12 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         const f = $('#f').elements;
         [1, 2].forEach(n => {
           const p = 's' + n + '_', el = k => f[p + k]; let bl = [];
-          const fill = () => { const c = mine.find(a => a.id === el('kelasKafa').value) || {}; bl = bank.filter(b => (!b.darjah || +b.darjah === +c.dj) && b.subjek === el('subjek').value); el('bank').innerHTML = opt([['', bl.length ? '— pilih tajuk (' + bl.length + ') —' : '— tiada tajuk dalam bank; taip sendiri —'], ...bl.map(b => [b.id, b.tajuk])], ''); };
+          const fill = () => { const c = mine.find(a => a.id === el('kelasKafa').value) || {}; bl = bank.filter(b => (!b.darjah || +b.darjah === +c.dj) && b.subjek === el('subjek').value); const gr = new Map(), lone = []; bl.forEach(b => b.kecil ? (gr.get(b.tajuk) || gr.set(b.tajuk, []).get(b.tajuk)).push(b) : lone.push(b));
+            el('bank').innerHTML = `<option value="">${bl.length ? '— pilih tajuk (' + bl.length + ') —' : '— tiada tajuk dalam bank; taip sendiri —'}</option>` + [...gr].map(([g, a]) => `<optgroup label="${esc(g)}">${a.map(b => `<option value="${esc(b.id)}">${esc(b.kecil)}</option>`).join('')}</optgroup>`).join('') + lone.map(b => `<option value="${esc(b.id)}">${esc(b.tajuk)}</option>`).join(''); };
           el('kelasKafa').onchange = fill; el('subjek').onchange = fill; fill();
-          el('bank').onchange = () => { const b = bl.find(a => a.id === el('bank').value); if (!b) return; el('tajuk').value = b.tajuk; el('bbm').value = b.bbm || ''; tiga(b.objektif).forEach((v, i) => el('ob' + i).value = v); tiga(b.aktiviti).forEach((v, i) => el('ak' + i).value = v); };
+          el('bank').onchange = () => { const b = bl.find(a => a.id === el('bank').value); if (!b) return; el('tajuk').value = b.tajuk; el('kecil').value = b.kecil || ''; if (b.bidang) el('bidang').value = b.bidang; el('induksi').value = b.induksi || ''; el('kemahiran').value = b.kemahiran || ''; el('bbm').value = b.bbm || ''; tiga(b.objektif).forEach((v, i) => el('ob' + i).value = v); tiga(b.aktiviti).forEach((v, i) => el('ak' + i).value = v); };
         });
-        $('#f').querySelectorAll('input:not([type=date]),textarea').forEach(i => i.dir = 'auto');
+        $('#f').querySelectorAll('input:not([type=date]),textarea,select[name$=bank]').forEach(i => i.dir = 'auto');
       };
       ACT.rpn = () => bukaRPH(); ACT.rpe = d => bukaRPH(cur[d.i]);
       ACT.rpp = d => go(async () => { await muatAset(); papar(pgHari(cur[d.i])); });
@@ -1736,16 +1738,18 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       ACT.rpk = () => go(async () => { await muatAset(); papar(pgHari()); });
       ACT.rpd = d => { if (!confirm('Padam RPH ini?')) return; go(async () => { await call('rph.del', { id: cur[d.i].id }); toast('RPH dipadam'); V.rph(); }); };
       if (AD) {
-        const bankForm = (x = {}) => form(x.id ? 'Sunting Tajuk Bank RPH' : 'Tambah Tajuk Bank RPH', [
+        const bankForm = (x = {}) => { form(x.id ? 'Sunting Tajuk Bank RPH' : 'Tambah Tajuk Bank RPH', [
           { k: 'darjah', l: 'Darjah', t: 'select', o: [['', 'Semua darjah'], ...[1, 2, 3, 4, 5].map(n => [n, 'Darjah ' + n])], v: x.darjah },
-          { k: 'subjek', l: 'Subjek', t: 'select', o: sj, v: x.subjek }, { k: 'tajuk', l: 'Tajuk', v: x.tajuk, r: 1 },
+          { k: 'subjek', l: 'Subjek', t: 'select', o: sj, v: x.subjek }, { k: 'bidang', l: 'Bidang', v: x.bidang }, { k: 'tajuk', l: 'Tajuk besar', v: x.tajuk, r: 1 }, { k: 'kecil', l: 'Tajuk kecil (cth: 1.1 ...; nombor menentukan turutan)', v: x.kecil },
           { k: 'objektif', l: 'Objektif', t: 'textarea', v: x.objektif }, { k: 'aktiviti', l: 'Aktiviti', t: 'textarea', v: x.aktiviti },
-          { k: 'bbm', l: 'Bahan bantu mengajar', v: x.bbm }, { k: 'penilaian', l: 'Penilaian', v: x.penilaian }
+          { k: 'induksi', l: 'Set induksi', t: 'textarea', v: x.induksi }, { k: 'bbm', l: 'Bahan bantu mengajar', v: x.bbm }, { k: 'kemahiran', l: 'Kemahiran', t: 'textarea', v: x.kemahiran }, { k: 'penilaian', l: 'Penilaian', v: x.penilaian }
         ], async o => { await call('rphbank.save', { ...o, id: x.id }); toast('Bank RPH dikemas kini'); V.rph(); return true; });
+          $('#f').querySelectorAll('input:not([type=file]),textarea').forEach(i => i.dir = 'auto'); };
         ACT.rba = () => bankForm(); ACT.rbe = d => bankForm(bc[d.i]);
+        ACT.rbs = () => { if (!confirm('Muat bank RPH Adab Darjah 3 (38 sesi, 8 tajuk besar)? Tajuk kecil yang sudah ada dalam bank tidak akan digandakan.')) return; go(async () => { const x = await call('rphbank.seed', { set: 'adab3' }); toast(x.tambah + ' tajuk ditambah' + (x.langkau ? ', ' + x.langkau + ' sudah ada' : ''), x.tambah ? 0 : 1); V.rph(); }); };
         ACT.rbd = d => { if (!confirm('Padam tajuk ini daripada bank?')) return; go(async () => { await call('rphbank.del', { id: bc[d.i].id }); toast('Dipadam'); V.rph(); }); };
         ACT.rbi = () => form('Import RPH ke Bank', [
-          { t: 'note', l: 'Salin baris daripada Excel dan tampal di bawah. <b>Satu tajuk setiap baris</b>, lajur mengikut turutan:<br><b>Darjah | Subjek | Tajuk | Objektif | Aktiviti | BBM | Penilaian</b><br>(dipisah TAB — automatik jika disalin dari Excel — atau tanda |). Darjah boleh kosong = semua darjah. Subjek mesti sama dengan: ' + esc(sj.join(', ')) + '.' },
+          { t: 'note', l: 'Salin baris daripada Excel dan tampal di bawah. <b>Satu tajuk setiap baris</b>, lajur mengikut turutan:<br><b>Darjah | Subjek | Tajuk | Objektif | Aktiviti | BBM | Penilaian</b> dan, jika perlu, <b>| Tajuk kecil | Bidang | Set induksi | Kemahiran</b><br>(dipisah TAB — automatik jika disalin dari Excel — atau tanda |). Darjah boleh kosong = semua darjah. Subjek mesti sama dengan: ' + esc(sj.join(', ')) + '.' },
           { k: 'teks', l: 'Data RPH', t: 'textarea' }
         ], async o => {
           const x = await call('rphbank.import', { teks: o.teks }); toast(x.ok + ' tajuk diimport' + (x.ralat.length ? ', ' + x.ralat.length + ' ralat' : ''), x.ok ? 0 : 1); V.rph();
