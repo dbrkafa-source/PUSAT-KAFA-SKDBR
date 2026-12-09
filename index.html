@@ -866,7 +866,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         .signup(payload);
     }
     /* Maklumat sistem untuk pengaki (footer). Tukar mengikut keperluan. */
-    const SYS = { versi: '1.5.0', kemaskini: '9 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
+    const SYS = { versi: '1.6.0', kemaskini: '9 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
     let LBL = {};
     const hakcipta = () => {
       const o = SYS.pemilik || (T.cfg && T.cfg.org) || (T.pub && T.pub.org) || '';
@@ -1705,9 +1705,10 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       const draw = () => {
         const q = norm($('#rq').value), s = $('#rs').value; cur = r.filter(x => (!s || x.subjek === s) && (!q || norm(x.tajuk + ' ' + x.subjek + ' ' + (x.guru || '')).includes(q)));
         $('#rt').innerHTML = tbl([['tarikh', 'Tarikh'], ...(AD ? [['guru', 'Guru']] : []), ['kelasNama', 'Kelas'], ['subjek', 'Subjek'], ['tajuk', 'Tajuk'], ['masa', 'Masa']], cur, (x, i) => `<button class="p" data-a="rpp" data-i="${i}">🖨 Cetak</button><button data-a="rpl" data-i="${i}">📚 Cetak lengkap</button><button data-a="rpe" data-i="${i}">Sunting</button><button class="d" data-a="rpd" data-i="${i}">Padam</button>`);
+        bc = bank.filter(x => (!s || x.subjek === s) && (!q || norm(x.tajuk + ' ' + x.kecil + ' ' + x.subjek).includes(q)));
         if (AD) bankDraw();
       };
-      const bankDraw = () => { $('#rbk').innerHTML = `<div class="bar" style="margin-top:22px"><h3>📚 Bank RPH (${bc.length})</h3><span><button class="p" data-a="rba">+ Tambah tajuk</button> <button data-a="rbi">📥 Import (tampal dari Excel)</button> <button data-a="rbs">📚 Muat bank siap: Adab Darjah 3</button></span></div>` + tbl([['darjah', 'Darjah', x => x.darjah ? esc(x.darjah) : 'Semua'], ['subjek', 'Subjek'], ['tajuk', 'Tajuk besar'], ['kecil', 'Tajuk kecil'], ['objektif', 'Objektif', x => esc(String(x.objektif || '').slice(0, 60))]], bc, (x, i) => `<button data-a="rbe" data-i="${i}">Sunting</button><button class="d" data-a="rbd" data-i="${i}">Padam</button>`); };
+      const bankDraw = () => { $('#rbk').innerHTML = `<div class="bar" style="margin-top:22px"><h3>📚 Bank RPH (${bc.length})</h3><span><button class="p" data-a="rba">+ Tambah tajuk</button> <button data-a="rbi">📥 Import (tampal dari Excel)</button> <button data-a="rbs">📚 Muat bank siap Darjah 3 (7 subjek)</button> <button data-a="rbg">🔤 Baiki ejaan</button></span></div>` + tbl([['darjah', 'Darjah', x => x.darjah ? esc(x.darjah) : 'Semua'], ['subjek', 'Subjek'], ['tajuk', 'Tajuk besar'], ['kecil', 'Tajuk kecil'], ['objektif', 'Objektif', x => esc(String(x.objektif || '').slice(0, 60))]], bc, (x, i) => `<button data-a="rbe" data-i="${i}">Sunting</button><button class="d" data-a="rbd" data-i="${i}">Padam</button>`); };
       $('#rq').oninput = draw; $('#rs').onchange = draw;
       const bukaRPH = (x = {}) => {
         if (!mine.length) return toast('Tiada kelas KAFA Darjah 1-5 untuk anda. Pentadbir menetapkan guru kelas di tab Kelas KAFA.', 1);
@@ -1757,7 +1758,12 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         ], async o => { await call('rphbank.save', { ...o, id: x.id }); toast('Bank RPH dikemas kini'); V.rph(); return true; });
           $('#f').querySelectorAll('input:not([type=file]),textarea').forEach(i => i.dir = 'auto'); };
         ACT.rba = () => bankForm(); ACT.rbe = d => bankForm(bc[d.i]);
-        ACT.rbs = () => { if (!confirm('Muat bank RPH Adab Darjah 3 (38 sesi, 8 tajuk besar)? Tajuk kecil yang sudah ada dalam bank tidak akan digandakan.')) return; go(async () => { const x = await call('rphbank.seed', { set: 'adab3' }); toast(x.tambah + ' tajuk ditambah' + (x.langkau ? ', ' + x.langkau + ' sudah ada' : ''), x.tambah ? 0 : 1); V.rph(); }); };
+        ACT.rbs = () => { if (!confirm('Muat bank RPH Darjah 3 bagi 7 subjek ke dalam Bank RPH? Tajuk yang sudah ada tidak akan digandakan.')) return; go(async () => { const x = await call('rphbank.seed', { set: 'darjah3' }); toast(x.tambah + ' tajuk ditambah' + (x.langkau ? ', ' + x.langkau + ' sudah ada' : '')); V.rph(); }); };
+        ACT.rbg = () => { form('Baiki Ejaan dalam Bank RPH', [
+          { t: 'note', l: 'Semua padanan akan diganti. Taip perkataan penuh supaya perkataan lain tidak turut berubah. RPH guru yang sudah disimpan tidak berubah.' },
+          { k: 'subjek', l: 'Subjek', t: 'select', o: [['', 'Semua subjek'], ...sj], v: $('#rs').value }, { k: 'cari', l: 'Ejaan salah', r: 1 }, { k: 'ganti', l: 'Ejaan betul', r: 1 }
+        ], async o => { const n = await call('rphbank.ganti', o); toast(n ? n + ' tajuk dibaiki' : 'Perkataan tidak dijumpai', n ? 0 : 1); if (n) V.rph(); return !!n; });
+          $('#f').querySelectorAll('input').forEach(i => i.dir = 'auto'); };
         ACT.rbd = d => { if (!confirm('Padam tajuk ini daripada bank?')) return; go(async () => { await call('rphbank.del', { id: bc[d.i].id }); toast('Dipadam'); V.rph(); }); };
         ACT.rbi = () => form('Import RPH ke Bank', [
           { t: 'note', l: 'Salin baris daripada Excel dan tampal di bawah. <b>Satu tajuk setiap baris</b>, lajur mengikut turutan:<br><b>Darjah | Subjek | Tajuk | Objektif | Aktiviti | BBM | Penilaian</b> dan, jika perlu, <b>| Tajuk kecil | Bidang | Set induksi | Kemahiran</b><br>(dipisah TAB — automatik jika disalin dari Excel — atau tanda |). Darjah boleh kosong = semua darjah. Subjek mesti sama dengan: ' + esc(sj.join(', ')) + '.' },
