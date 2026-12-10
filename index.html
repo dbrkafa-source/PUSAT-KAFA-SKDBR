@@ -480,7 +480,7 @@
   <script>
   (() => {
     /* >>> TAMPAL URL WEB APP APPS SCRIPT ANDA DI SINI (berakhir dengan /exec) <<< */
-    const API_URL = 'https://script.google.com/macros/s/AKfycbw1DAcCo2uMn69DYPhcJGFSmURG9H1n9poV2wBSmMpa6TEJWP3XONd0NW3dBouDzQu7/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzA9Wb60DTsmHkQBRGanzqFFSlOTld8s795PVxxyjIKmG9dR_eDVflK_fA77zZUcNuF/exec';
 
     /* Jika sedang berjalan di dalam Apps Script, jangan ganggu */
     if (window.google && google.script && google.script.run) return;
@@ -1708,7 +1708,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         bc = bank.filter(x => (!s || x.subjek === s) && (!q || norm(x.tajuk + ' ' + x.kecil + ' ' + x.subjek).includes(q)));
         if (AD) bankDraw();
       };
-      const bankDraw = () => { $('#rbk').innerHTML = `<div class="bar" style="margin-top:22px"><h3>📚 Bank RPH (${bc.length})</h3><span><button class="p" data-a="rba">+ Tambah tajuk</button> <button data-a="rbi">📥 Import (tampal dari Excel)</button> <button data-a="rbs">📚 Muat bank siap Darjah 3 (7 subjek)</button> <button data-a="rbs2">📚 Muat bank siap Darjah 2 (7 subjek)</button> <button data-a="rbs4">📚 Muat bank siap Darjah 4 (7 subjek)</button> <button data-a="rbg">🔤 Baiki ejaan</button></span></div>` + tbl([['darjah', 'Darjah', x => x.darjah ? esc(x.darjah) : 'Semua'], ['subjek', 'Subjek'], ['tajuk', 'Tajuk besar'], ['kecil', 'Tajuk kecil'], ['objektif', 'Objektif', x => esc(String(x.objektif || '').slice(0, 60))]], bc, (x, i) => `<button data-a="rbe" data-i="${i}">Sunting</button><button class="d" data-a="rbd" data-i="${i}">Padam</button>`); };
+      const bankDraw = () => { $('#rbk').innerHTML = `<div class="bar" style="margin-top:22px"><h3>📚 Bank RPH (${bc.length})</h3><span><button class="p" data-a="rba">+ Tambah tajuk</button> <button data-a="rbi">📥 Import (tampal dari Excel)</button> <button data-a="rbs">📚 Muat bank siap Darjah 3 (7 subjek)</button> <button data-a="rbs2">📚 Muat bank siap Darjah 2 (7 subjek)</button> <button data-a="rbs4">📚 Muat bank siap Darjah 4 (7 subjek)</button> <button data-a="rbs5">📚 Muat bank siap Darjah 5 (7 subjek)</button> <button data-a="rbg">🔤 Baiki ejaan</button></span></div>` + tbl([['darjah', 'Darjah', x => x.darjah ? esc(x.darjah) : 'Semua'], ['subjek', 'Subjek'], ['tajuk', 'Tajuk besar'], ['kecil', 'Tajuk kecil'], ['objektif', 'Objektif', x => esc(String(x.objektif || '').slice(0, 60))]], bc, (x, i) => `<button data-a="rbe" data-i="${i}">Sunting</button><button class="d" data-a="rbd" data-i="${i}">Padam</button>`); };
       $('#rq').oninput = draw; $('#rs').onchange = draw;
       const bukaRPH = (x = {}) => {
         if (!mine.length) return toast('Tiada kelas KAFA Darjah 1-5 untuk anda. Pentadbir menetapkan guru kelas di tab Kelas KAFA.', 1);
@@ -1759,6 +1759,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
           $('#f').querySelectorAll('input:not([type=file]),textarea').forEach(i => i.dir = 'auto'); };
         ACT.rba = () => bankForm(); ACT.rbe = d => bankForm(bc[d.i]);
         ACT.rbs2 = () => { if (!confirm('Muat bank RPH Darjah 2 bagi 7 subjek (148 sesi) ke dalam Bank RPH? Tajuk yang sudah ada tidak akan digandakan.')) return; go(async () => { const x = await call('rphbank.seed', { set: 'darjah2' }); toast(x.tambah + ' tajuk ditambah' + (x.diganti ? ', ' + x.diganti + ' versi lama diganti' : '') + (x.langkau ? ', ' + x.langkau + ' sudah ada' : '')); V.rph(); }); };
+        ACT.rbs5 = () => { if (!confirm('Muat bank RPH Darjah 5 bagi 7 subjek (370 sesi) ke dalam Bank RPH? Tajuk yang sudah ada tidak akan digandakan.')) return; go(async () => { const x = await call('rphbank.seed', { set: 'darjah5' }); toast(x.tambah + ' tajuk ditambah' + (x.diganti ? ', ' + x.diganti + ' versi lama diganti' : '') + (x.langkau ? ', ' + x.langkau + ' sudah ada' : '')); V.rph(); }); };
         ACT.rbs4 = () => { if (!confirm('Muat bank RPH Darjah 4 bagi 7 subjek ke dalam Bank RPH? Tajuk yang sudah ada tidak akan digandakan.')) return; go(async () => { const x = await call('rphbank.seed', { set: 'darjah4' }); toast(x.tambah + ' tajuk ditambah' + (x.diganti ? ', ' + x.diganti + ' versi lama diganti' : '') + (x.langkau ? ', ' + x.langkau + ' sudah ada' : '')); V.rph(); }); };
         ACT.rbs = () => { if (!confirm('Muat bank RPH Darjah 3 bagi 7 subjek ke dalam Bank RPH? Tajuk yang sudah ada tidak akan digandakan.')) return; go(async () => { const x = await call('rphbank.seed', { set: 'darjah3' }); toast(x.tambah + ' tajuk ditambah' + (x.langkau ? ', ' + x.langkau + ' sudah ada' : '')); V.rph(); }); };
         ACT.rbg = () => { form('Baiki Ejaan dalam Bank RPH', [
