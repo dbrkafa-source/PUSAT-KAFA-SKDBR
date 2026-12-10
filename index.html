@@ -272,12 +272,12 @@
     dialog select option,.row select option{font-family:'Noto Naskh Arabic','Traditional Arabic',Tahoma,Arial,sans-serif}
     .pv.hr{font-weight:700;color:#000;font-family:Arial,'Noto Naskh Arabic',Tahoma,sans-serif}
     /* ===== RPH harian gaya baharu (jadual Fokus / Kandungan / Catatan) ===== */
-    .pg .rnw .rtb{flex:1;min-height:0;display:grid;grid-template-columns:24% 45% 31%;grid-template-rows:auto 1fr;border:.25cqw solid #111;background:#fff;font-size:var(--f);line-height:1.5}
-    .pg .rnw .rh2{background:#3d3d3d;color:#fff;text-align:center;font-weight:700;padding:.5cqw 0;border-left:.25cqw solid #111;-webkit-print-color-adjust:exact;print-color-adjust:exact}.pg .rnw .rh2:last-of-type{border-left:0}
-    .pg .rnw .rcn{border-left:.25cqw solid #111;padding:1cqw 1.4cqw;overflow:hidden;min-height:0}.pg .rnw .rcn:last-child{border-left:0}
+    .pg .rnw .rtb{flex:1;min-height:0;display:grid;grid-template-columns:24% 45% 31%;grid-template-rows:auto 1fr;border:.25cqw solid #0e5a43;background:#fff;font-size:var(--f);line-height:1.5}
+    .pg .rnw .rh2{background:#0e5a43;color:#fff;text-align:center;font-weight:700;padding:.5cqw 0;border-left:.25cqw solid #0e5a43;-webkit-print-color-adjust:exact;print-color-adjust:exact}.pg .rnw .rh2:last-of-type{border-left:0}
+    .pg .rnw .rcn{border-left:.25cqw solid #0e5a43;padding:1cqw 1.4cqw;overflow:hidden;min-height:0}.pg .rnw .rcn:last-child{border-left:0}
     .pg .rnw .rln{margin-bottom:.4cqw}.pg .rnw .rln b,.pg .rnw .rbk>b{font-weight:700}.pg .rnw .rbk{margin:.9cqw 0 0}
     .pg .rnw .rit{display:flex;gap:.8cqw;padding:.25cqw 0;border-bottom:.12cqw solid #d6d6d6}.pg .rnw .rit i{font-style:normal;flex:none;min-width:2.4cqw}.pg .rnw .rit span{flex:1;overflow-wrap:anywhere}
-    .pg .rnw{position:absolute;left:4.4%;right:4.6%;top:16.6%;bottom:5.4%;background:#fff;display:flex;flex-direction:column;gap:1.5cqw;padding:.6cqw;box-sizing:border-box;--f:2.3cqw;direction:rtl;font-family:'Noto Naskh Arabic','Traditional Arabic',Arial,sans-serif;color:#111}
+    .pg .rnw{position:absolute;left:4.4%;right:4.6%;top:16.6%;bottom:5.4%;background:#fff;display:flex;flex-direction:column;gap:1.5cqw;padding:.6cqw;box-sizing:border-box;--f:2.3cqw;direction:rtl;font-family:'Noto Naskh Arabic','Traditional Arabic',Arial,sans-serif;color:#0e5a43}
     .pv.t{align-items:flex-start}.pv.mid{align-items:center;justify-content:center}.pv.mid span{text-align:center}
     .pft{position:absolute;object-fit:cover}
     .thn{position:absolute;display:flex;align-items:center;justify-content:center;gap:1.2cqw;font:700 3cqw/1 Arial,'Noto Naskh Arabic',sans-serif;color:#0d584a;white-space:nowrap}
@@ -1685,7 +1685,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         <div class="rcn"><div class="rln"><b>مات ڤلاجرن:</b> ${B(jsj(q.subjek))}</div><div class="rln"><b>تاجوق بسر:</b> ${B(q.tajuk)}</div><div class="rln"><b>تاجوق كچيل:</b> ${B(q.kecil)}</div>
           <div class="rbk"><b>اوبجيكتيف ڤمبلاجرن: ڤد اخير ڤمبلاجرن موريد داڤت</b>${senarai(q.objektif, 1)}</div><div class="rbk"><b>اكتيۏيتي</b>${senarai(q.aktiviti, 1)}</div></div>
         <div class="rcn">${blok('سيت إندوكسي', q.induksi)}${blok('الت / باهن بنتو مڠاجر', q.bbm)}${blok('كماهيرن', q.kemahiran)}${blok('ريفليكسي', q.refleksi)}</div></div>`;
-      return pg(RPBG.hari, pv(735, 174, 84, 28, d.minggu, 2.1, 'k mid') + pv(380, 171, 160, 33, hr, 3, 'mid hr') + pv(58, 174, 134, 28, x.tarikh ? tkh(x.tarikh) : '', 2.1, 'k mid')
+      return pg(RPBG.hari, pv(735, 174, 84, 28, d.minggu, 2.1, 'k mid') + pv(380, 174, 160, 28, hr, 2.1, 'k mid') + pv(58, 174, 134, 28, x.tarikh ? tkh(x.tarikh) : '', 2.1, 'k mid')
         + `<div class="rnw">${sesi(s1)}${(!x.id || s2.subjek) ? sesi({ ...s2, kelas: s2.kelasNama || '' }) : ''}</div>`);
     };
     /* kecilkan tulisan yang panjang supaya muat dalam petak. Kotak rancangan harian (.k) berkongsi SATU saiz bagi setiap muka */
