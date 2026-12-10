@@ -272,16 +272,12 @@
     dialog select option,.row select option{font-family:'Noto Naskh Arabic','Traditional Arabic',Tahoma,Arial,sans-serif}
     .pv.hr{font-weight:700;color:#000;font-family:Arial,'Noto Naskh Arabic',Tahoma,sans-serif}
     /* ===== RPH harian gaya baharu (jadual Fokus / Kandungan / Catatan) ===== */
-    .pg.rn{--f:2.3cqw;background:#f3f3f3 radial-gradient(circle at 50% 50%,#ebebeb 0 1.1cqw,transparent 1.2cqw) 0 0/6cqw 6cqw;-webkit-print-color-adjust:exact;print-color-adjust:exact;direction:rtl;font-family:'Noto Naskh Arabic','Traditional Arabic',Arial,sans-serif;color:#111}
-    .pg.rn .rnf{position:absolute;inset:2.4cqw;border:1cqw solid #c2c2c2}.pg.rn .rnf::after{content:'';position:absolute;inset:0;border:.25cqw solid #111;box-shadow:0 0 0 0 #111}
-    .pg.rn .rnc{position:absolute;inset:4.6cqw 5.4cqw;display:flex;flex-direction:column;gap:2cqw}
-    .pg.rn .rnb{height:9.5cqw;background:#3a3a3a radial-gradient(circle at 50% 50%,#4d4d4d 0 1.2cqw,transparent 1.3cqw) 0 0/3.6cqw 3.6cqw;border-top:.9cqw solid #bdbdbd;border-bottom:.9cqw solid #bdbdbd;display:flex;align-items:center;justify-content:center;color:#fff;font-size:3.7cqw;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact;flex:none}
-    .pg.rn .rnm{display:flex;justify-content:space-between;font-size:calc(var(--f) * 1.05);flex:none}.pg.rn .rnm b{font-weight:700}
-    .pg.rn .rtb{flex:1;min-height:0;display:grid;grid-template-columns:24% 45% 31%;grid-template-rows:auto 1fr;border:.25cqw solid #111;background:#fff;font-size:var(--f);line-height:1.5}
-    .pg.rn .rh2{background:#3d3d3d;color:#fff;text-align:center;font-weight:700;padding:.5cqw 0;border-left:.25cqw solid #111;-webkit-print-color-adjust:exact;print-color-adjust:exact}.pg.rn .rh2:last-of-type{border-left:0}
-    .pg.rn .rcn{border-left:.25cqw solid #111;padding:1cqw 1.4cqw;overflow:hidden;min-height:0}.pg.rn .rcn:last-child{border-left:0}
-    .pg.rn .rln{margin-bottom:.4cqw}.pg.rn .rln b,.pg.rn .rbk>b{font-weight:700}.pg.rn .rbk{margin:.9cqw 0 0}
-    .pg.rn .rit{display:flex;gap:.8cqw;padding:.25cqw 0;border-bottom:.12cqw solid #d6d6d6}.pg.rn .rit i{font-style:normal;flex:none;min-width:2.4cqw}.pg.rn .rit span{flex:1;overflow-wrap:anywhere}
+    .pg .rnw .rtb{flex:1;min-height:0;display:grid;grid-template-columns:24% 45% 31%;grid-template-rows:auto 1fr;border:.25cqw solid #111;background:#fff;font-size:var(--f);line-height:1.5}
+    .pg .rnw .rh2{background:#3d3d3d;color:#fff;text-align:center;font-weight:700;padding:.5cqw 0;border-left:.25cqw solid #111;-webkit-print-color-adjust:exact;print-color-adjust:exact}.pg .rnw .rh2:last-of-type{border-left:0}
+    .pg .rnw .rcn{border-left:.25cqw solid #111;padding:1cqw 1.4cqw;overflow:hidden;min-height:0}.pg .rnw .rcn:last-child{border-left:0}
+    .pg .rnw .rln{margin-bottom:.4cqw}.pg .rnw .rln b,.pg .rnw .rbk>b{font-weight:700}.pg .rnw .rbk{margin:.9cqw 0 0}
+    .pg .rnw .rit{display:flex;gap:.8cqw;padding:.25cqw 0;border-bottom:.12cqw solid #d6d6d6}.pg .rnw .rit i{font-style:normal;flex:none;min-width:2.4cqw}.pg .rnw .rit span{flex:1;overflow-wrap:anywhere}
+    .pg .rnw{position:absolute;left:4.4%;right:4.6%;top:16.6%;bottom:5.4%;background:#fff;display:flex;flex-direction:column;gap:1.5cqw;padding:.6cqw;box-sizing:border-box;--f:2.3cqw;direction:rtl;font-family:'Noto Naskh Arabic','Traditional Arabic',Arial,sans-serif;color:#111}
     .pv.t{align-items:flex-start}.pv.mid{align-items:center;justify-content:center}.pv.mid span{text-align:center}
     .pft{position:absolute;object-fit:cover}
     .thn{position:absolute;display:flex;align-items:center;justify-content:center;gap:1.2cqw;font:700 3cqw/1 Arial,'Noto Naskh Arabic',sans-serif;color:#0d584a;white-space:nowrap}
@@ -1689,15 +1685,14 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         <div class="rcn"><div class="rln"><b>مات ڤلاجرن:</b> ${B(jsj(q.subjek))}</div><div class="rln"><b>تاجوق بسر:</b> ${B(q.tajuk)}</div><div class="rln"><b>تاجوق كچيل:</b> ${B(q.kecil)}</div>
           <div class="rbk"><b>اوبجيكتيف ڤمبلاجرن: ڤد اخير ڤمبلاجرن موريد داڤت</b>${senarai(q.objektif, 1)}</div><div class="rbk"><b>اكتيۏيتي</b>${senarai(q.aktiviti, 1)}</div></div>
         <div class="rcn">${blok('سيت إندوكسي', q.induksi)}${blok('الت / باهن بنتو مڠاجر', q.bbm)}${blok('كماهيرن', q.kemahiran)}${blok('ريفليكسي', q.refleksi)}</div></div>`;
-      return `<div class="pg rn"><div class="rnf"></div><div class="rnc"><div class="rnb"><span>رانچڠن ڤڠاجرن هارين</span></div>
-        <div class="rnm"><span><b>ميڠݢو:</b> ${B(d.minggu)}</span><span><b>هاري:</b> ${B(hr)}</span><span><b>تاريخ:</b> ${B(x.tarikh ? tkh(x.tarikh) : '')}</span></div>
-        ${sesi(s1)}${(!x.id || s2.subjek) ? sesi({ ...s2, kelas: s2.kelasNama || '' }) : ''}</div></div>`;
+      return pg(RPBG.hari, pv(735, 174, 84, 28, d.minggu, 2.1, 'k mid') + pv(380, 171, 160, 33, hr, 3, 'mid hr') + pv(58, 174, 134, 28, x.tarikh ? tkh(x.tarikh) : '', 2.1, 'k mid')
+        + `<div class="rnw">${sesi(s1)}${(!x.id || s2.subjek) ? sesi({ ...s2, kelas: s2.kelasNama || '' }) : ''}</div>`);
     };
     /* kecilkan tulisan yang panjang supaya muat dalam petak. Kotak rancangan harian (.k) berkongsi SATU saiz bagi setiap muka */
     const muat = () => {
       const set = (b, f) => { b.style.fontSize = f.toFixed(1) + 'cqw'; };
       const had = (b, min) => { let f = +b.dataset.fs; set(b, f); const s = b.firstElementChild; while (f > min + .01 && (s.offsetHeight > b.clientHeight + 1 || s.scrollWidth > b.clientWidth + 1)) { f -= .1; set(b, f); } return f; };
-      document.querySelectorAll('#dlg .pg.rn').forEach(pg => { let f = 2.3; const lebih = () => [...pg.querySelectorAll('.rcn')].some(c => c.scrollHeight > c.clientHeight + 1); pg.style.setProperty('--f', f + 'cqw'); while (f > 1.1 && lebih()) { f -= .1; pg.style.setProperty('--f', f.toFixed(1) + 'cqw'); } });
+      document.querySelectorAll('#dlg .pg .rnw').forEach(pg => { let f = 2.3; const lebih = () => [...pg.querySelectorAll('.rcn')].some(c => c.scrollHeight > c.clientHeight + 1); pg.style.setProperty('--f', f + 'cqw'); while (f > 1.1 && lebih()) { f -= .1; pg.style.setProperty('--f', f.toFixed(1) + 'cqw'); } });
       document.querySelectorAll('#dlg .pv:not(.k)').forEach(b => had(b, .8));
       document.querySelectorAll('#dlg .pg').forEach(pg => {
         const k = [...pg.querySelectorAll('.pv.k')]; if (!k.length) return;
