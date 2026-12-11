@@ -489,7 +489,7 @@
   <script>
   (() => {
     /* >>> TAMPAL URL WEB APP APPS SCRIPT ANDA DI SINI (berakhir dengan /exec) <<< */
-    const API_URL = 'https://script.google.com/macros/s/AKfycbzA9Wb60DTsmHkQBRGanzqFFSlOTld8s795PVxxyjIKmG9dR_eDVflK_fA77zZUcNuF/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbx57PDyndshnQKajuPDT0XO9VNRs-4pEabAI3ZUlh-5s2wIZjQcDHImvh7SXUpyFLwo/exec';
 
     /* Jika sedang berjalan di dalam Apps Script, jangan ganggu */
     if (window.google && google.script && google.script.run) return;
@@ -1143,13 +1143,14 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       ACT.ua = () => form('Tambah Pengguna', f(), sv);
       ACT.ue = d => form('Sunting Pengguna', f(cur[d.i]), o => sv({ ...o, id: cur[d.i].id }));
       ACT.ur = d => go(async () => { const x = await call('users.reset', { id: cur[d.i].id }); info('Kata laluan direset', `<p>ID: <b>${esc(cur[d.i].id)}</b><br>Kata laluan sementara: <b>${x.tmp}</b></p>`); });
+      ACT.ux = d => { const x = cur[d.i]; form('Padam Pengguna', [{ t: 'note', l: `Padam akaun <b>${esc(x.nama)}</b> (ID: <b>${esc(x.id)}</b>, ${esc(x.peranan)}) secara kekal? Tindakan ini <b>tidak boleh dibatalkan</b>. Rekod lama (kehadiran, bayaran, RPH) kekal dalam sistem.` }, { k: 'sahkan', l: 'Taip ID pengguna untuk mengesahkan', r: 1 }], async o => { await call('users.del', { id: x.id, sahkan: o.sahkan }); toast('Akaun dipadam'); V.users(); return true; }); };
       ACT.uv = d => go(async () => { await call('users.approve', { id: cur[d.i].id, lulus: d.l === '1' }); toast(d.l === '1' ? 'Akaun diluluskan' : 'Akaun ditolak'); V.users(); });
       $('#main').innerHTML = `<div class="bar"><h2>Pengguna</h2><button class="p" data-a="ua">+ Tambah</button></div><div class="row"><input id="uq" placeholder="Cari nama / ID / e-mel..."><select id="up">${opt([['', 'Semua peranan'], 'Pentadbir', 'Guru', 'Ibu Bapa'])}</select></div><div id="ut"></div>`;
       const draw = () => {
         const q = norm($('#uq').value), p = $('#up').value;
         cur = r.filter(x => (!q || norm(x.id + ' ' + x.nama + ' ' + x.email).includes(q)) && (!p || x.peranan === p));
         $('#ut').innerHTML = tbl([['id', 'ID'], ['nama', 'Nama'], ['peranan', 'Peranan / Jawatan', jaw], ['email', 'E-mel'], ['aktif', 'Status', x => chip(x.aktif)]], cur,
-          (x, i) => x.peranan === 'Pentadbir' ? `<button data-a="ue" data-i="${i}">Sunting</button>` : x.aktif === 'Menunggu' ? `<button class="p" data-a="uv" data-l="1" data-i="${i}">Lulus</button><button class="d" data-a="uv" data-l="0" data-i="${i}">Tolak</button>` : `<button data-a="ue" data-i="${i}">Sunting</button><button data-a="ur" data-i="${i}">Reset</button>`) + `<p class="em">${cur.length} daripada ${r.length} pengguna</p>`;
+          (x, i) => x.peranan === 'Pentadbir' ? `<button data-a="ue" data-i="${i}">Sunting</button>` : x.aktif === 'Menunggu' ? `<button class="p" data-a="uv" data-l="1" data-i="${i}">Lulus</button><button class="d" data-a="uv" data-l="0" data-i="${i}">Tolak</button>` : `<button data-a="ue" data-i="${i}">Sunting</button><button data-a="ur" data-i="${i}">Reset</button><button class="d" data-a="ux" data-i="${i}">Padam</button>`) + `<p class="em">${cur.length} daripada ${r.length} pengguna</p>`;
       };
       $('#uq').oninput = draw; $('#up').onchange = draw; draw();
     };
