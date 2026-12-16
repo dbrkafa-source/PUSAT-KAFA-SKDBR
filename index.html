@@ -229,6 +229,10 @@
     /* ===== Nota HURUF BESAR ===== */
     .nota{font-size:11px;font-weight:700;color:#7a5b00;background:#fff8dc;border-left:3px solid #c9a227;padding:6px 8px;border-radius:6px;margin:6px 0;letter-spacing:.2px;text-transform:uppercase}
     #regNama{text-transform:uppercase}
+    .pwk{display:block;position:relative}.pwk input{width:100%;padding-right:48px!important}
+    .pwk .mata{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:36px;margin:0;padding:0;display:grid;place-items:center;border:0;background:none;color:#567;box-shadow:none;cursor:pointer}
+    .pwk .mata:hover,.pwk .mata:active{background:none;transform:translateY(-50%);color:#0b6b3a}
+    .pwk .mata svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     .ex td.ult{white-space:normal;min-width:300px}.ult select,.ult textarea{width:100%;margin:2px 0}.ult textarea{resize:vertical;font:inherit;font-size:13px}#f select[name=pilih]{width:100%;min-width:0}
     .sj{margin-bottom:12px}.sj .gs{margin:8px 0}
 
@@ -431,6 +435,47 @@
     .pgm{border-bottom:1px solid #edf2fa;padding:6px 0}.pgm p{margin:3px 0}
     @media(max-width:960px){body.dlm #sb{inset:0 auto 0 0;border-radius:0}}
     @media(max-width:560px){.kss{grid-template-columns:1fr 1fr}body.dlm .ks{flex-direction:column;align-items:flex-start;padding:12px}.ks b{font-size:18px}.bnr{padding:18px}.bnr img{width:52px;height:52px}}
+
+    /* ===== v1.8: latar biru berwarna, animasi 3D & teknologi ===== */
+    #lg{--g:#1565c0;--g2:#0d3c75;--gd:#ffc94a}
+    #lg a[href="#"]:not(.lk){color:#1565c0!important}
+    #lg .lc a{color:#1565c0!important}
+    #lg button.p{background:linear-gradient(100deg,#1565c0,#5b4bd6 60%,#0aa5c2);border-color:transparent;color:#fff}
+    body #lg .lc{border-top:5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#22d3ee,#8b5cf6,#f472b6,#ffc94a) border-box;box-shadow:0 24px 60px #04103a80}
+    .brand li:before{color:#ffc94a}
+    body:not(.dlm) #bg{background:radial-gradient(circle at 12% 18%,#22d3ee8c,transparent 38%),radial-gradient(circle at 88% 12%,#8b5cf68c,transparent 40%),radial-gradient(circle at 80% 88%,#f472b666,transparent 38%),radial-gradient(circle at 18% 92%,#ffc94a4d,transparent 35%),linear-gradient(150deg,#06163f,#0f3f9e 52%,#0a1c52)}
+    body:not(.dlm) #bg:before{opacity:.1}
+    body.as #bg .sc,#bg .sc{display:block}
+    #bg .fl i{background:linear-gradient(#67e8f966 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,#a78bfa66 1px,transparent 1px) 0 0/60px 60px}
+    #bg .cb b{border-color:var(--w,#67e8f9);background:linear-gradient(135deg,#ffffff30,#ffffff05);box-shadow:inset 0 0 22px var(--w,#67e8f9)}
+    @media (max-width:800px){body:not(.dlm) #bg .fl i{animation:fm 4s linear infinite!important}body:not(.dlm) #bg .cw{animation:fy 7s ease-in-out infinite alternate!important}body:not(.dlm) #bg .cb{animation:sp 24s linear infinite!important}}
+    #tek{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+    body.dlm{background:radial-gradient(circle at 10% 15%,#22d3ee33,transparent 35%),radial-gradient(circle at 92% 10%,#8b5cf633,transparent 38%),radial-gradient(circle at 85% 92%,#f472b626,transparent 35%),radial-gradient(circle at 20% 90%,#ffc94a26,transparent 32%),linear-gradient(180deg,#e3effd,#f5f8ff) fixed}
+    body.dlm #tek{z-index:0}body.dlm #ct{position:relative;z-index:1;background:transparent}body.dlm #main{background:transparent}
+    .bnr{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(115deg,#0d3c91,#1565c0 30%,#5b4bd6 65%,#0aa5c2);background-size:220% 220%;animation:alir 12s ease-in-out infinite alternate}
+    @keyframes alir{to{background-position:100% 100%}}
+    .bnr:before{content:"";position:absolute;z-index:-1;left:-20%;right:-20%;bottom:-45%;height:110%;background:linear-gradient(#ffffff38 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,#ffffff38 1px,transparent 1px) 0 0/34px 34px;transform:perspective(320px) rotateX(62deg);-webkit-mask-image:linear-gradient(transparent,#000 60%);mask-image:linear-gradient(transparent,#000 60%);animation:lantai 2.4s linear infinite}
+    @keyframes lantai{to{background-position:0 34px,0 34px}}
+    .bnr:after{content:"";position:absolute;z-index:-1;top:0;bottom:0;width:28%;left:-35%;background:linear-gradient(90deg,transparent,#ffffff33,transparent);transform:skewX(-18deg);animation:imbas 6s ease-in-out infinite}
+    @keyframes imbas{60%,100%{left:130%}}
+    .orb{position:relative;flex:none;width:118px;height:118px;display:grid;place-items:center;perspective:500px;transform-style:preserve-3d}
+    .orb i{position:absolute;inset:4px;border-radius:50%;border:2px solid #67e8f9cc;animation:orbit 7s linear infinite}
+    .orb i:nth-child(2){border-color:#ffc94acc;animation-duration:9s;animation-name:orbit2}
+    .orb i:nth-child(3){border-color:#f9a8d4cc;animation-duration:11s;animation-name:orbit3}
+    .orb i:after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px #fff9}
+    @keyframes orbit{from{transform:rotateX(70deg) rotateZ(0)}to{transform:rotateX(70deg) rotateZ(360deg)}}
+    @keyframes orbit2{from{transform:rotateY(68deg) rotateX(20deg) rotateZ(0)}to{transform:rotateY(68deg) rotateX(20deg) rotateZ(360deg)}}
+    @keyframes orbit3{from{transform:rotateX(55deg) rotateY(45deg) rotateZ(360deg)}to{transform:rotateX(55deg) rotateY(45deg) rotateZ(0)}}
+    body.dlm .ks{position:relative;overflow:hidden;--w:#1565c0;transition:transform .2s,box-shadow .2s;background:linear-gradient(140deg,#fff 55%,color-mix(in srgb,var(--w) 13%,#fff))}
+    body.dlm .ks:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--w),#22d3ee)}
+    body.dlm .ks:hover{transform:perspective(600px) rotateX(6deg) translateY(-4px);box-shadow:0 14px 26px #1c4f8f2e}
+    body.dlm .kss .ks:nth-child(5n+2){--w:#7c3aed}body.dlm .kss .ks:nth-child(5n+3){--w:#db2777}body.dlm .kss .ks:nth-child(5n+4){--w:#d97706}body.dlm .kss .ks:nth-child(5n+5){--w:#059669}
+    .ks .ki.ki{background:linear-gradient(135deg,var(--w),color-mix(in srgb,var(--w) 55%,#22d3ee));color:#fff;box-shadow:0 6px 12px color-mix(in srgb,var(--w) 35%,transparent)}
+    .pn h3{border-image:linear-gradient(#22d3ee,#8b5cf6,#f472b6) 1}
+    .cta i{background:linear-gradient(#22d3ee,#6d5ae6)}
+    @media(max-width:560px){.orb{width:74px;height:74px}}
+    @media (prefers-reduced-motion:reduce){.bnr,.bnr:before,.bnr:after,.orb i,#bg .sc *{animation:none!important}.bnr:after{display:none}}
+    @media print{#tek{display:none}}
   </style>
   <link rel="preconnect" href="https://script.google.com">
   <link rel="preconnect" href="https://script.googleusercontent.com">
@@ -960,6 +1005,23 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       a.download = n + '.csv';
       a.click();
     };
+    /* Butang mata: lihat / sembunyikan kata laluan */
+    const MATA = tutup => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>${tutup ? '<path d="M4 4l16 16"/>' : ''}</svg>`;
+    function tetapMata(i, b, lihat) {
+      i.type = lihat ? 'text' : 'password'; b.innerHTML = MATA(lihat);
+      b.setAttribute('aria-label', lihat ? 'Sembunyikan kata laluan' : 'Lihat kata laluan'); b.setAttribute('aria-pressed', lihat);
+    }
+    function pasangMata(akar) {
+      akar.querySelectorAll('input[type=password]').forEach(i => {
+        const w = document.createElement('span'), b = document.createElement('button');
+        w.className = 'pwk'; b.type = 'button'; b.className = 'mata';
+        i.setAttribute('autocapitalize', 'none'); i.setAttribute('spellcheck', 'false');
+        i.before(w); w.append(i, b); tetapMata(i, b, false);
+        b.onclick = () => tetapMata(i, b, i.type === 'password');
+      });
+    }
+    const tutupMata = () => document.querySelectorAll('.pwk').forEach(w => tetapMata(w.firstElementChild, w.lastElementChild, false));
+    pasangMata(document);
     function form(title, fs, ok) {
       const d = $('#dlg'); d.className = '';
       d.innerHTML = `
@@ -977,6 +1039,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
             <button class="p">Simpan</button>
           </div>
         </form>`;
+      pasangMata(d);
       if (!d.open) d.showModal();
       $('#fc').onclick = () => d.close();
       $('#f').onsubmit = async e => {
@@ -1014,6 +1077,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       $('#divSignup').style.display = 'block';
     }
     function tutupBorangDaftar() {
+      tutupMata();
       $('#divSignup').style.display = 'none';
       $('#divLogin').style.display = 'block';
     }
@@ -1043,7 +1107,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         .signup(payload);
     }
     /* Maklumat sistem untuk pengaki (footer). Tukar mengikut keperluan. */
-    const SYS = { versi: '1.7.0', kemaskini: '16 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
+    const SYS = { versi: '1.8.0', kemaskini: '17 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
     let LBL = {};
     const hakcipta = () => {
       const o = SYS.pemilik || (T.cfg && T.cfg.org) || (T.pub && T.pub.org) || '';
@@ -1114,7 +1178,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
     const out = () => {
       try { if (T.t) google.script.run.logout(T.t); } catch (e) {}
       T.t = T.u = T.v = null; clearTimeout(flushQ.p); document.body.classList.remove('dlm', 'sbo'); $('nav').innerHTML = ''; EP++; Object.keys(INF).forEach(k => delete INF[k]); Object.keys(C).forEach(k => delete C[k]);
-      $('#app').hidden = true; $('#lg').hidden = false; $('#lp').value = ''; $('#li').value = '';
+      $('#app').hidden = true; $('#lg').hidden = false; $('#lp').value = ''; $('#li').value = ''; tutupMata();
     };
     const gs = (f, ...a) => new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(no)[f](...a));
     gs('pubCfg').then(c => { T.pub = c; hakcipta(); }).catch(() => {});
@@ -1264,7 +1328,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       const kad = (ik, warna, label, nilai, v) => `<${v ? `button data-a="go" data-v="${v}"` : 'div'} class="ks"><i class="ki ${warna}"><svg viewBox="0 0 24 24" aria-hidden="true">${P[ik]}</svg></i><span><small>${label}</small><b>${esc(nilai)}</b></span></${v ? 'button' : 'div'}>`;
       const panel = (t, isi, btn) => `<section class="pn"><header><h3>${t}</h3>${btn || ''}</header>${isi}</section>`;
       const peg = { A: 'PENTADBIR', G: 'GURU', I: 'IBU BAPA' }[d.r], bln = M[new Date().getMonth()] + ' ' + new Date().getFullYear();
-      const kepala = `<div class="bnr"><div><span class="lbl">${peg}</span><h2>Assalamualaikum, ${esc(T.u.paparan || T.u.nama)}!</h2><p>Paparan ${bln} • ${esc(T.cfg.org)}</p></div><img src="${IMG.logo}" alt=""></div>
+      const kepala = `<div class="bnr"><div><span class="lbl">${peg}</span><h2>Assalamualaikum, ${esc(T.u.paparan || T.u.nama)}!</h2><p>Paparan ${bln} • ${esc(T.cfg.org)}</p></div><div class="orb"><i></i><i></i><i></i><img src="${IMG.logo}" alt=""></div></div>
         <div class="rfb"><small>Dikemaskini: ${new Date(CT[ck('dash.get')] || Date.now()).toLocaleTimeString('ms-MY')}</small><button class="p" data-a="rf">↻ Refresh Data</button></div>`;
       const ann = panel('Pengumuman', a.length ? a.map(x => `<div class="pgm"><b>${esc(x.tajuk)}</b> <small>${esc(x.tarikh)}</small><p>${esc(x.mesej)}</p></div>`).join('') : '<p class="em">Tiada pengumuman</p>');
       let isi = '';
@@ -2147,10 +2211,38 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       let s = '<div class="fl"><i></i></div>';
       for (let i = 0; i < n; i++) {
         const z = 40 + Math.random() * 70 | 0;
-        s += `<div class="cw" style="left:${Math.random() * 88 | 0}%;top:${8 + Math.random() * 62 | 0}%;--s:${z}px;animation-duration:${6 + Math.random() * 6 | 0}s"><div class="cb" style="animation-duration:${16 + Math.random() * 18 | 0}s">${FC.map(f => `<b style="transform:${f} translateZ(${z / 2}px)"></b>`).join('')}</div></div>`;
+        s += `<div class="cw" style="--w:${['#67e8f9', '#a78bfa', '#f9a8d4', '#ffc94a'][i % 4]};left:${Math.random() * 88 | 0}%;top:${8 + Math.random() * 62 | 0}%;--s:${z}px;animation-duration:${6 + Math.random() * 6 | 0}s"><div class="cb" style="animation-duration:${16 + Math.random() * 18 | 0}s">${FC.map(f => `<b style="transform:${f} translateZ(${z / 2}px)"></b>`).join('')}</div></div>`;
       }
       sc.innerHTML = s;
       if (matchMedia('(pointer:fine)').matches) { let q = 0; addEventListener('mousemove', e => { if (q || T_dlm()) return; q = requestAnimationFrame(() => { q = 0; sc.style.transform = `rotateY(${(e.clientX / innerWidth - .5) * 8}deg) rotateX(${(.5 - e.clientY / innerHeight) * 6}deg)`; }); }); }
+    })();
+    /* --- Animasi teknologi: rangkaian titik bersambung (log masuk & dashboard sahaja) --- */
+    (() => {
+      const c = document.createElement('canvas'); c.id = 'tek'; c.setAttribute('aria-hidden', 'true'); $('#bg').after(c);
+      const x = c.getContext('2d'), diam = matchMedia('(prefers-reduced-motion: reduce)').matches, W = ['#22d3ee', '#8b5cf6', '#f472b6', '#f4b62c'];
+      let P = [], w, h, lalu = 0;
+      const saiz = () => {
+        w = c.width = innerWidth; h = c.height = innerHeight;
+        P = Array.from({ length: Math.min(60, Math.round(w * h / 22000)) }, (_, i) => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .7, vy: (Math.random() - .5) * .7, w: W[i % 4] }));
+      };
+      const lukis = t => {
+        if (!diam) requestAnimationFrame(lukis);
+        if (t - lalu < 33) return; lalu = t;
+        const masuk = T_dlm();
+        x.clearRect(0, 0, w, h);
+        if (document.hidden || (masuk && !document.querySelector('#main .db'))) return;
+        x.lineWidth = 1;
+        P.forEach((a, i) => {
+          if (!diam) { a.x += a.vx; a.y += a.vy; if (a.x < 0 || a.x > w) a.vx *= -1; if (a.y < 0 || a.y > h) a.vy *= -1; }
+          for (let j = i + 1; j < P.length; j++) {
+            const b = P[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+            if (d < 140) { x.globalAlpha = (1 - d / 140) * (masuk ? .4 : .55); x.strokeStyle = masuk ? '#1565c0' : '#bfe6ff'; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); }
+          }
+          x.globalAlpha = .9; x.fillStyle = a.w; x.beginPath(); x.arc(a.x, a.y, 2.6, 0, 7); x.fill();
+        });
+        x.globalAlpha = 1;
+      };
+      saiz(); addEventListener('resize', saiz); requestAnimationFrame(lukis);
     })();
   </script>
 </body>
