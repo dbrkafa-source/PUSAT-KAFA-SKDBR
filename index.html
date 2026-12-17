@@ -480,7 +480,8 @@
     .duo{display:flex;align-items:center;gap:12px;flex:none}@media(max-width:800px){.brand .duo{justify-content:center}}
     .bnr .bkf{width:96px;height:96px;border-radius:50%;padding:6px;box-shadow:0 6px 18px #00103a55}
     .sbh .lgimg{width:40px;height:40px}.sbh{gap:8px}
-    @media(max-width:560px){.bnr{flex-direction:column-reverse;align-items:flex-start}.bnr .duo{align-self:center}.bnr .bkf{width:72px;height:72px}}
+    .bnr .orb .bkf{width:88px;height:88px;padding:5px}
+    @media(max-width:560px){.bnr{flex-direction:column-reverse;align-items:flex-start}.bnr .duo{align-self:center}.bnr .bkf{width:72px;height:72px}.bnr .orb .bkf{width:56px;height:56px;padding:4px}}
   </style>
   <link rel="preconnect" href="https://script.google.com">
   <link rel="preconnect" href="https://script.googleusercontent.com">
@@ -1333,7 +1334,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       const kad = (ik, warna, label, nilai, v) => `<${v ? `button data-a="go" data-v="${v}"` : 'div'} class="ks"><i class="ki ${warna}"><svg viewBox="0 0 24 24" aria-hidden="true">${P[ik]}</svg></i><span><small>${label}</small><b>${esc(nilai)}</b></span></${v ? 'button' : 'div'}>`;
       const panel = (t, isi, btn) => `<section class="pn"><header><h3>${t}</h3>${btn || ''}</header>${isi}</section>`;
       const peg = { A: 'PENTADBIR', G: 'GURU', I: 'IBU BAPA' }[d.r], bln = M[new Date().getMonth()] + ' ' + new Date().getFullYear();
-      const kepala = `<div class="bnr"><div><span class="lbl">${peg}</span><h2>Assalamualaikum, ${esc(T.u.paparan || T.u.nama)}!</h2><p>Paparan ${bln} • ${esc(T.cfg.org)}</p></div><div class="duo"><div class="orb"><i></i><i></i><i></i><img src="${IMG.logo}" alt="Logo sekolah"></div><img class="bkf" src="${IMG.logoKafa}" alt="Logo KAFA"></div></div>
+      const kepala = `<div class="bnr"><div><span class="lbl">${peg}</span><h2>Assalamualaikum, ${esc(T.u.paparan || T.u.nama)}!</h2><p>Paparan ${bln} • ${esc(T.cfg.org)}</p></div><div class="duo"><div class="orb"><i></i><i></i><i></i><img class="bkf" src="${IMG.logoKafa}" alt="Logo KAFA"></div></div></div>
         <div class="rfb"><small>Dikemaskini: ${new Date(CT[ck('dash.get')] || Date.now()).toLocaleTimeString('ms-MY')}</small><button class="p" data-a="rf">↻ Refresh Data</button></div>`;
       const ann = panel('Pengumuman', a.length ? a.map(x => `<div class="pgm"><b>${esc(x.tajuk)}</b> <small>${esc(x.tarikh)}</small><p>${esc(x.mesej)}</p></div>`).join('') : '<p class="em">Tiada pengumuman</p>');
       let isi = '';
