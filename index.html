@@ -4,7 +4,7 @@
   <base target="_top">
   <meta charset="utf-8">
   <!-- KESELAMATAN: hadkan sumber & destinasi data; jangan hantar alamat halaman ke laman lain -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self'; script-src-attr 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pusat KAFA SKDBR</title>
@@ -503,23 +503,23 @@
         <label>ID Pengguna<input id="li" autocomplete="username"></label>
         <label>Kata Laluan<input id="lp" type="password" autocomplete="current-password"></label>
         <button class="p" id="lb" style="width:100%;margin-top:8px">Log Masuk</button>
-        <div style="text-align:center;margin-top:15px"><a href="#" onclick="bukaBorangDaftar();return false;" style="color:#0b6b3a;text-decoration:none;font-weight:bold;font-size:13px">Belum ada akaun? Daftar di sini</a><br><a href="#" onclick="lupa();return false;" style="color:#567;font-size:12px">Lupa kata laluan?</a></div>
+        <div style="text-align:center;margin-top:15px"><a href="#" data-a="daftarBuka" style="color:#0b6b3a;text-decoration:none;font-weight:bold;font-size:13px">Belum ada akaun? Daftar di sini</a><br><a href="#" data-a="lupaPw" style="color:#567;font-size:12px">Lupa kata laluan?</a></div>
       </div>
       <div id="divSignup" style="display:none">
         <h2>Daftar Akaun</h2><p class="sub">Akaun akan aktif selepas diluluskan pentadbir</p>
         <p class="nota">NOTA: SILA ISI NAMA PENUH DALAM HURUF BESAR. ID PENGGUNA: HURUF KECIL DAN NOMBOR SAHAJA (3-30 AKSARA).</p>
-        <form onsubmit="hantarDaftar(event)">
-          <label>Mendaftar sebagai<select id="regPeranan" onchange="tukarPeranan()"><option value="Ibu Bapa">Ibu Bapa / Penjaga</option><option value="Guru">Guru</option></select></label>
+        <form id="regForm">
+          <label>Mendaftar sebagai<select id="regPeranan"><option value="Ibu Bapa">Ibu Bapa / Penjaga</option><option value="Guru">Guru</option></select></label>
           <label>Jantina<select id="regJantina"><option value="Lelaki">Lelaki</option><option value="Perempuan">Perempuan</option></select></label>
           <label>ID Pengguna<input type="text" id="regId" required></label>
           <label>Nama Penuh<input type="text" id="regNama" required></label>
           <label>E-mel<input type="email" id="regEmail" required></label>
           <label>No. Telefon<input type="text" id="regTelefon"></label>
-          <div id="regAnakBox"><p class="nota">Nama dan umur anak (supaya pentadbir boleh mengenal pasti)</p><div id="regAnak"></div><button type="button" onclick="tambahAnak()">+ Tambah anak</button></div>
+          <div id="regAnakBox"><p class="nota">Nama dan umur anak (supaya pentadbir boleh mengenal pasti)</p><div id="regAnak"></div><button type="button" data-a="anakTambah">+ Tambah anak</button></div>
           <label>Kata Laluan (min. 8 aksara)<input type="password" id="regPassword" required></label>
-          <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" id="regSetuju" style="width:auto;margin-top:3px" required><span>Saya bersetuju dengan <a href="#" onclick="notisPrivasi();return false;">Notis Privasi</a> dan membenarkan data saya serta anak saya diproses untuk pengurusan kelas.</span></label>
+          <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" id="regSetuju" style="width:auto;margin-top:3px" required><span>Saya bersetuju dengan <a href="#" data-a="privasi">Notis Privasi</a> dan membenarkan data saya serta anak saya diproses untuk pengurusan kelas.</span></label>
           <button type="submit" class="p" style="width:100%;margin-top:8px">Daftar Sekarang</button>
-          <button type="button" onclick="tutupBorangDaftar()" style="width:100%;margin-top:6px">Kembali ke Log Masuk</button>
+          <button type="button" data-a="daftarTutup" style="width:100%;margin-top:6px">Kembali ke Log Masuk</button>
         </form>
       </div>
     </section>
@@ -730,7 +730,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       const mg = r.filter(x => x.program === 'Mengaji'), up = r.filter(x => x.program === 'UPKK'), kl = k.find(x => x.id === st.kelasMengaji), guru = kl ? kl.guru : '';
       const lamp = up.length ? `<div class="rpt lamp"><div class="lh"><img class="lgimg" src="${IMG.logo}" width="54" height="54" alt=""><div><h2>${esc(T.cfg.penuh || T.cfg.org)}</h2><small>${esc(st.nama)} • ${esc(st.noPel || '')}</small></div></div><h3 class="tt">LAMPIRAN: PRESTASI UPKK</h3>${progCharts(up)}${tbl([['tarikh', 'Tarikh'], ['tahap', 'Penguasaan'], ['butiran', 'Subjek / topik'], ['markah', 'Markah'], ['ulasan', 'Ulasan']], up)}</div>` : '';
       const sel = mg.length > 1 ? `<div class="noprint row"><select id="rsel">${mg.map((x, i) => `<option value="${i}">${esc(x.tarikh)} — ${esc(x.tahap)}</option>`).join('')}</select></div>` : '';
-      info('', `${sel}<div id="kd">${kad(st, mg[0] || {}, guru)}</div>${lamp}${mg.length ? '' : '<p class="nt noprint">Belum ada rekod bacaan Mengaji. Kad dipaparkan kosong.</p>'}<div class="bt noprint"><button class="p" onclick="print()">🖨 Cetak / Simpan PDF</button></div>`, 1);
+      info('', `${sel}<div id="kd">${kad(st, mg[0] || {}, guru)}</div>${lamp}${mg.length ? '' : '<p class="nt noprint">Belum ada rekod bacaan Mengaji. Kad dipaparkan kosong.</p>'}<div class="bt noprint"><button class="p" data-a="cetak">🖨 Cetak / Simpan PDF</button></div>`, 1);
       if ($('#rsel')) $('#rsel').onchange = e => { $('#kd').innerHTML = kad(st, mg[+e.target.value], guru); };
     };
     ACT.lp = () => go(async () => {
@@ -749,7 +749,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       const [r] = await Promise.all([call('rcp.get', { id: d.id }), muatAset()]), c = T.cfg, e = esc, row = (a, b) => `<tr><td>${a}</td><td>${b}</td></tr>`, rm = +r.jumlah;
       info('', `<div class="rcw"><div class="rcpt" id="rc" style="border-image-source:url(${IMG.ring})"><div class="rh"><h2>${e(c.penuh || c.org)}</h2><div class="rs">RESIT RASMI BAYARAN YURAN</div>${ORN}<h3>RESIT BAYARAN</h3></div>
         <table class="rt">${row('No. Resit', e(r.noResit))}${row('ID Pelajar', e(r.noPel))}${row('Nama Pelajar', e(r.pelajar))}${row(r.program === 'Tahunan' ? 'Yuran' : 'Bulan', r.program === 'Tahunan' ? 'Tahunan (RM ' + r.jumlahBil + ')' : M[r.bulan - 1] + ' (' + e(r.program) + ')')}${row('Tahun', r.tahun)}${r.perkara && r.perkara.length ? row('Perkara Bayaran', r.perkara.map(k => e(k[0]) + ': RM ' + (+k[1]).toFixed(2)).join('<br>')) : ''}${row('Amaun Bayaran', 'RM ' + (Number.isInteger(rm) ? rm : rm.toFixed(2)))}${r.program === 'Tahunan' ? row('Baki Selepas Bayaran', 'RM ' + (+r.baki).toFixed(2)) : ''}${row('Tarikh Bayaran', e(r.tarikh))}${row('Kaedah Bayaran', e(String(r.kaedah).toUpperCase()))}${r.diterima ? row('Diterima Oleh', e(r.diterima)) : ''}${row('Status', '<b class="ds">DISAHKAN</b>')}</table>${meterai()}
-        <div class="rb"><div>Tarikh Sah : <span class="ln2"></span></div><div class="sg2"><div class="ln3"></div>Pengesahan Pihak Pengurusan</div></div></div></div><div class="bt noprint"><button class="p" onclick="print()">🖨 Cetak / Simpan PDF</button></div>`, 1);
+        <div class="rb"><div>Tarikh Sah : <span class="ln2"></span></div><div class="sg2"><div class="ln3"></div>Pengesahan Pihak Pengurusan</div></div></div></div><div class="bt noprint"><button class="p" data-a="cetak">🖨 Cetak / Simpan PDF</button></div>`, 1);
     });
     
     /* ===== Daftar murid & import senarai (Pentadbir dan Guru) ===== */
@@ -1210,7 +1210,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
     }
     $('#lb').onclick = () => go(async () => {
       const r = await gs('login', $('#li').value, $('#lp').value);
-      if (r.otp) return form('Pengesahan 2 Langkah', [{ t: 'note', l: 'Kod 6 digit telah dihantar ke e-mel pentadbir (sah 10 minit).' }, { k: 'kod', l: 'Kod pengesahan', r: 1 }], async o => { await enter(await gs('login2', r.id, o.kod)); return true; });
+      if (r.otp) return form('Pengesahan 2 Langkah', [{ t: 'note', l: r.kunci ? 'Akaun ini dikunci sementara kerana banyak percubaan log masuk gagal. Jika kata laluan anda betul, kod 6 digit telah dihantar ke e-mel berdaftar (sah 10 minit).' : 'Kod 6 digit telah dihantar ke e-mel pentadbir (sah 10 minit).' }, { k: 'kod', l: 'Kod pengesahan', r: 1 }], async o => { await enter(await gs('login2', r.id, o.kod)); return true; });
       return enter(r);
     });
     function lupa() {
@@ -1288,6 +1288,10 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       toast('Kata laluan ditukar');
       return true;
     });
+    /* Pengendali yang dahulunya onclick="..." sebaris (CSP script-src-attr 'none' kini menyekat atribut on*= supaya HTML yang tersuntik tidak boleh menjalankan skrip) */
+    Object.assign(ACT, { daftarBuka: bukaBorangDaftar, daftarTutup: tutupBorangDaftar, lupaPw: () => lupa(), privasi: () => notisPrivasi(), anakTambah: () => tambahAnak(), cetak: () => print() });
+    $('#regForm').addEventListener('submit', hantarDaftar);
+    $('#regPeranan').addEventListener('change', tukarPeranan);
     document.addEventListener('click', e => {
       const a = e.target.closest('[data-a]');
       if (a) { if (a.tagName === 'A') e.preventDefault(); return ACT[a.dataset.a]?.(a.dataset); }
@@ -1763,7 +1767,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         ${hadirJadual(x.hadir)}
         <div class="x4u"><b>Ulasan:</b><p>${e(x.ulasan || ULAS[x.gred] || '')}</p></div>
         <div class="x4s"><div>Disediakan oleh :</div><div>Disahkan oleh</div><div class="ttd"></div><div class="ttd"></div><small>Tandatangan &amp; nama guru penilai</small><small>Tandatangan &amp; cop Guru Besar</small><b>${e(up(x.guruNama))}</b><b>${e(up(c.guruBesar))}</b><div class="tk">Tarikh : <b>${e(tkh(x.tarikh))}</b></div><div class="tk">Tarikh : ........................</div></div>
-      </div></div><div class="bt noprint"><button class="p" onclick="print()">🖨 Cetak / Simpan PDF (A4)</button></div>`, 1);
+      </div></div><div class="bt noprint"><button class="p" data-a="cetak">🖨 Cetak / Simpan PDF (A4)</button></div>`, 1);
     };
     /* ===== Kelas KAFA (bahagian utama): Darjah 1-6, setiap darjah ada Firdaus dan Ma'wa ===== */
     V.kafa = async () => {
