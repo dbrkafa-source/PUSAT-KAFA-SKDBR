@@ -523,6 +523,10 @@
     .btb button{padding:3px 10px;font-size:12px;width:auto}
     .btpr{font-size:11px;color:#000}.btpr h2{margin:0;font-size:16px;text-align:center}.btpr .alm{text-align:center;font-size:11px;margin:2px 0 8px}.btpr h3{text-align:center;margin:8px 0 2px;font-size:14px;letter-spacing:.1em}
     .btpr .ttp{text-align:center;margin:0 0 10px}.btpr table{width:100%;border-collapse:collapse}.btpr th,.btpr td{border:1px solid #555;padding:4px 5px;vertical-align:top}.btpr th{background:#e8edf5}.btpr .n{text-align:right;white-space:nowrap}
+    .btpr .bkp{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;gap:12px;padding-bottom:8px;border-bottom:2px solid #0d3c75;margin-bottom:6px}.btpr .bkp img{width:64px;height:64px;object-fit:contain}.btpr .bkp .alm{margin-bottom:0}
+    .btpr table.sgt{width:100%;border:0;margin-top:4px}.btpr .sgt td{border:0;padding:2px 0;vertical-align:middle}.btpr .sgt td:first-child{width:62px}.btpr .sgt td:nth-child(2){width:10px}
+    .btpr .sgi{width:100%;margin:0;padding:3px 6px;font:inherit;font-size:12px;border:0;border-bottom:1px dashed #7d9cc9;border-radius:0;background:#f1f6fd;color:#000}.btpr .sgi:focus{outline:2px solid #1565c0;background:#fff}
+    @media print{.noprint{display:none!important}.btpr .sgi{background:none!important;border-bottom:1px dotted #555;padding:2px 0;outline:none!important}.btpr .sgi::placeholder{color:transparent}}
     .btpr .rgk td{width:25%}.btpr .sgn{margin-top:36px}.btpr .sgn div{width:42%;text-align:left}.btpr .ln{width:100%;margin:40px 0 4px}
     @media print{.btpr{padding:12mm}.btpr tr.btl{color:#666}}
     .itp [hidden],.itp[hidden],#pbS[hidden]{display:none!important}
@@ -2348,11 +2352,20 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       ], async o => { await call('bt.batal', { id: x.id, sebab: o.sebab }); toast('Rekod dibatalkan'); V.bt(); return true; }); };
       ACT.btx = () => csv('buku-tunai-' + (T.btMod === 'tahun' ? T.btY : T.btB), [['tarikh', 'Tarikh'], ['jenis', 'Jenis'], ['butiran', 'Butiran'], ['kategori', 'Kategori'], ['rujukan', 'Rujukan'], ['akaunL', 'Akaun'], ['masuk', 'Masuk (RM)'], ['keluar', 'Keluar (RM)'], ['bakiTunai', 'Baki Tunai'], ['bakiBank', 'Baki Bank'], ['oleh', 'Direkod'], ['status', 'Status'], ['sebab', 'Sebab batal']],
         [{ butiran: 'Baki dibawa ke hadapan', bakiTunai: k.dibawa.tunai, bakiBank: k.dibawa.bank }, ...k.baris.map(x => ({ ...x, akaunL: x.jenis === 'Pindahan' ? x.akaun + ' -> ' + x.ke : x.akaun, masuk: x.jenis === 'Masuk' ? x.jumlah : '', keluar: x.jenis === 'Keluar' ? x.jumlah : '' })), { butiran: 'Jumlah tempoh ini', masuk: k.masuk, keluar: k.keluar, bakiTunai: k.akhirBaki.tunai, bakiBank: k.akhirBaki.bank }]);
-      ACT.btc = () => { const c = T.cfg || {}; info('', `<div class="btpr"><h2>${esc(c.penuh || c.org || '')}</h2>${c.alamat ? `<p class="alm">${esc(c.alamat)}</p>` : ''}<h3>BUKU TUNAI</h3><p class="ttp">${esc(tempoh)} (${esc(tglM(k.mula))} hingga ${esc(tglM(k.akhir))})</p>
+      ACT.btc = () => {
+        const c = T.cfg || {}, KS = 'kafa.btTt', sv = (() => { try { return JSON.parse(localStorage.getItem(KS) || '{}'); } catch (e) { return {}; } })();
+        const nilai = { pNama: sv.pNama || (T.u.bendahari ? T.u.nama : ''), pJaw: sv.pJaw || 'Guru Bendahari', pTkh: '', sNama: sv.sNama || c.guruBesar || '', sJaw: sv.sJaw || 'Guru Besar', sTkh: '' };
+        const ip = (k, ph) => `<input class="sgi" data-k="${k}" value="${esc(nilai[k])}" placeholder="${ph}" aria-label="${ph}">`;
+        const blok = (t, a) => `<div><div class="ln"></div><b>${t}</b><table class="sgt"><tr><td>Nama</td><td>:</td><td>${ip(a + 'Nama', 'Taip nama')}</td></tr><tr><td>Jawatan</td><td>:</td><td>${ip(a + 'Jaw', 'Taip jawatan')}</td></tr><tr><td>Tarikh</td><td>:</td><td>${ip(a + 'Tkh', 'dd/mm/yyyy')}</td></tr></table></div>`;
+        info('', `<p class="nt noprint">Ruang <b>Nama</b>, <b>Jawatan</b> dan <b>Tarikh</b> pada bahagian tandatangan boleh disunting sebelum dicetak. Nama dan jawatan disimpan untuk cetakan seterusnya.</p>
+        <div class="btpr"><div class="bkp"><img src="${IMG.logo}" alt="Logo sekolah"><div><h2>${esc(c.penuh || c.org || '')}</h2>${c.alamat ? `<p class="alm">${esc(c.alamat)}</p>` : ''}</div>${IMG.logoKafa ? `<img src="${IMG.logoKafa}" alt="Logo KAFA">` : '<span></span>'}</div>
+        <h3>BUKU TUNAI</h3><p class="ttp">${esc(tempoh)} (${esc(tglM(k.mula))} hingga ${esc(tglM(k.akhir))})</p>
         <table class="rgk"><tr><th>Baki dibawa</th><th>Jumlah wang masuk</th><th>Jumlah wang keluar</th><th>Baki akhir</th></tr><tr><td>${RM(k.dibawa.tunai + k.dibawa.bank)}<br><small>Tunai ${RM(k.dibawa.tunai)} • Bank ${RM(k.dibawa.bank)}</small></td><td>${RM(k.masuk)}</td><td>${RM(k.keluar)}</td><td>${RM(k.akhirBaki.tunai + k.akhirBaki.bank)}<br><small>Tunai ${RM(k.akhirBaki.tunai)} • Bank ${RM(k.akhirBaki.bank)}</small></td></tr></table><br>
         ${jadual(true)}
-        <div class="sgn"><div><div class="ln"></div>Disediakan oleh:<br>Nama:<br>Jawatan: Guru Bendahari<br>Tarikh:</div><div><div class="ln"></div>Disemak dan disahkan oleh:<br>Nama:<br>Jawatan: Guru Besar / Pentadbir<br>Tarikh:</div></div>
-        <p class="ft" style="margin-top:14px">Dicetak pada ${esc(tglM(td()))} daripada sistem ${esc(c.org || '')}. Rekod yang dibatalkan dipaparkan untuk tujuan audit dan tidak dikira dalam baki.</p></div><div class="bt noprint"><button class="p" data-a="cetak">🖨 Cetak / Simpan PDF</button></div>`, 1); };
+        <div class="sgn">${blok('Disediakan oleh:', 'p')}${blok('Disemak dan disahkan oleh:', 's')}</div>
+        <p class="ft" style="margin-top:14px">Dicetak pada ${esc(tglM(td()))} daripada sistem ${esc(c.org || '')}. Rekod yang dibatalkan dipaparkan untuk tujuan audit dan tidak dikira dalam baki.</p></div><div class="bt noprint"><button class="p" data-a="cetak">🖨 Cetak / Simpan PDF</button></div>`, 1);
+        $('#dlg').querySelectorAll('.sgi').forEach(e => e.oninput = () => { if (/Tkh$/.test(e.dataset.k)) return; sv[e.dataset.k] = e.value.trim(); try { localStorage.setItem(KS, JSON.stringify(sv)); } catch (x) {} });
+      };
     };
     /* ===== PDPA: Data Saya / Permohonan Data ===== */
     V.pdpa = async () => {
