@@ -489,7 +489,7 @@
     .nt.am{background:#fdf5ef;border-color:#f1d2bd;border-left-color:#b45309}
     .nt.ok{background:#f3f9f5;border-color:#cde4d5;border-left-color:#1f7a43}
     .nota{font-size:12px;font-weight:700;color:#3d3214;background:#fcfaf4;border:1px solid #e7dcbc;border-left:4px solid #b8860b;padding:7px 12px;border-radius:6px;margin:10px 0;letter-spacing:.3px;text-transform:none}
-    #fr{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin-bottom:12px}#fr>*{flex:1 1 150px;margin:0;width:auto}#fr button{flex:0 0 104px;padding:9px 12px}
+    #fr,.frw{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin-bottom:12px}#fr>*,.frw>*{flex:1 1 150px;margin:0;width:auto}#fr button{flex:0 0 104px;padding:9px 12px}.frw button{flex:1 1 150px;padding:9px 12px}
     @media(max-width:560px){#fr>*,#fr button{flex:1 1 calc(50% - 4px)}}
     .ypm{background:#fff;border:1px solid #d8e3f2;border-radius:10px;overflow:hidden;margin:0 0 12px}
     .ypm>h3{margin:0;padding:11px 16px;background:#0d3c75;color:#fff;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-bottom:3px solid #f4b62c}
@@ -512,6 +512,19 @@
     .itp .psm{font-size:13px;font-weight:600;color:#0d3c75}
     .itm{padding:9px 12px;border-bottom:1px solid #eef2f8}.itm span{flex:1}.itm b{font-weight:700;white-space:nowrap}
     .itm em{display:block;font-style:normal;font-size:11px;font-weight:600;color:#1f7a43}.itm.tg em{color:#a06d00}.itm.sdh{background:#fafbfd;color:#6b7a90;cursor:default}
+    .btt{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:820px){.btt{grid-template-columns:repeat(2,minmax(0,1fr))}}.btt .tile{min-width:0}.btt .tile{background:#fff;border:1px solid #d8e3f2;border-left:4px solid var(--gd);border-radius:10px;padding:14px 16px}
+    .btt .tile b{font-size:24px;color:#0d2f5c}.btt .tile span{display:block;margin-top:2px;color:#334a6b}.btt .tile small{display:block;margin-top:8px;font-size:12px;color:#566a85}
+    .bth{margin:16px 0 8px;color:#0d2f5c;font-size:18px}
+    .btb{width:100%;min-width:740px;border-collapse:collapse;font-size:12.5px;background:#fff}.btb td:first-child{white-space:nowrap}.btb td:nth-child(2){min-width:180px}.btb td:nth-child(4){white-space:nowrap}.btb th{background:#0d3c75!important;color:#fff!important;text-align:left;padding:9px 7px;font-weight:700;line-height:1.25}.btb th.n{text-align:right}
+    .btb td{padding:8px 7px;border-bottom:1px solid #e6edf7;vertical-align:top}.btb .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .btb tr.bwa td{background:#fbf9f2;font-weight:700}.btb tr.jum td{background:#f4f7fc;font-weight:700;border-top:2px solid #c9d6ea}
+    .btb td small{display:block;color:#566a85;font-size:11.5px}.btb .neg{color:#b42318}.btb tr.btl td{color:#8a94a6}.btb tr.btl .bx{text-decoration:line-through}
+    .btb .tag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:4px;background:#e2effd;color:#0d3c75;margin-left:4px;vertical-align:1px}.btb .tag.bt0{background:#fde3e3;color:#b42318}
+    .btb button{padding:3px 10px;font-size:12px;width:auto}
+    .btpr{font-size:11px;color:#000}.btpr h2{margin:0;font-size:16px;text-align:center}.btpr .alm{text-align:center;font-size:11px;margin:2px 0 8px}.btpr h3{text-align:center;margin:8px 0 2px;font-size:14px;letter-spacing:.1em}
+    .btpr .ttp{text-align:center;margin:0 0 10px}.btpr table{width:100%;border-collapse:collapse}.btpr th,.btpr td{border:1px solid #555;padding:4px 5px;vertical-align:top}.btpr th{background:#e8edf5}.btpr .n{text-align:right;white-space:nowrap}
+    .btpr .rgk td{width:25%}.btpr .sgn{margin-top:36px}.btpr .sgn div{width:42%;text-align:left}.btpr .ln{width:100%;margin:40px 0 4px}
+    @media print{.btpr{padding:12mm}.btpr tr.btl{color:#666}}
     .itp [hidden],.itp[hidden],#pbS[hidden]{display:none!important}
     .pbm{border:1px solid #d8e3f2;border-radius:8px;margin:10px 0;padding:6px 10px 8px;background:#fff}.pbm legend{font-size:13px;font-weight:700;color:#0d2f5c;padding:0 4px}
     .pbo{display:flex;align-items:flex-start;gap:10px;margin:0;padding:8px 6px;border-bottom:1px solid #eef2f8;cursor:pointer;font-weight:400}.pbo:last-child{border-bottom:0}
@@ -1176,7 +1189,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         { g: 'Guru', i: 'guru', c: [['cuti', 'Cuti Guru'], ['rph', 'RPH'], ['jdl', 'Jadual'], ['alw', 'Elaun'], ['blj', 'Resit Pembelian']] },
         { g: 'Murid', i: 'murid', c: [['stu', 'Pelajar'], ['att', 'Kehadiran'], ['jkafa', 'Jadual KAFA'], ['spbt', 'SPBT']] },
         { g: 'Pentaksiran', i: 'nilai', c: [['prog', 'Kemajuan'], ['exam', 'Peperiksaan']] },
-        { g: 'Kewangan', i: 'wang', c: [['bil', 'Yuran'], ['aging', 'Tunggakan'], ['pay', 'Bayaran']] },
+        { g: 'Kewangan', i: 'wang', c: [['bt', 'Buku Tunai'], ['bil', 'Yuran'], ['aging', 'Tunggakan'], ['pay', 'Bayaran']] },
         { g: 'Tetapan', i: 'set', c: [['kafa', 'Kelas KAFA'], ['cls', 'Mengaji & Tusyen'], ['users', 'Pengguna'], ['ann', 'Pengumuman'], ['aud', 'Audit'], ['pdpa', 'Permohonan Data']] }
       ],
       Guru: [
@@ -1241,7 +1254,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       $('#lg').hidden = true; $('#app').hidden = false;
       $('#org').textContent = T.cfg.org;
       $('#un').textContent = (T.u.paparan || T.u.nama) + ' • ' + T.u.peranan;
-      const mn = MENU[T.u.peranan];
+      const mn = T.u.peranan === 'Guru' && T.u.bendahari ? MENU.Guru.map(x => x.v === 'bil' ? { g: 'Kewangan', i: 'wang', c: [['bt', 'Buku Tunai'], ['bil', 'Yuran'], ['pay', 'Bayaran']] } : x) : MENU[T.u.peranan]; // Guru Bendahari: menu kewangan penuh
       LBL = {};
       mn.forEach(x => x.c ? x.c.forEach(c => { LBL[c[0]] = [x.g, c[1]]; }) : (LBL[x.v] = ['', x.l]));
       $('nav').innerHTML = buildNav(mn);
@@ -1433,13 +1446,13 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       const [r, mr] = await Promise.all([D('users.list'), D('stu.list')]); let cur = r;
       const anakNota = x => { if (x.peranan !== 'Ibu Bapa') return ''; const a = mr.filter(s => s.idParent === x.id), d = anakDaftar(x); return a.length ? '<br><small>Anak: ' + a.map(s => esc(s.nama)).join(', ') + '</small>' : d.length ? '<br><small>Dinyatakan: ' + d.map(c => esc(c.nama) + ' (' + c.umur + ')').join(', ') + '</small>' : ''; };
       const TG = [['', 'KAFA sahaja'], ['Mengaji', '+ Mengaji'], ['Tusyen', '+ Tusyen'], ['Mengaji,Tusyen', '+ Mengaji & Tusyen']];
-      const jaw = x => x.peranan === 'Guru' ? 'Guru Sekolah KAFA' + (x.tugas ? ' <small>(+ ' + esc(x.tugas.replace(',', ' & ')) + ')</small>' : '') : esc(x.peranan);
+      const jaw = x => x.peranan === 'Guru' ? 'Guru Sekolah KAFA' + (x.tugas ? ' <small>(+ ' + esc(x.tugas.replace(',', ' & ')) + ')</small>' : '') + (x.bendahari === 'Ya' ? ' <span class="c bl">Bendahari</span>' : '') : esc(x.peranan);
       const f = (x = {}) => [
         { k: 'id', l: 'ID Log Masuk', v: x.id, d: !!x.id, r: 1 }, { k: 'nama', l: 'Nama', v: x.nama, r: 1 },
         { k: 'peranan', l: 'Peranan', t: 'select', o: x.id ? [x.peranan] : ['Guru', 'Ibu Bapa', 'Pentadbir'], v: x.peranan },
         { k: 'email', l: 'E-mel (wajib untuk ibu bapa)', t: 'email', v: x.email }, { k: 'telefon', l: 'Telefon', v: x.telefon },
         { k: 'jantina', l: 'Jantina (untuk gelaran Ustaz/Ustazah/Encik/Puan)', t: 'select', o: [['', '—'], 'Lelaki', 'Perempuan'], v: x.jantina },
-        ...(!x.id || x.peranan === 'Guru' ? [{ k: 'tugas', l: 'Tugas tambahan guru (semua guru ialah Guru Sekolah KAFA)', t: 'select', o: TG, v: x.tugas }] : []),
+        ...(!x.id || x.peranan === 'Guru' ? [{ k: 'tugas', l: 'Tugas tambahan guru (semua guru ialah Guru Sekolah KAFA)', t: 'select', o: TG, v: x.tugas }, { k: 'bendahari', l: 'Guru Bendahari (mengurus Buku Tunai, pengesahan bayaran dan tuntutan pembelian)', t: 'select', o: [['', 'Tidak'], ['Ya', 'Ya, lantik sebagai Guru Bendahari']], v: x.bendahari || '' }] : []),
         { k: 'aktif', l: 'Aktif', t: 'select', o: ['Ya', 'Tidak'], v: x.aktif }
       ];
       const sv = async o => {
@@ -1653,7 +1666,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       let r = [], cm = [];
       const ld = () => go(async () => {
         r = await D('bil.list', { bulan: $('#fb').value, tahun: $('#fy').value, status: $('#fs').value });
-        $('#bo').innerHTML = R === 'Ibu Bapa' ? bilKad(r) : tbl(c, r, (x, i) => (AD ? wa(x) : '') + (R !== 'Ibu Bapa' && (x.status === 'Belum Bayar' || x.status === 'Separa') ? `<button class="p" data-a="tn" data-i="${i}">Rekod Tunai</button>` : '') + (R === 'Ibu Bapa' && x.status === 'Belum Bayar' ? `<button class="p" data-a="by" data-i="${i}">Bayar</button>` : '') + (R !== 'Guru' ? (x.resit || []).map(q => `<button data-a="rc" data-id="${q.id}">Resit ${esc(q.no)}</button>`).join('') : ''));
+        $('#bo').innerHTML = R === 'Ibu Bapa' ? bilKad(r) : tbl(c, r, (x, i) => (AD ? wa(x) : '') + (R !== 'Ibu Bapa' && (x.status === 'Belum Bayar' || x.status === 'Separa') ? `<button class="p" data-a="tn" data-i="${i}">Rekod Tunai</button>` : '') + (R === 'Ibu Bapa' && x.status === 'Belum Bayar' ? `<button class="p" data-a="by" data-i="${i}">Bayar</button>` : '') + (R !== 'Guru' || T.u.bendahari ? (x.resit || []).map(q => `<button data-a="rc" data-id="${q.id}">Resit ${esc(q.no)}</button>`).join('') : ''));
         if (R === 'Guru') {
           cm = await D('cash.list');
           $('#tm').innerHTML = cm.length ? '<h3 style="margin-top:22px">Rekod tunai saya</h3><p class="nt">Rekod berstatus Menunggu akan disahkan oleh pentadbir selepas wang diserahkan.</p>' + tbl([['tarikh', 'Tarikh'], ['pelajar', 'Pelajar'], ['bulan', 'Tempoh', tpm], ['jumlah', 'Jumlah', x => RM(x.jumlah)], ['status', 'Status', x => chip(x.status)], ['catatan', 'Catatan', x => esc(x.catatan || '')]], cm, (x, i) => x.status === 'Menunggu' ? `<button class="d" data-a="tc" data-i="${i}">Batal</button>` : '') : '';
@@ -1790,8 +1803,8 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       ACT.ar = d => { const c = k.kelas[d.i]; form('Kadar Elaun — ' + esc(c.nama), [{ t: 'note', l: 'Jumlah yang guru terima bagi <b>setiap pelajar yang sudah membayar</b> yuran bulanan (' + RM(c.yuran) + '). Tuntutan yang sudah dihantar tidak berubah.' }, { k: 'kadar', l: 'Elaun setiap pelajar berbayar (RM)', t: 'number', v: c.kadar || '', r: 1 }], async o => { await call('alw.rate', { kelasId: c.id, kadar: o.kadar }); V.alw(); return true; }); };
       ACT.ax = d => { const x = r[d.i]; info('Butiran Tuntutan — ' + esc(x.guru) + ' (' + M[x.bulan - 1] + ' ' + x.tahun + ')', tbl([['pelajar', 'Pelajar', y => esc(y.pelajar) + (y.noPel ? ' <small>' + esc(y.noPel) + '</small>' : '')], ['kelas', 'Kelas'], ['program', 'Program', y => esc(PL(y.program))], ['elaun', 'Elaun', y => RM(y.elaun)]], x.butiran) + `<p><b>Jumlah: ${RM(x.jumlah)}</b></p>`, 1); };
       ACT.as = d => go(async () => { await call('alw.status', { id: r[d.i].id, status: d.s }); V.alw(); });
-      ACT.ad = d => form('Pembayaran Elaun', [{ k: 'rujukan', l: 'No. rujukan', r: 1 }], async o => {
-        await call('alw.status', { id: r[d.i].id, status: 'Sudah Dibayar', rujukan: o.rujukan });
+      ACT.ad = d => form('Pembayaran Elaun', [{ t: 'note', l: 'Bayaran elaun akan direkod sebagai <b>wang keluar</b> dalam Buku Tunai secara automatik.' }, { k: 'akaun', l: 'Dibayar daripada akaun', t: 'select', o: [['Bank', 'Bank'], ['Tunai', 'Tunai']] }, { k: 'rujukan', l: 'No. rujukan', r: 1 }], async o => {
+        await call('alw.status', { id: r[d.i].id, status: 'Sudah Dibayar', rujukan: o.rujukan, akaun: o.akaun });
         V.alw();
         return true;
       });
@@ -2258,7 +2271,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
     });
     /* ===== Resit pembelian (Guru & Pentadbir) ===== */
     V.blj = async () => {
-      const AD = T.u.peranan === 'Pentadbir', r = await D('blj.list');
+      const AD = T.u.peranan === 'Pentadbir' || !!T.u.bendahari, r = await D('blj.list');
       const jumlah = f => RM(r.filter(f).reduce((a, x) => a + (+x.jumlah || 0), 0));
       ACT.bla = () => form('Muat Naik Resit Pembelian', [
         { k: 'jenis', l: 'Jenis', t: 'select', o: [['Tuntutan', 'Guna duit sendiri (mohon claim)'], ['Duit KAFA', 'Guna duit KAFA (bukti perbelanjaan)']] },
@@ -2269,16 +2282,77 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         await call('blj.save', { jenis: o.jenis, program: o.program, tarikh: o.tarikh, jumlah: o.jumlah, nama: f.name, mime: f.type, data: await b64(f) });
         toast('Resit disimpan'); V.blj(); return true;
       });
-      const tukar = (id, status, catatan) => call('blj.status', { id, status, catatan }).then(() => { toast('Status dikemas kini'); V.blj(); return true; });
+      const tukar = (id, status, catatan, akaun) => call('blj.status', { id, status, catatan, akaun }).then(() => { toast('Status dikemas kini'); V.blj(); return true; });
       ACT.bll = d => go(() => tukar(d.id, 'Diluluskan'));
-      ACT.blp = d => go(() => tukar(d.id, 'Sudah Dibayar'));
+      ACT.blp = d => form('Tanda Tuntutan Dibayar', [{ t: 'note', l: 'Bayaran balik ini akan direkod sebagai <b>wang keluar</b> dalam Buku Tunai secara automatik.' }, { k: 'akaun', l: 'Dibayar daripada akaun', t: 'select', o: [['Bank', 'Bank'], ['Tunai', 'Tunai']] }], o => tukar(d.id, 'Sudah Dibayar', '', o.akaun));
       ACT.blt = d => form('Tolak Tuntutan', [{ k: 'catatan', l: 'Sebab', t: 'textarea' }], o => tukar(d.id, 'Ditolak', o.catatan));
       ACT.blb = d => go(async () => { await call('blj.batal', { id: d.id }); toast('Dibatalkan'); V.blj(); });
       const btn = (a, id, l, k) => `<button class="${k || ''}" data-a="${a}" data-id="${id}">${l}</button>`;
       $('#main').innerHTML = `<div class="bar"><h2>Resit Pembelian</h2><button class="p" data-a="bla">+ Muat Naik Resit</button></div>
         <div class="jw-r"><span>TUNTUTAN MENUNGGU <b>${jumlah(x => x.status === 'Menunggu')}</b></span><span>LULUS, BELUM DIBAYAR <b>${jumlah(x => x.status === 'Diluluskan')}</b></span><span>TUNTUTAN DIBAYAR <b>${jumlah(x => x.status === 'Sudah Dibayar')}</b></span><span>DIBELANJA DUIT KAFA <b>${jumlah(x => x.status === 'Direkodkan')}</b></span></div>` +
         tbl([...(AD ? [['oleh', 'Oleh']] : []), ['program', 'Nama Program'], ['tarikh', 'Tarikh'], ['jumlah', 'Jumlah', x => RM(x.jumlah)], ['fail', 'Resit', x => !x.fail ? '-' : AD ? `<a href="${esc(x.fail)}" target="_blank" rel="noopener">Lihat resit</a>` : 'Dimuat naik'], ['jenis', 'Jenis', x => x.jenis === 'Tuntutan' ? 'Claim' : 'Duit KAFA'], ['status', 'Status', x => chip(x.status) + (x.catatan ? '<br><small>' + esc(x.catatan) + '</small>' : '')]], r,
-          x => (AD && x.status === 'Menunggu' ? btn('bll', x.id, 'Lulus', 'p') + btn('blt', x.id, 'Tolak', 'd') : '') + (AD && x.status === 'Diluluskan' ? btn('blp', x.id, 'Tanda dibayar', 'p') : '') + (x.olehId === T.u.id && ['Menunggu', 'Direkodkan'].includes(x.status) ? btn('blb', x.id, 'Batal') : ''));
+          x => (AD && x.olehId !== T.u.id && x.status === 'Menunggu' ? btn('bll', x.id, 'Lulus', 'p') + btn('blt', x.id, 'Tolak', 'd') : '') + (AD && x.olehId !== T.u.id && x.status === 'Diluluskan' ? btn('blp', x.id, 'Tanda dibayar', 'p') : '') + (x.olehId === T.u.id && ['Menunggu', 'Direkodkan'].includes(x.status) ? btn('blb', x.id, 'Batal') : ''));
+    };
+    /* ===== Buku Tunai (Pentadbir & Guru Bendahari) ===== */
+    V.bt = async () => {
+      T.btMod = T.btMod || 'bulan'; T.btB = T.btB || td().slice(0, 7); T.btY = T.btY || Y;
+      const q = T.btMod === 'tahun' ? { mod: 'tahun', tahun: T.btY } : { mod: 'bulan', bulan: T.btB };
+      const k = await call('bt.buku', q), MB = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
+      const n2 = v => (+v || 0).toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), nb = v => `<span class="${+v < -0.001 ? 'neg' : ''}">${n2(v)}</span>`;
+      const tempoh = T.btMod === 'tahun' ? 'Tahun ' + T.btY : 'Bulan ' + MB[+T.btB.slice(5) - 1] + ' ' + T.btB.slice(0, 4);
+      const akaun = x => x.jenis === 'Pindahan' ? esc(x.akaun) + ' → ' + esc(x.ke) : esc(x.akaun);
+      const butir = x => `<span class="bx">${esc(x.butiran)}</span>${x.sumber !== 'Manual' ? '<span class="tag">Automatik</span>' : ''}${x.status !== 'Aktif' ? '<span class="tag bt0">Dibatalkan</span>' : ''}<small>${esc(x.kategori)}${x.jenis === 'Pindahan' ? ' • ' + RM(x.jumlah) : ''}${x.lampiran ? ` • <a href="${esc(x.lampiran)}" target="_blank" rel="noopener">Lampiran</a>` : ''}</small>${x.status !== 'Aktif' ? `<small>Sebab batal: ${esc(x.sebab)} (${esc(x.olehBatal)})</small>` : ''}`;
+      const baris = (pr, x, i) => `<tr class="${x.status !== 'Aktif' ? 'btl' : ''}"><td>${esc(tglM(x.tarikh))}</td><td>${pr ? esc(x.butiran) + (x.status !== 'Aktif' ? ' [DIBATALKAN: ' + esc(x.sebab) + ']' : '') : butir(x)}</td><td>${esc(x.rujukan || '')}</td><td>${akaun(x)}</td><td class="n">${x.jenis === 'Masuk' ? n2(x.jumlah) : ''}</td><td class="n">${x.jenis === 'Keluar' ? n2(x.jumlah) : ''}</td><td class="n">${nb(x.bakiTunai)}</td><td class="n">${nb(x.bakiBank)}</td>${pr ? '' : `<td>${esc(x.oleh)}</td><td>${x.status === 'Aktif' ? `<button class="d" data-a="btb" data-i="${i}">Batal</button>` : ''}</td>`}</tr>`;
+      const jadual = pr => `<table class="${pr ? '' : 'btb'}"><thead><tr><th>Tarikh</th><th>Butiran</th><th>Rujukan</th><th>Akaun</th><th class="n">Masuk (RM)</th><th class="n">Keluar (RM)</th><th class="n">Baki Tunai</th><th class="n">Baki Bank</th>${pr ? '' : '<th>Direkod</th><th></th>'}</tr></thead><tbody>
+        <tr class="bwa"><td></td><td><b>Baki dibawa ke hadapan</b></td><td></td><td></td><td></td><td></td><td class="n"><b>${nb(k.dibawa.tunai)}</b></td><td class="n"><b>${nb(k.dibawa.bank)}</b></td>${pr ? '' : '<td></td><td></td>'}</tr>
+        ${k.baris.map((x, i) => baris(pr, x, i)).join('')}
+        <tr class="jum"><td colspan="4"><b>Jumlah tempoh ini</b></td><td class="n">${n2(k.masuk)}</td><td class="n">${n2(k.keluar)}</td><td class="n">${nb(k.akhirBaki.tunai)}</td><td class="n">${nb(k.akhirBaki.bank)}</td>${pr ? '' : '<td></td><td></td>'}</tr></tbody></table>`;
+      const tl = (v, l, sub) => `<div class="tile"><b>${RM(v)}</b><span>${l}</span>${sub ? `<small>${sub}</small>` : ''}</div>`;
+      $('#main').innerHTML = `<div class="bar"><h2>Buku Tunai</h2><span class="bts"><button class="p" data-a="btm">+ Wang Masuk</button><button class="p" data-a="btk">− Wang Keluar</button><button data-a="btp">⇄ Pindahan Tunai/Bank</button></span></div>
+        <div class="frw"><select id="btMod" aria-label="Tempoh">${opt([['bulan', 'Bulanan'], ['tahun', 'Tahunan']], T.btMod)}</select>${T.btMod === 'tahun' ? `<input id="btY" type="number" min="2000" max="2099" value="${esc(T.btY)}" aria-label="Tahun">` : `<input id="btB" type="month" value="${esc(T.btB)}" aria-label="Bulan">`}<button data-a="btc">🖨 Cetak A4</button><button data-a="btx">CSV</button></div>
+        <div class="tiles btt">${tl(k.dibawa.tunai + k.dibawa.bank, 'Baki dibawa', 'Tunai ' + RM(k.dibawa.tunai) + ' • Bank ' + RM(k.dibawa.bank))}${tl(k.masuk, 'Jumlah wang masuk')}${tl(k.keluar, 'Jumlah wang keluar')}${tl(k.akhirBaki.tunai + k.akhirBaki.bank, 'Baki akhir', 'Tunai ' + RM(k.akhirBaki.tunai) + ' • Bank ' + RM(k.akhirBaki.bank))}</div>
+        <h3 class="bth">${esc(tempoh)}</h3><div class="tw">${jadual(false)}</div>
+        <p class="nt">Terimaan yuran yang disahkan dan resit pembelian yang dibayar direkod <b>secara automatik</b>. Rekod tidak boleh dipadam; rekod yang salah <b>dibatalkan dengan sebab</b> dan dicatat dalam Audit.</p>`;
+      $('#btMod').onchange = e => { T.btMod = e.target.value; go(V.bt); };
+      if ($('#btB')) $('#btB').onchange = e => { if (e.target.value) { T.btB = e.target.value; go(V.bt); } };
+      if ($('#btY')) $('#btY').onchange = e => { T.btY = +e.target.value || Y; go(V.bt); };
+      const lamp = { k: 'lampiran', l: 'Lampiran (pilihan: resit / slip, PDF/JPG/PNG, maks 3MB)', t: 'file' };
+      const hantar = async (a, o) => {
+        const f = o.lampiran, q = { ...o }; delete q.lampiran;
+        if (f) { if (f.size > 3e6) throw new Error('Lampiran melebihi 3MB'); Object.assign(q, { nama: f.name, mime: f.type, data: await b64(f) }); }
+        await call(a, q); toast('Rekod disimpan dalam Buku Tunai'); V.bt(); return true;
+      };
+      const catat = (jenis, kat) => form('Wang ' + jenis, [
+        { t: 'note', l: 'Rekod akan dicatat dalam Buku Tunai dan Audit. Rekod <b>tidak boleh dipadam</b>; jika tersilap, batalkan dengan menyatakan sebab.' },
+        { k: 'tarikh', l: 'Tarikh', t: 'date', v: td(), r: 1 },
+        { k: 'akaun', l: 'Akaun', t: 'select', o: ['Tunai', 'Bank'] },
+        { k: 'kategori', l: 'Kategori', t: 'select', o: kat },
+        { k: 'butiran', l: 'Butiran', r: 1 },
+        { k: 'rujukan', l: 'No. rujukan / resit / baucar' },
+        { k: 'jumlah', l: 'Jumlah (RM)', t: 'number', r: 1 }, lamp
+      ], o => hantar(jenis === 'Masuk' ? 'bt.masuk' : 'bt.keluar', o));
+      ACT.btm = () => catat('Masuk', k.katMasuk);
+      ACT.btk = () => catat('Keluar', k.katKeluar);
+      ACT.btp = () => form('Pindahan Tunai/Bank', [
+        { t: 'note', l: 'Contoh: wang tunai yuran yang dimasukkan ke akaun bank, atau pengeluaran tunai daripada bank. Pindahan tidak mengubah jumlah keseluruhan, hanya baki Tunai dan Bank.' },
+        { k: 'tarikh', l: 'Tarikh', t: 'date', v: td(), r: 1 },
+        { k: 'akaun', l: 'Daripada akaun', t: 'select', o: [['Tunai', 'Tunai'], ['Bank', 'Bank']] },
+        { k: 'ke', l: 'Ke akaun', t: 'select', o: [['Bank', 'Bank'], ['Tunai', 'Tunai']] },
+        { k: 'jumlah', l: 'Jumlah (RM)', t: 'number', r: 1 },
+        { k: 'rujukan', l: 'No. rujukan / slip deposit' },
+        { k: 'butiran', l: 'Catatan (pilihan)' }, lamp
+      ], o => hantar('bt.pindah', o));
+      ACT.btb = d => { const x = k.baris[d.i]; form('Batal Rekod Buku Tunai', [
+        { t: 'note', l: `<b>${esc(tglM(x.tarikh))}</b> • ${esc(x.jenis)} • ${akaun(x)} • <b>${RM(x.jumlah)}</b><br>${esc(x.butiran)}${x.sumber !== 'Manual' ? '<br>Rekod ini dijana secara automatik daripada sistem. Pembatalan tidak mengubah rekod asal (bayaran / tuntutan).' : ''}` },
+        { k: 'sebab', l: 'Sebab pembatalan (direkod dalam Audit)', t: 'textarea', r: 1 }
+      ], async o => { await call('bt.batal', { id: x.id, sebab: o.sebab }); toast('Rekod dibatalkan'); V.bt(); return true; }); };
+      ACT.btx = () => csv('buku-tunai-' + (T.btMod === 'tahun' ? T.btY : T.btB), [['tarikh', 'Tarikh'], ['jenis', 'Jenis'], ['butiran', 'Butiran'], ['kategori', 'Kategori'], ['rujukan', 'Rujukan'], ['akaunL', 'Akaun'], ['masuk', 'Masuk (RM)'], ['keluar', 'Keluar (RM)'], ['bakiTunai', 'Baki Tunai'], ['bakiBank', 'Baki Bank'], ['oleh', 'Direkod'], ['status', 'Status'], ['sebab', 'Sebab batal']],
+        [{ butiran: 'Baki dibawa ke hadapan', bakiTunai: k.dibawa.tunai, bakiBank: k.dibawa.bank }, ...k.baris.map(x => ({ ...x, akaunL: x.jenis === 'Pindahan' ? x.akaun + ' -> ' + x.ke : x.akaun, masuk: x.jenis === 'Masuk' ? x.jumlah : '', keluar: x.jenis === 'Keluar' ? x.jumlah : '' })), { butiran: 'Jumlah tempoh ini', masuk: k.masuk, keluar: k.keluar, bakiTunai: k.akhirBaki.tunai, bakiBank: k.akhirBaki.bank }]);
+      ACT.btc = () => { const c = T.cfg || {}; info('', `<div class="btpr"><h2>${esc(c.penuh || c.org || '')}</h2>${c.alamat ? `<p class="alm">${esc(c.alamat)}</p>` : ''}<h3>BUKU TUNAI</h3><p class="ttp">${esc(tempoh)} (${esc(tglM(k.mula))} hingga ${esc(tglM(k.akhir))})</p>
+        <table class="rgk"><tr><th>Baki dibawa</th><th>Jumlah wang masuk</th><th>Jumlah wang keluar</th><th>Baki akhir</th></tr><tr><td>${RM(k.dibawa.tunai + k.dibawa.bank)}<br><small>Tunai ${RM(k.dibawa.tunai)} • Bank ${RM(k.dibawa.bank)}</small></td><td>${RM(k.masuk)}</td><td>${RM(k.keluar)}</td><td>${RM(k.akhirBaki.tunai + k.akhirBaki.bank)}<br><small>Tunai ${RM(k.akhirBaki.tunai)} • Bank ${RM(k.akhirBaki.bank)}</small></td></tr></table><br>
+        ${jadual(true)}
+        <div class="sgn"><div><div class="ln"></div>Disediakan oleh:<br>Nama:<br>Jawatan: Guru Bendahari<br>Tarikh:</div><div><div class="ln"></div>Disemak dan disahkan oleh:<br>Nama:<br>Jawatan: Guru Besar / Pentadbir<br>Tarikh:</div></div>
+        <p class="ft" style="margin-top:14px">Dicetak pada ${esc(tglM(td()))} daripada sistem ${esc(c.org || '')}. Rekod yang dibatalkan dipaparkan untuk tujuan audit dan tidak dikira dalam baki.</p></div><div class="bt noprint"><button class="p" data-a="cetak">🖨 Cetak / Simpan PDF</button></div>`, 1); };
     };
     /* ===== PDPA: Data Saya / Permohonan Data ===== */
     V.pdpa = async () => {
