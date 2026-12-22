@@ -401,8 +401,9 @@
     .jw em{display:inline-block;margin-left:6px;font-style:normal;font-size:9px;border:1px solid #e3c25a;color:#e3c25a;border-radius:3px;padding:0 5px}.jw-g thead em{display:block;width:max-content;margin:4px auto 0}
     .jw-s{border:1px solid #dbe3dc;border-left:4px solid var(--jl);border-radius:4px;background:#fff;color:#12261b;padding:7px 9px;line-height:1.3;overflow-wrap:anywhere}.jw-s b{display:block;font-size:12.5px}.jw-s small{font-size:11px;color:#5b6d61}.jw-s.jw-Rehat{background:#f1f5f9}
     .jw-m{display:none}.jw-m section{background:#fff;border:1px solid #dbe3dc;border-radius:8px;overflow:hidden;margin-bottom:10px}.jw-m section.jw-kini{border:2px solid #b8860b}.jw-m h4{margin:0;padding:9px 12px;background:#0b2a1d;color:#fff;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.jw-m p{margin:0;padding:10px 12px;font-size:13px;color:#5b6d61}
-    .jw-b{display:flex;gap:10px;align-items:center;padding:6px 10px}.jw-b time{width:48px;font:700 13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#0b2a1d}.jw-b .jw-s{flex:1}
+    .jw-b{display:block;padding:8px 12px;border-bottom:1px solid #eef2ee}.jw-b:last-child{border-bottom:0}.jw-b time{display:block;margin-bottom:5px;font-weight:700;font-size:13.5px;color:#0b2a1d}.jw-b .jw-s{display:block}.jw-b .jw-s small{display:block;margin-top:2px}
     @media (max-width:700px){.jw-g{display:none}.jw-m{display:block}}
+    .jhi>div{display:flex;flex-direction:column;gap:3px}.jhi-m b{font-size:14px;color:#0b2a1d}.jhi-k{font-weight:700;font-size:15px}.jhi-s{font-size:13px;color:#5b6d61}
 
     /* ===== v1.7: tema biru & dashboard baharu ===== */
     body.dlm{--g:#1565c0;--g2:#0d3c75;--gd:#f4b62c;--line:#d8e3f2;--sf:#eef4fd;--mut:#566a85;--t:#172a45;background:linear-gradient(180deg,#e3effd,#f3f8ff 60%) fixed}
@@ -1183,7 +1184,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         .signup(payload);
     }
     /* Maklumat sistem untuk pengaki (footer). Tukar mengikut keperluan. */
-    const SYS = { versi: '1.9.0', kemaskini: '20 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
+    const SYS = { versi: '1.9.2', kemaskini: '22 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
     let LBL = {};
     const hakcipta = () => {
       const o = SYS.pemilik || (T.cfg && T.cfg.org) || (T.pub && T.pub.org) || '';
@@ -1435,7 +1436,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         isi = `<div class="kss">${kad('kelas', 'bi', 'Kelas saya', d.kafa.length + d.kls.length, 'kafa')}${kad('murid', 'bi', 'Murid (jumlah kelas)', nm, 'stu')}${kad('jam', 'em2', 'Slot hari ini', d.jad.length, 'jdl')}${kad('wang', 'hj', 'Elaun diluluskan', RM(d.el), 'alw')}${kad('hadir', 'em2', 'Cuti menunggu', d.cm, 'cuti')}</div>
           ${d.cd ? `<p class="nt ok">Cuti ${esc(d.cd.jenis)} diluluskan: ${esc(d.cd.mula)} hingga ${esc(d.cd.tamat)}</p>` : ''}
           <div class="qa2">${B('att', 'Ambil Kehadiran', 'p')}${B('stu', 'Daftar / Murid Saya')}${B('exam', 'Peperiksaan')}${B('rph', 'RPH')}${B('cuti', 'Mohon cuti')}</div>
-          <div class="pns">${panel('Jadual hari ini (' + esc(d.hari) + ')', d.jad.length ? d.jad.map(x => `<div class="tdk"><span><span class="c ${JC[x.jenis]}">${esc(x.jenis)}</span> <b>${esc(x.mula)}–${esc(x.tamat)}</b> ${esc(x.kelas)} <small>${esc(x.catatan)}</small></span></div>`).join('') : '<p class="em">Tiada kelas dijadualkan hari ini</p>', B('jdl', 'Jadual saya'))}
+          <div class="pns">${panel('Jadual hari ini (' + esc(d.hari) + ')', d.jad.length ? d.jad.map(x => `<div class="tdk jhi"><div><div class="jhi-m"><span class="c ${JC[x.jenis]}">${esc(x.jenis)}</span> <b>🕒 ${esc(jj12(x.mula, x.tamat))}</b></div><div class="jhi-k">${esc(x.kelas || '-')}</div>${x.catatan ? `<div class="jhi-s">${esc(x.catatan)}</div>` : ''}</div></div>`).join('') : '<p class="em">Tiada kelas dijadualkan hari ini</p>', B('jdl', 'Jadual saya'))}
           ${d.kafa.map(k => panel(esc(k.n), `<p>${k.m} murid • Kehadiran bulan ini <b>${k.h == null ? '-' : k.h + '%'}</b></p><div class="qa2"><button data-a="kr" data-id="${k.id}">Senarai murid</button>${B('att', 'Kehadiran')}${k.dj <= 5 ? B('exam', 'Peperiksaan') : ''}</div>`)).join('')}
           ${d.kls.map(k => panel(esc(k.n), `<p>${k.p === 'UPKK' ? 'Tusyen' : 'Mengaji'} • ${esc(k.j || 'Jadual belum ditetapkan')}<br>${k.m} murid • Kehadiran bulan ini <b>${k.h == null ? '-' : k.h + '%'}</b></p><div class="qa2">${B('att', 'Kehadiran')}${B('prog', 'Kemajuan')}</div>`)).join('')}
           ${!d.kafa.length && !d.kls.length ? panel('Kelas saya', '<p class="em">Anda belum ditetapkan ke mana-mana kelas. Sila hubungi pentadbir.</p>') : ''}${ann}</div>`;
@@ -1453,6 +1454,10 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
     });
     V.users = async () => {
       const [r, mr] = await Promise.all([D('users.list'), D('stu.list')]); let cur = r;
+      // Akaun berganda: ID sama, atau nama + e-mel + peranan sama
+      const kunci = x => [x.peranan, norm(x.nama), String(x.email || '').trim().toLowerCase()].join('|'), kira = {}, kiraId = {};
+      r.forEach(x => { kira[kunci(x)] = (kira[kunci(x)] || 0) + 1; kiraId[x.id] = (kiraId[x.id] || 0) + 1; });
+      const pendua = x => kiraId[x.id] > 1 || (x.email && kira[kunci(x)] > 1), jumPendua = r.filter(pendua).length;
       const anakNota = x => { if (x.peranan !== 'Ibu Bapa') return ''; const a = mr.filter(s => s.idParent === x.id), d = anakDaftar(x); return a.length ? '<br><small>Anak: ' + a.map(s => esc(s.nama)).join(', ') + '</small>' : d.length ? '<br><small>Dinyatakan: ' + d.map(c => esc(c.nama) + ' (' + c.umur + ')').join(', ') + '</small>' : ''; };
       const TG = [['', 'KAFA sahaja'], ['Mengaji', '+ Mengaji'], ['Tusyen', '+ Tusyen'], ['Mengaji,Tusyen', '+ Mengaji & Tusyen']];
       const jaw = x => x.peranan === 'Guru' ? 'Guru Sekolah KAFA' + (x.tugas ? ' <small>(+ ' + esc(x.tugas.replace(',', ' & ')) + ')</small>' : '') + (x.bendahari === 'Ya' ? ' <span class="c bl">Bendahari</span>' : '') : esc(x.peranan);
@@ -1469,18 +1474,18 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         if (x.tmp) { info('Akaun dicipta', `<p>ID: <b>${esc(o.id)}</b><br>Kata laluan sementara: <b>${x.tmp}</b></p><p class="nt">Salin dan beri kepada pengguna. Ia tidak akan dipaparkan lagi.</p>`); return 'keep'; }
         return true;
       };
-      ACT.ua = () => form('Tambah Pengguna', f(), sv);
+      ACT.ua = () => form('Tambah Pengguna', f(), o => sv({ ...o, baharu: 1 }));
       ACT.uk = d => urusAnak(cur[d.i]);
       ACT.ul = d => urusAnak(cur[d.i], 1);
       ACT.ue = d => form('Sunting Pengguna', f(cur[d.i]), o => sv({ ...o, id: cur[d.i].id }));
       ACT.ur = d => go(async () => { const x = await call('users.reset', { id: cur[d.i].id }); info('Kata laluan direset', `<p>ID: <b>${esc(cur[d.i].id)}</b><br>Kata laluan sementara: <b>${x.tmp}</b></p>`); });
-      ACT.ux = d => { const x = cur[d.i]; form('Padam Pengguna', [{ t: 'note', l: `Padam akaun <b>${esc(x.nama)}</b> (ID: <b>${esc(x.id)}</b>, ${esc(x.peranan)}) secara kekal? Tindakan ini <b>tidak boleh dibatalkan</b>. Rekod lama (kehadiran, bayaran, RPH) kekal dalam sistem.` }, { k: 'sahkan', l: 'Taip ID pengguna untuk mengesahkan', r: 1 }], async o => { await call('users.del', { id: x.id, sahkan: o.sahkan }); toast('Akaun dipadam'); V.users(); return true; }); };
+      ACT.ux = d => { const x = cur[d.i]; form('Padam Pengguna', [{ t: 'note', l: `Padam akaun <b>${esc(x.nama)}</b> (ID: <b>${esc(x.id)}</b>, ${esc(x.peranan)}) secara kekal? Tindakan ini <b>tidak boleh dibatalkan</b>. Rekod lama (kehadiran, bayaran, RPH) kekal dalam sistem.` }, { k: 'sahkan', l: 'Taip ID pengguna untuk mengesahkan', r: 1 }], async o => { await call('users.del', { id: x.id, r: x._r, sahkan: o.sahkan }); segarSemua(); toast('Akaun dipadam'); V.users(); return true; }); };
       ACT.uv = d => go(async () => { await call('users.approve', { id: cur[d.i].id, lulus: d.l === '1' }); toast(d.l === '1' ? 'Akaun diluluskan' : 'Akaun ditolak'); V.users(); });
-      $('#main').innerHTML = `<div class="bar"><h2>Pengguna</h2><button class="p" data-a="ua">+ Tambah</button></div><div class="row"><input id="uq" placeholder="Cari nama / ID / e-mel..."><select id="up">${opt([['', 'Semua peranan'], 'Pentadbir', 'Guru', 'Ibu Bapa'])}</select></div><div id="ut"></div>`;
+      $('#main').innerHTML = `<div class="bar"><h2>Pengguna</h2><button class="p" data-a="ua">+ Tambah</button></div><div class="row"><input id="uq" placeholder="Cari nama / ID / e-mel..."><select id="up">${opt([['', 'Semua peranan'], 'Pentadbir', 'Guru', 'Ibu Bapa'])}</select></div>${jumPendua ? `<div class="nt am"><b>${jumPendua} akaun berganda dikesan</b> (ditanda <b>Berganda</b>). Kekalkan <b>satu</b> akaun sahaja bagi setiap guru (yang <b>Aktif: Ya</b>), dan padam yang lain dengan butang <b>Padam</b>. Selepas itu, tetapkan guru kelas di <b>Kelas KAFA → Guru kelas</b>.</div>` : ''}<div id="ut"></div>`;
       const draw = () => {
         const q = norm($('#uq').value), p = $('#up').value;
         cur = r.filter(x => (!q || norm(x.id + ' ' + x.nama + ' ' + x.email).includes(q)) && (!p || x.peranan === p));
-        $('#ut').innerHTML = tbl([['id', 'ID'], ['nama', 'Nama', x => esc(x.nama) + anakNota(x)], ['peranan', 'Peranan / Jawatan', jaw], ['email', 'E-mel'], ['aktif', 'Status', x => chip(x.aktif)]], cur,
+        $('#ut').innerHTML = tbl([['id', 'ID'], ['nama', 'Nama', x => esc(x.nama) + anakNota(x)], ['peranan', 'Peranan / Jawatan', jaw], ['email', 'E-mel'], ['aktif', 'Status', x => chip(x.aktif) + (pendua(x) ? ' <span class="c no" title="Akaun berganda">Berganda</span>' : '')]], cur,
           (x, i) => x.peranan === 'Pentadbir' ? `<button data-a="ue" data-i="${i}">Sunting</button>` : x.aktif === 'Menunggu' ? (x.peranan === 'Ibu Bapa' ? `<button class="p" data-a="ul" data-i="${i}">Lulus &amp; pilih anak</button>` : `<button class="p" data-a="uv" data-l="1" data-i="${i}">Lulus</button>`) + `<button class="d" data-a="uv" data-l="0" data-i="${i}">Tolak</button>` : (x.peranan === 'Ibu Bapa' ? `<button class="p" data-a="uk" data-i="${i}">👨‍👩‍👧 Edit anak</button>` : '') + `<button data-a="ue" data-i="${i}">Sunting</button><button data-a="ur" data-i="${i}">Reset</button><button class="d" data-a="ux" data-i="${i}">Padam</button>`) + `<p class="em">${cur.length} daripada ${r.length} pengguna</p>`;
       };
       $('#uq').oninput = draw; $('#up').onchange = draw; draw();
@@ -2287,17 +2292,22 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
     function gridJadual(r, o) {
       const semua = T.cfg.hari, kini = semua[(new Date().getDay() + 6) % 7];
       const hari = semua.filter((h, i) => i < 5 || r.some(x => x.hari === h));
+      r = r.map(x => ({ ...x, mula: hm(x.mula), tamat: hm(x.tamat) }));
       const masa = [...new Set(r.map(x => x.mula + '|' + x.tamat))].sort();
       const ikut = h => r.filter(x => x.hari === h).sort((p, q) => String(p.mula).localeCompare(q.mula));
       const slot = x => `<div class="jw-s ${o.kls(x)}"><b>${esc(o.tajuk(x))}</b>${o.sub(x) ? `<small>${esc(o.sub(x))}</small>` : ''}</div>`;
-      const julat = h => { const a = ikut(h); return a.length ? a[0].mula + ' – ' + a.map(x => x.tamat).sort().pop() : ''; };
+      const julat = h => { const a = ikut(h); return a.length ? jj12(a[0].mula, a.map(x => x.tamat).sort().pop()) : ''; };
       const kepala = h => `${h}${h === kini ? '<em>HARI INI</em>' : ''}${o.balik && julat(h) ? `<small>${esc(julat(h))}</small>` : ''}`;
       return `<div class="jw">
         <div class="jw-g"><table><thead><tr><th>MASA</th>${hari.map(h => `<th${h === kini ? ' class="jw-kini"' : ''}>${kepala(h)}</th>`).join('')}</tr></thead>
-          <tbody>${masa.map(m => { const [a, z] = m.split('|'); return `<tr><th><b>${esc(a)}</b><small>${esc(z)}</small></th>${hari.map(h => `<td${h === kini ? ' class="jw-kini"' : ''}>${r.filter(x => x.hari === h && x.mula === a && x.tamat === z).map(slot).join('') || '<i aria-hidden="true">–</i>'}</td>`).join('')}</tr>`; }).join('')}</tbody></table></div>
-        <div class="jw-m">${hari.map(h => `<section class="${h === kini ? 'jw-kini' : ''}"><h4>${kepala(h)}</h4>${ikut(h).map(x => `<div class="jw-b"><time>${esc(x.mula)}<small>${esc(x.tamat)}</small></time>${slot(x)}</div>`).join('') || '<p>Tiada kelas</p>'}</section>`).join('')}</div></div>`;
+          <tbody>${masa.map(m => { const [a, z] = m.split('|'); return `<tr><th><b>${esc(j12(a))}</b><small>hingga ${esc(j12(z))}</small></th>${hari.map(h => `<td${h === kini ? ' class="jw-kini"' : ''}>${r.filter(x => x.hari === h && x.mula === a && x.tamat === z).map(slot).join('') || '<i aria-hidden="true">–</i>'}</td>`).join('')}</tr>`; }).join('')}</tbody></table></div>
+        <div class="jw-m">${hari.map(h => `<section class="${h === kini ? 'jw-kini' : ''}"><h4>${kepala(h)}</h4>${ikut(h).map(x => `<div class="jw-b"><time>🕒 ${esc(jj12(x.mula, x.tamat))}</time>${slot(x)}</div>`).join('') || '<p>Tiada kelas</p>'}</section>`).join('')}</div></div>`;
     }
-    const minit = t => +t.slice(0, 2) * 60 + +t.slice(3, 5);
+    // Masa jadual: '14:30', '1899-12-30 14:30:00' atau '1899-12-30T06:30:00.000Z' -> '14:30'; dipapar 12 jam: '2:30 p.m.'
+    function hm(t) { t = String(t == null ? '' : t).trim(); const m = t.match(/(?:^|[ T])(\d{1,2}):(\d{2})/) || t.match(/^(\d{1,2}):(\d{2})/); return m ? ('0' + m[1]).slice(-2) + ':' + m[2] : t; }
+    function j12(t) { const v = hm(t), m = v.match(/^(\d{2}):(\d{2})$/); if (!m) return v; const h = +m[1]; return (h % 12 || 12) + ':' + m[2] + (h < 12 ? ' a.m.' : ' p.m.'); }
+    const jj12 = (a, z) => j12(a) + ' – ' + j12(z);
+    const minit = t => { t = hm(t); return +t.slice(0, 2) * 60 + +t.slice(3, 5); };
     function jadualMinggu(r) {
       const jam = Math.round(r.reduce((a, x) => a + minit(x.tamat) - minit(x.mula), 0) / 6) / 10;
       return `<div class="jw-r"><span>SLOT SEMINGGU <b>${r.length}</b></span><span>JAM MENGAJAR <b>${jam}</b></span>${['KAFA', 'Mengaji', 'Tusyen'].filter(j => r.some(x => x.jenis === j)).map(j => `<span class="jw-l jw-${j}">${j}</span>`).join('')}</div>` +
@@ -2317,7 +2327,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       }
       const pilihan = kf.map(k => [k.id, kfl(k)]);
       const kini = () => $('#jkk').value;
-      const f = (x = {}) => [{ k: 'hari', l: 'Hari', t: 'select', o: T.cfg.hari, v: x.hari }, { k: 'mula', l: 'Waktu mula', t: 'time', v: x.mula, r: 1 }, { k: 'tamat', l: 'Waktu tamat', t: 'time', v: x.tamat, r: 1 }, { k: 'subjek', l: 'Subjek', t: 'select', o: T.cfg.subjekJadual, v: x.subjek }];
+      const f = (x = {}) => [{ k: 'hari', l: 'Hari', t: 'select', o: T.cfg.hari, v: x.hari }, { k: 'mula', l: 'Waktu mula', t: 'time', v: hm(x.mula), r: 1 }, { k: 'tamat', l: 'Waktu tamat', t: 'time', v: hm(x.tamat), r: 1 }, { k: 'subjek', l: 'Subjek', t: 'select', o: T.cfg.subjekJadual, v: x.subjek }];
       const semula = async id => { V.jkafa.k = id; await V.jkafa(); };
       const simpan = id => async o => { const k = kini(); await call('jk.save', { ...o, id, kelasKafa: k }); semula(k); return true; };
       ACT.jka = () => form('Tambah Waktu: ' + nama(kini()), f(), simpan(''));
@@ -2325,7 +2335,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       ACT.jkd = d => go(async () => { const k = kini(); await call('jk.del', { id: d.id }); toast('Dipadam'); semula(k); });
       ACT.jks = () => form('Salin Jadual ke Kelas Lain', [{ t: 'note', l: 'Jadual ' + esc(nama(kini())) + ' akan disalin ke kelas yang masih kosong.' }, { k: 'ke', l: 'Kelas sasaran', t: 'select', o: pilihan.filter(x => x[0] !== kini()) }], async o => { await call('jk.copy', { dari: kini(), ke: o.ke }); toast('Jadual disalin'); semula(o.ke); return true; });
       $('#main').innerHTML = `<div class="bar"><h2>Jadual KAFA Murid</h2><button data-a="jks">Salin ke kelas lain</button><button class="p" data-a="jka">+ Tambah Waktu</button></div><div class="row"><select id="jkk">${opt(pilihan, V.jkafa.k)}</select></div><div id="jkv"></div>`;
-      const lukis = () => { const a = r.filter(x => x.kelasKafa === kini()); $('#jkv').innerHTML = a.length ? jadualMurid(a) + tbl([['hari', 'Hari'], ['mula', 'Masa', x => esc(x.mula) + ' – ' + esc(x.tamat)], ['subjek', 'Subjek']], a, x => `<button data-a="jke" data-id="${x.id}">Sunting</button><button class="d" data-a="jkd" data-id="${x.id}">Padam</button>`) : '<p class="em">Belum ada jadual untuk kelas ini. Tekan + Tambah Waktu.</p>'; };
+      const lukis = () => { const a = r.filter(x => x.kelasKafa === kini()); $('#jkv').innerHTML = a.length ? jadualMurid(a) + tbl([['hari', 'Hari'], ['mula', 'Masa', x => esc(jj12(x.mula, x.tamat))], ['subjek', 'Subjek']], a, x => `<button data-a="jke" data-id="${x.id}">Sunting</button><button class="d" data-a="jkd" data-id="${x.id}">Padam</button>`) : '<p class="em">Belum ada jadual untuk kelas ini. Tekan + Tambah Waktu.</p>'; };
       $('#jkk').onchange = () => { V.jkafa.k = kini(); lukis(); }; lukis();
     };
     /* Gambar telefon biasanya melebihi 3MB: kecilkan ke JPG (sisi terpanjang 1800px) sebelum dihantar. PDF dihantar seperti asal */
@@ -2443,7 +2453,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
     V.jdl = async () => {
       const AD = T.u.peranan === 'Pentadbir', [r, us] = await Promise.all([D('jdl.list'), AD ? D('users.list') : []]); let cur = r;
       const gr = us.filter(x => x.peranan === 'Guru').map(x => [x.id, x.nama + ' — ' + (x.tugas ? 'KAFA + ' + x.tugas.replace(',', ' & ') : 'KAFA sahaja')]);
-      const f = (x = {}) => [{ k: 'guruId', l: 'Guru', t: 'select', o: gr, v: x.guruId }, { k: 'jenis', l: 'Jenis kelas', t: 'select', o: [['KAFA', 'Kelas KAFA'], ['Mengaji', 'Kelas Mengaji'], ['Tusyen', 'Kelas Tusyen']], v: x.jenis }, { k: 'hari', l: 'Hari', t: 'select', o: T.cfg.hari, v: x.hari }, { k: 'mula', l: 'Masa mula', t: 'time', v: x.mula, r: 1 }, { k: 'tamat', l: 'Masa tamat', t: 'time', v: x.tamat, r: 1 }, { k: 'kelas', l: 'Kelas / subjek (cth: Darjah 3 Firdaus)', v: x.kelas }, { k: 'catatan', l: 'Catatan', v: x.catatan }];
+      const f = (x = {}) => [{ k: 'guruId', l: 'Guru', t: 'select', o: gr, v: x.guruId }, { k: 'jenis', l: 'Jenis kelas', t: 'select', o: [['KAFA', 'Kelas KAFA'], ['Mengaji', 'Kelas Mengaji'], ['Tusyen', 'Kelas Tusyen']], v: x.jenis }, { k: 'hari', l: 'Hari', t: 'select', o: T.cfg.hari, v: x.hari }, { k: 'mula', l: 'Masa mula', t: 'time', v: hm(x.mula), r: 1 }, { k: 'tamat', l: 'Masa tamat', t: 'time', v: hm(x.tamat), r: 1 }, { k: 'kelas', l: 'Kelas / subjek (cth: Darjah 3 Firdaus)', v: x.kelas }, { k: 'catatan', l: 'Catatan', v: x.catatan }];
       const sv = id => async o => { await call('jdl.save', { ...o, id }); V.jdl(); return true; };
       ACT.ja = () => form('Tambah Slot Jadual', f(), sv('')); ACT.je = d => form('Sunting Slot', f(cur[d.i]), sv(cur[d.i].id));
       ACT.jd = d => go(async () => { await call('jdl.del', { id: cur[d.i].id }); toast('Slot dipadam'); V.jdl(); });
@@ -2452,7 +2462,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         return;
       }
       $('#main').innerHTML = `<div class="bar"><h2>Jadual Mengajar Guru</h2><button class="p" data-a="ja">+ Tambah Slot</button></div><div class="row"><select id="jg">${opt([['', 'Semua guru'], ...gr.map(x => [x[0], x[1].split(' — ')[0]])])}</select><select id="jj">${opt([['', 'Semua jenis'], 'KAFA', 'Mengaji', 'Tusyen'])}</select></div><p class="em">Pilih seorang guru untuk melihat jadual mingguannya.</p><div id="jw"></div><div id="jt"></div>`;
-      const draw = () => { const g = $('#jg').value, j = $('#jj').value; cur = r.filter(x => (!g || x.guruId === g) && (!j || x.jenis === j)); $('#jw').innerHTML = g && cur.length ? jadualMinggu(cur) : ''; $('#jt').innerHTML = tbl([['guru', 'Guru'], ['jenis', 'Jenis', x => `<span class="c ${JC[x.jenis]}">${esc(x.jenis)}</span>`], ['hari', 'Hari'], ['mula', 'Masa', x => esc(x.mula) + ' – ' + esc(x.tamat)], ['kelas', 'Kelas'], ['catatan', 'Catatan']], cur, (x, i) => `<button data-a="je" data-i="${i}">Sunting</button><button class="d" data-a="jd" data-i="${i}">Padam</button>`) + `<p class="em">${cur.length} slot</p>`; };
+      const draw = () => { const g = $('#jg').value, j = $('#jj').value; cur = r.filter(x => (!g || x.guruId === g) && (!j || x.jenis === j)); $('#jw').innerHTML = g && cur.length ? jadualMinggu(cur) : ''; $('#jt').innerHTML = tbl([['guru', 'Guru'], ['jenis', 'Jenis', x => `<span class="c ${JC[x.jenis]}">${esc(x.jenis)}</span>`], ['hari', 'Hari'], ['mula', 'Masa', x => esc(jj12(x.mula, x.tamat))], ['kelas', 'Kelas'], ['catatan', 'Catatan']], cur, (x, i) => `<button data-a="je" data-i="${i}">Sunting</button><button class="d" data-a="jd" data-i="${i}">Padam</button>`) + `<p class="em">${cur.length} slot</p>`; };
       $('#jg').onchange = draw; $('#jj').onchange = draw; draw();
     };
     const T_dlm = () => document.body.classList.contains('dlm');
