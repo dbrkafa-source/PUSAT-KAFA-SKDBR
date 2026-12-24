@@ -476,6 +476,8 @@
     .an-bn{position:relative;height:170px;background:#fdf3dc;overflow:hidden}.an-bn svg,.an-bn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
     .an-bn .an-bt{position:absolute;left:24px;top:50%;transform:translateY(-50%);max-width:46%;font-weight:800;font-size:26px;line-height:1.2;color:#7a4a0c;text-shadow:0 1px 0 #fff8}
     .an-bn .an-bt.ad{color:#fff;text-shadow:0 2px 10px #000a}
+    .an-bn.asal{height:auto;background:#eef4fb}.an-bn.asal img{position:static;display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+    .an-ds .an-bn.asal{height:auto}.an-ds .an-bn.asal img{max-height:78vh;width:auto;max-width:100%;margin:0 auto}
     .an-bd{padding:16px 18px}.an-bd h3{margin:0 0 4px;font-size:16.5px;color:#0d2f5c;text-transform:uppercase;letter-spacing:.2px;line-height:1.35}
     .an-m{color:#566a85;font-size:12.5px;margin:0 0 8px}.an-x{margin:0;color:#24364f;font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
     .an-ft{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
@@ -1331,7 +1333,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         .signup(payload);
     }
     /* Maklumat sistem untuk pengaki (footer). Tukar mengikut keperluan. */
-    const SYS = { versi: '1.14.0', kemaskini: '24 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
+    const SYS = { versi: '1.14.1', kemaskini: '24 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
     let LBL = {};
     const hakcipta = () => {
       const o = SYS.pemilik || (T.cfg && T.cfg.org) || (T.pub && T.pub.org) || '';
@@ -2147,7 +2149,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       return `<svg viewBox="0 0 600 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bg}${T[t] || T.masjid}</svg>`;
     }
     const temaAnn = x => x.tema || KAT_TEMA[x.kategori] || 'masjid';
-    const gambarAnn = x => x.gambar ? `<img src="https://drive.google.com/thumbnail?id=${encodeURIComponent(x.gambar)}&sz=w1200" alt="" loading="lazy" referrerpolicy="no-referrer">` : bannerAnn(temaAnn(x));
+    const gambarAnn = x => x.gambar ? `<img src="https://drive.google.com/thumbnail?id=${encodeURIComponent(x.gambar)}&sz=w2000" alt="Poster pengumuman" loading="lazy" referrerpolicy="no-referrer">` : bannerAnn(temaAnn(x));
     const tagAnn = x => {
       const sa = x.sasaran === 'Guru' ? '<span class="an-tg guru">Guru</span>' : x.sasaran === 'Ibu Bapa' ? '<span class="an-tg ibu">Ibu Bapa</span>' : '<span class="an-tg semua">Semua</span>';
       return sa + (x.kategori && x.kategori !== 'Umum' ? `<span class="an-tg kat">${esc(x.kategori)}</span>` : '');
@@ -2181,9 +2183,9 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         cur = l;
         const sor = l.find(x => x.disemat === 'Ya' && x.aktif) || (T.anT === 'semua' || T.anT === 'penting' ? l.find(x => x.penting === 'Ya') : null) || null;
         const lain = l.filter(x => x !== sor);
-        const kad = x => { const i = l.indexOf(x), gm = x.gambar;
-          return `<article class="an-c${x.penting === 'Ya' ? ' pt' : ''}"><div class="an-i"><span class="an-ic ${gm ? 'gm' : katK(x.kategori)}">${gm ? gambarAnn(x) : SVG(KAT_IK[x.kategori] || KAT_IK.Umum)}</span><div style="min-width:0"><div class="an-hdr"><div>${tagAnn(x)}${stAnn(x)}</div>${x.penting === 'Ya' ? '<span class="an-sg">⚠ Tindakan Segera</span>' : ''}</div><h3 class="an-tj" style="margin:4px 0 2px;font-size:15.5px;color:#0d2f5c;text-transform:uppercase;line-height:1.35">${esc(x.tajuk)}</h3><p class="an-m">${metaAnn(x)}</p><div class="an-ft" style="margin-top:4px;align-items:flex-end"><p class="an-x" style="flex:1;min-width:200px">${esc(x.mesej)}</p>${ctaAnn(x, i)}</div></div></div>${urusAnn(x, i)}</article>`; };
-        const ut = sor ? (() => { const i = l.indexOf(sor); return `<article class="an-c${sor.penting === 'Ya' ? ' pt' : ''}"><div class="an-bn">${sor.penting === 'Ya' ? '<span class="an-pk">⚠ PENTING</span>' : ''}${gambarAnn(sor)}${!sor.gambar ? `<span class="an-bt">${esc(sor.teksBanner || sor.kategori || 'Pengumuman')}</span>` : sor.teksBanner ? `<span class="an-bt ad">${esc(sor.teksBanner)}</span>` : ''}</div><div class="an-bd"><h3>${esc(sor.tajuk)}</h3><p class="an-m">${metaAnn(sor)}</p><p class="an-x">${esc(sor.mesej)}</p><div class="an-ft"><div>${tagAnn(sor)}${stAnn(sor)}</div>${ctaAnn(sor, i, 1)}</div></div>${urusAnn(sor, i)}</article>`; })() : '';
+        const kad = x => { const i = l.indexOf(x);
+          return `<article class="an-c${x.penting === 'Ya' ? ' pt' : ''}">${x.gambar ? `<div class="an-bn asal">${gambarAnn(x)}</div>` : ''}<div class="an-i"><span class="an-ic ${katK(x.kategori)}">${SVG(KAT_IK[x.kategori] || KAT_IK.Umum)}</span><div style="min-width:0"><div class="an-hdr"><div>${tagAnn(x)}${stAnn(x)}</div>${x.penting === 'Ya' ? '<span class="an-sg">⚠ Tindakan Segera</span>' : ''}</div><h3 class="an-tj" style="margin:4px 0 2px;font-size:15.5px;color:#0d2f5c;text-transform:uppercase;line-height:1.35">${esc(x.tajuk)}</h3><p class="an-m">${metaAnn(x)}</p><div class="an-ft" style="margin-top:4px;align-items:flex-end"><p class="an-x" style="flex:1;min-width:200px">${esc(x.mesej)}</p>${ctaAnn(x, i)}</div></div></div>${urusAnn(x, i)}</article>`; };
+        const ut = sor ? (() => { const i = l.indexOf(sor); return `<article class="an-c${sor.penting === 'Ya' ? ' pt' : ''}"><div class="an-bn${sor.gambar ? ' asal' : ''}">${sor.penting === 'Ya' ? '<span class="an-pk">⚠ PENTING</span>' : ''}${gambarAnn(sor)}${!sor.gambar ? `<span class="an-bt">${esc(sor.teksBanner || sor.kategori || 'Pengumuman')}</span>` : ''}</div><div class="an-bd"><h3>${esc(sor.tajuk)}</h3><p class="an-m">${metaAnn(sor)}</p><p class="an-x">${esc(sor.mesej)}</p><div class="an-ft"><div>${tagAnn(sor)}${stAnn(sor)}</div>${ctaAnn(sor, i, 1)}</div></div>${urusAnn(sor, i)}</article>`; })() : '';
         const stat = `<div class="an-st">${K(IC.ann, 'k-ann', 'Pengumuman Aktif', aktif.length)}${K(KAT_IK.Kewangan, 'k-pent', 'Penting (Sila Ambil Tindakan)', aktif.filter(x => x.penting === 'Ya').length)}${K(IC.murid, 'k-ibu', 'Untuk Ibu Bapa', aktif.filter(x => x.sasaran === 'Ibu Bapa').length)}${K(KAT_IK.Mesyuarat, 'k-guru', 'Untuk Guru', aktif.filter(x => x.sasaran === 'Guru').length)}</div>`;
         $('#anIsi').innerHTML = !l.length ? stat + `<div class="em" style="margin-top:16px">${KOSONG}<p>${q || T.anK ? 'Tiada pengumuman sepadan dengan carian.' : AD ? 'Belum ada pengumuman. Tekan <b>＋ Pengumuman Baharu</b> untuk mula.' : 'Tiada pengumuman buat masa ini.'}</p></div>`
           : ut ? `<div class="an-g">${ut}<div class="an-kn">${stat}${lain[0] ? kad(lain[0]) : ''}</div></div>${lain.length > 1 ? `<div class="an-l">${lain.slice(1).map(kad).join('')}</div>` : ''}`
@@ -2192,7 +2194,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       let cur = [];
       ACT.anTab = d => { T.anT = d.t; document.querySelectorAll('.an-tab button').forEach(b => { const on = b.dataset.t === d.t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }); lukis(); };
       ACT.anPt = () => { T.anPt = !T.anPt; $('#anPt').hidden = !T.anPt; };
-      ACT.anLihat = d => { const x = cur[d.i]; if (!x) return; info('', `<div class="an-ds"><div class="an-bn">${x.penting === 'Ya' ? '<span class="an-pk">⚠ PENTING</span>' : ''}${gambarAnn(x)}${!x.gambar ? `<span class="an-bt">${esc(x.teksBanner || x.kategori || 'Pengumuman')}</span>` : ''}</div><div>${tagAnn(x)}${stAnn(x)}</div><h3 style="margin:6px 0 2px;color:#0d2f5c;text-transform:uppercase">${esc(x.tajuk)}</h3><p class="an-m">${metaAnn(x)}</p><div class="an-tx">${esc(x.mesej)}</div><div class="an-ft">${x.lampiran ? `<a class="btn" href="${esc(x.lampiran)}" target="_blank" rel="noopener noreferrer">📎 ${esc(x.namaLampiran || 'Lampiran')}</a>` : '<span></span>'}${x.pautan ? ctaAnn(x, d.i, 1) : ''}</div></div>`, 1); };
+      ACT.anLihat = d => { const x = cur[d.i]; if (!x) return; info('', `<div class="an-ds"><div class="an-bn${x.gambar ? ' asal' : ''}">${x.penting === 'Ya' ? '<span class="an-pk">⚠ PENTING</span>' : ''}${gambarAnn(x)}${!x.gambar ? `<span class="an-bt">${esc(x.teksBanner || x.kategori || 'Pengumuman')}</span>` : ''}</div><div>${tagAnn(x)}${stAnn(x)}</div><h3 style="margin:6px 0 2px;color:#0d2f5c;text-transform:uppercase">${esc(x.tajuk)}</h3><p class="an-m">${metaAnn(x)}</p><div class="an-tx">${esc(x.mesej)}</div><div class="an-ft">${x.gambar ? `<a class="btn" href="https://drive.google.com/file/d/${encodeURIComponent(x.gambar)}/view" target="_blank" rel="noopener noreferrer">🔍 Buka poster saiz penuh</a>` : ''}${x.lampiran ? `<a class="btn" href="${esc(x.lampiran)}" target="_blank" rel="noopener noreferrer">📎 ${esc(x.namaLampiran || 'Lampiran')}</a>` : '<span></span>'}${x.pautan ? ctaAnn(x, d.i, 1) : ''}</div></div>`, 1); };
       ACT.anGo = d => { if (!$(`nav a[data-v="${d.v}"]`) && d.v !== 'dash') return toast('Halaman ini tidak tersedia untuk akaun anda', 1); $('#dlg').open && $('#dlg').close(); show(d.v); };
       if (AD) {
         const borang = (x = {}) => {
@@ -2208,7 +2210,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
             { k: 'disemat', l: 'Jadikan sorotan utama', t: 'select', o: [['', 'Tidak'], ['Ya', 'Ya (menggantikan sorotan sedia ada)']], v: x.disemat || '' },
             { k: 'tema', l: 'Ilustrasi banner', t: 'select', o: ANN_TEMA, v: x.tema || '' },
             { k: 'teksBanner', l: 'Teks pada banner (cth: Pendaftaran Sesi 2027)', v: x.teksBanner },
-            { k: 'gambar', l: 'Gambar banner sendiri (JPG/PNG, maks 5MB — pilihan, menggantikan ilustrasi)', t: 'file' },
+            { k: 'gambar', l: 'Poster / gambar sendiri (JPG/PNG, maks 5MB — dipaparkan dalam saiz asal, menggantikan ilustrasi)', t: 'file' },
             ...(x.gambar ? [{ k: 'buangGambar', l: 'Gambar sedia ada', t: 'select', o: [['', 'Kekalkan'], ['1', 'Buang gambar']] }] : []),
             { t: 'note', l: '<b>3. Lampiran &amp; butang tindakan</b>' },
             { k: 'lampiran', l: 'Lampiran (PDF/JPG/PNG, maks 5MB — cth: agenda, surat, borang)' + (x.lampiran ? ' — sudah ada: ' + esc(x.namaLampiran || 'lampiran') : ''), t: 'file' },
