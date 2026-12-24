@@ -455,17 +455,10 @@
     .omb .w{position:absolute;left:-12%;top:-12%;width:124%;height:112%;display:block;overflow:visible;transform-origin:50% 0;will-change:transform;backface-visibility:hidden}
     .omb .w0 path{fill:#0b2f6b}.omb .w1 path{fill:#1565c0}.omb .w2 path{fill:#2f7fd6}.omb .w3 path{fill:#0d3c91}
     .omb .wg path{fill:none;stroke:#ffc94a;stroke-width:2;vector-effect:non-scaling-stroke;opacity:.85}
-    #lg>section,#lg>.lgft{position:relative;z-index:1}#lgw{z-index:0}
+    #lg>section,#lg>.lgft{position:relative;z-index:1}
     #lg .lc{backdrop-filter:none;-webkit-backdrop-filter:none}#lg.masuk .lc,#lg.masuk .brand{will-change:transform,opacity}
     body:has(#spl) #bg *{animation-play-state:paused!important}
     .brand h1,.brand p,.brand li{text-shadow:0 2px 12px #04103a99}
-    /* Alunan perlahan (translate) — berasingan daripada perubahan bentuk (scale) supaya tidak bertembung */
-    @keyframes alun{from{translate:-2.5% 0}to{translate:2.5% 1.2%}}
-    #lgw .w{animation:alun 9s cubic-bezier(.45,.05,.55,.95) infinite alternate}
-    #lgw .w1{animation-duration:11s;animation-delay:-4s}#lgw .w2,#lgw .wg{animation-duration:13s;animation-delay:-7s}#lgw .w3{animation-duration:10s;animation-delay:-2s}
-    /* Mod Daftar: gelombang memanjang ke bawah dengan lembut */
-    #lgw .w{transition:scale 1.1s cubic-bezier(.65,0,.35,1)}
-    #lg.daftar #lgw .w0{scale:1 1.12}#lg.daftar #lgw .w1{scale:1 1.24}#lg.daftar #lgw .w2,#lg.daftar #lgw .wg{scale:1 1.38}#lg.daftar #lgw .w3{scale:1 1.6}
     @keyframes kadNaik{from{opacity:0;transform:translate3d(0,48px,0)}to{opacity:1;transform:none}}
     @keyframes jenamaMasuk{from{opacity:0;transform:translate3d(0,-14px,0)}to{opacity:1;transform:none}}
     @keyframes tukarMasuk{from{opacity:0;transform:translate3d(24px,0,0)}to{opacity:1;transform:none}}
@@ -473,29 +466,32 @@
     #lg.masuk .brand{animation:jenamaMasuk 1s .12s cubic-bezier(.22,1,.36,1) both}
     #lg .tukar{animation:tukarMasuk .7s cubic-bezier(.22,1,.36,1) both}
     /* Skrin pembuka */
-    #spl{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;cursor:pointer;animation:splHilang .6s 5s forwards}
-    #spl:before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#0d3c91,#1565c0);transition:opacity .7s cubic-bezier(.4,0,.2,1)}
+    #spl{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;cursor:pointer;animation:splHilang .8s 8s forwards}
+    #spl:before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#0d3c91,#1565c0);transition:opacity 1.1s cubic-bezier(.4,0,.2,1)}
     #spl .omb{--oh:46vh;z-index:1}
     #spl .w{transform:translate3d(0,-115%,0)}
-    #spl.go .w{transform:none;transition:transform 1.25s cubic-bezier(.22,1,.36,1)}
-    #spl.go .w0{transition-delay:1.15s}#spl.go .w1{transition-delay:1.27s}#spl.go .w2,#spl.go .wg{transition-delay:1.39s}#spl.go .w3{transition-delay:1.51s}
+    #spl.go .w{transform:none;transition:transform 1.8s cubic-bezier(.22,1,.36,1)}
+    #spl.tamat .w{transform:translate3d(0,-115%,0);transition:transform 1.2s cubic-bezier(.55,0,.45,1)!important}
+    #spl.tamat .w3{transition-delay:0s!important}#spl.tamat .w2,#spl.tamat .wg{transition-delay:.08s!important}#spl.tamat .w1{transition-delay:.16s!important}#spl.tamat .w0{transition-delay:.24s!important}
+    #spl.go .w0{transition-delay:2.3s}#spl.go .w1{transition-delay:2.5s}#spl.go .w2,#spl.go .wg{transition-delay:2.7s}#spl.go .w3{transition-delay:2.9s}
     #spl .sj{position:relative;z-index:2;display:flex;align-items:center;gap:14px;color:#fff;padding:0 20px;will-change:transform,opacity}
     #spl .sj .duo{display:flex;gap:8px;flex:none}
     #spl .sj img{width:60px;height:60px;opacity:0;transform:scale(.4) rotate(-120deg);will-change:transform,opacity}
     #spl .sj .tx{opacity:0;transform:translate3d(-16px,0,0)}
     #spl .sj b{display:block;font-size:24px;letter-spacing:.3px;white-space:nowrap}#spl .sj small{display:block;opacity:.85;font-size:13px;margin-top:2px}
-    #spl.go .sj img{animation:logoPusing .9s cubic-bezier(.34,1.3,.64,1) forwards}#spl.go .sj img+img{animation-delay:.14s}
-    #spl.go .sj .tx{animation:teksMasuk .8s .55s cubic-bezier(.22,1,.36,1) forwards}
-    #spl.go .sj{animation:jenamaNaik .7s 1.3s cubic-bezier(.4,0,1,1) forwards}
+    #spl.go .sj img{animation:logoPusing 1.3s .15s cubic-bezier(.34,1.25,.64,1) forwards}#spl.go .sj img+img{animation-delay:.35s}
+    #spl.go .sj .tx{animation:teksMasuk 1.1s 1.05s cubic-bezier(.22,1,.36,1) forwards}
+    #spl.go .sj{animation:jenamaNaik 1s 3.1s cubic-bezier(.4,0,.6,1) forwards}
     #spl.tamat:before{opacity:0}
-    #spl.tamat{animation:splHilang .5s .55s forwards}
+    #spl.tamat{animation:splHilang .7s .7s forwards}
+    #spl.tamat .sj{animation:jenamaNaik .6s cubic-bezier(.4,0,.6,1) forwards}
     @keyframes logoPusing{to{opacity:1;transform:none}}
     @keyframes teksMasuk{to{opacity:1;transform:none}}
     @keyframes jenamaNaik{to{opacity:0;transform:translate3d(0,-28px,0) scale(.96)}}
     @keyframes splHilang{to{opacity:0;visibility:hidden}}
     @media (max-width:480px){#spl .sj{flex-direction:column;text-align:center}#spl .sj b{font-size:22px}}
     @media (min-width:801px){.omb{--oh:58vh}#spl .omb{--oh:58vh}}
-    @media (prefers-reduced-motion:reduce){#spl{display:none}#lgw .w,#lg.masuk .lc,#lg.masuk .brand,#lg .tukar{animation:none!important;transition:none!important}}
+    @media (prefers-reduced-motion:reduce){#spl{display:none}#lg.masuk .lc,#lg.masuk .brand,#lg .tukar{animation:none!important;transition:none!important}}
     #tek{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
     body.dlm{background:radial-gradient(circle at 10% 15%,#22d3ee33,transparent 35%),radial-gradient(circle at 92% 10%,#8b5cf633,transparent 38%),radial-gradient(circle at 85% 92%,#f472b626,transparent 35%),radial-gradient(circle at 20% 90%,#ffc94a26,transparent 32%),linear-gradient(180deg,#e3effd,#f5f8ff) fixed}
     body.dlm #tek{z-index:0}body.dlm #ct{position:relative;z-index:1;background:transparent}body.dlm #main{background:transparent}
@@ -605,7 +601,6 @@
   <div id="spl" aria-hidden="true"><div class="omb"></div><div class="sj"><div class="duo"><img class="lgimg" width="60" height="60" alt=""><img class="lgimg kf" width="60" height="60" alt=""></div><div class="tx"><b>Pusat KAFA SKDBR</b><small>Portal Pengurusan Pelajar</small></div></div></div>
   <script>try { if (sessionStorage.getItem('kafa.spl') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('spl').remove(); else sessionStorage.setItem('kafa.spl', '1'); } catch (e) {}</script>
   <div id="lg">
-    <div class="omb" id="lgw"></div>
     <section class="brand">
       <div class="duo"><img class="lgimg" width="84" height="84" alt="Logo SK Dato' Bandar Rasah"><img class="lgimg kf" width="84" height="84" alt="Logo KAFA"></div>
       <h1>Pusat KAFA SKDBR</h1>
@@ -746,10 +741,10 @@ document.querySelectorAll('img.lgimg:not([src])').forEach(i => { i.src = i.class
   const masuk = () => { lg.classList.remove('masuk'); void lg.offsetWidth; lg.classList.add('masuk'); };
   if (!spl) { masuk(); return; }
   let siap = false;
-  const tamat = () => { if (siap) return; siap = true; spl.classList.add('tamat'); masuk(); setTimeout(() => spl.remove(), 1150); };
+  const tamat = () => { if (siap) return; siap = true; spl.classList.add('tamat'); setTimeout(masuk, 600); /* kad naik ketika latar pembuka mula pudar */ setTimeout(() => spl.remove(), 1500); };
   spl.addEventListener('click', tamat);
   requestAnimationFrame(() => requestAnimationFrame(() => spl.classList.add('go')));
-  setTimeout(tamat, 2650);
+  setTimeout(tamat, 4700);
 })();
 document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); // gaya antislop-ui (tambah ?gaya=asal untuk gaya lama)
 </script>
@@ -1260,7 +1255,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         .signup(payload);
     }
     /* Maklumat sistem untuk pengaki (footer). Tukar mengikut keperluan. */
-    const SYS = { versi: '1.10.1', kemaskini: '24 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
+    const SYS = { versi: '1.10.2', kemaskini: '24 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
     let LBL = {};
     const hakcipta = () => {
       const o = SYS.pemilik || (T.cfg && T.cfg.org) || (T.pub && T.pub.org) || '';
