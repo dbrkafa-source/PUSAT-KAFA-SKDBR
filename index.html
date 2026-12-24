@@ -451,6 +451,46 @@
     #bg .fl i{background:linear-gradient(#67e8f966 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,#a78bfa66 1px,transparent 1px) 0 0/60px 60px}
     #bg .cb b{border-color:var(--w,#67e8f9);background:linear-gradient(135deg,#ffffff30,#ffffff05);box-shadow:inset 0 0 22px var(--w,#67e8f9)}
     @media (max-width:800px){body:not(.dlm) #bg .fl i{animation:fm 4s linear infinite!important}body:not(.dlm) #bg .cw{animation:fy 7s ease-in-out infinite alternate!important}body:not(.dlm) #bg .cb{animation:sp 24s linear infinite!important}}
+    /* ===== v1.13: Pengumuman (kad sorotan, tab, statistik) — sama bagi pentadbir, guru & ibu bapa ===== */
+    a.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;padding:8px 14px;border:1px solid #cfdcef;border-radius:10px;background:#fff;color:#0d2f5c;font-weight:600;font-size:14px;cursor:pointer}a.btn.p{background:#1565c0;border-color:#1565c0;color:#fff}a.btn:hover{filter:brightness(.97)}
+    .gt-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}.gt-f label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#344a68}.gt-f input,.gt-f select{margin:0;width:100%}
+    .gt-s{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}.gt-s input{flex:1;min-width:200px;margin:0}.gt-s button{flex:none}.gt-s b{color:#1565c0}
+    .an-hd{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}.an-hd .an-ik{width:52px;height:52px;border-radius:14px;background:#e3eefc;display:grid;place-items:center;flex:none}
+    .an-ik svg,.an-ic svg,.an-sk svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .an-hd .an-ik{color:#1565c0}.an-hd h2{margin:0;color:#0d2f5c}.an-hd p{margin:2px 0 0;color:#566a85;font-size:13.5px}.an-hd>div{flex:1;min-width:200px}
+    .an-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+    .an-tab{display:flex;gap:4px;flex-wrap:wrap;background:#fff;border:1px solid #e3ecf8;border-radius:12px;padding:4px}
+    .an-tab button{border:0;background:transparent;padding:7px 13px;border-radius:9px;font-weight:600;color:#344a68;font-size:13.5px;box-shadow:none}
+    .an-tab button.on{background:#1565c0;color:#fff}.an-tab button small{opacity:.7;margin-left:4px;font-weight:600}
+    .an-cari{margin-left:auto;display:flex;gap:8px;align-items:center}.an-cari input{min-width:220px;margin:0}
+    .an-cari button{width:42px;height:40px;display:grid;place-items:center;padding:0}.an-cari svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+    .an-pt{display:flex;gap:10px;flex-wrap:wrap;margin:-4px 0 14px;background:#fff;border:1px solid #e3ecf8;border-radius:12px;padding:10px}.an-pt[hidden]{display:none}.an-pt label{display:flex;flex-direction:column;font-size:12px;font-weight:700;color:#566a85;gap:4px}.an-pt select{margin:0}
+    .an-g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}.an-g>.an-kn{display:flex;flex-direction:column;gap:16px;min-width:0}
+    .an-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:16px;margin-top:16px}
+    .an-st{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .an-s{background:#fff;border:1px solid #e3ecf8;border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center;box-shadow:0 4px 14px #1c4f8f0f}
+    .an-sk{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}.an-sk svg{width:22px;height:22px}
+    .an-s small{display:block;color:#566a85;font-size:12.5px}.an-s b{display:block;font-size:22px;color:#0d2f5c;line-height:1.2}
+    .an-c{background:#fff;border:1px solid #e3ecf8;border-radius:16px;box-shadow:0 6px 18px #1c4f8f12;overflow:hidden;min-width:0}
+    .an-c.pt{border:2px solid #e0525a;box-shadow:0 8px 24px #e0525a26}
+    .an-bn{position:relative;height:170px;background:#fdf3dc;overflow:hidden}.an-bn svg,.an-bn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+    .an-bn .an-bt{position:absolute;left:24px;top:50%;transform:translateY(-50%);max-width:46%;font-weight:800;font-size:26px;line-height:1.2;color:#7a4a0c;text-shadow:0 1px 0 #fff8}
+    .an-bn .an-bt.ad{color:#fff;text-shadow:0 2px 10px #000a}
+    .an-bd{padding:16px 18px}.an-bd h3{margin:0 0 4px;font-size:16.5px;color:#0d2f5c;text-transform:uppercase;letter-spacing:.2px;line-height:1.35}
+    .an-m{color:#566a85;font-size:12.5px;margin:0 0 8px}.an-x{margin:0;color:#24364f;font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .an-ft{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .an-tg{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;margin:0 4px 4px 0}
+    .an-tg.semua{background:#dcf5e6;color:#11643a}.an-tg.guru{background:#dbeafe;color:#1e40af}.an-tg.ibu{background:#ffedd5;color:#9a4a0b}.an-tg.kat{background:#fef3c7;color:#8a5a00}.an-tg.st{background:#eef2f7;color:#475569}.an-tg.lp{background:#fde2e2;color:#a61b1b}
+    .an-pk{position:absolute;left:12px;top:12px;z-index:1;background:#e0525a;color:#fff;font-weight:800;font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;box-shadow:0 4px 12px #e0525a66}
+    .an-i{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:16px 18px}
+    .an-ic{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;flex:none;overflow:hidden}.an-ic.gm{width:92px;height:92px;border-radius:12px}.an-ic.gm svg,.an-ic.gm img{width:100%;height:100%;object-fit:cover;display:block;stroke:none}
+    .an-hdr{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap}.an-sg{color:#c62828;font-weight:700;font-size:12.5px;white-space:nowrap}
+    .an-ad{display:flex;gap:6px;flex-wrap:wrap;border-top:1px dashed #e3ecf8;padding:8px 18px;background:#f8fbff}.an-ad button{padding:4px 10px;font-size:12.5px}
+    .an-ds .an-bn{height:200px;border-radius:12px;margin-bottom:12px}.an-ds .an-tx{white-space:pre-wrap;line-height:1.6;color:#24364f}.an-ds .an-ft{border-top:1px solid #e3ecf8;padding-top:12px}
+    .k-ann{color:#1565c0;background:#e3eefc}.k-pent{color:#d93848;background:#fde2e4}.k-ibu{color:#d4731a;background:#ffeddb}.k-guru{color:#2563eb;background:#e0ebff}
+    .k-Umum{color:#1565c0;background:#e3eefc}.k-Akademik{color:#0f8a5f;background:#dcf5e6}.k-Kewangan{color:#b7791f;background:#fef3c7}.k-Pendaftaran{color:#7c3aed;background:#ede9fe}.k-Cuti{color:#0e7490;background:#cffafe}.k-Mesyuarat{color:#2563eb;background:#e0ebff}
+    @media(max-width:900px){.an-g{grid-template-columns:1fr}.an-cari{margin-left:0;width:100%}.an-cari input{flex:1;min-width:0}}
+    @media(max-width:520px){.an-st{grid-template-columns:1fr 1fr}.an-s{padding:10px;gap:8px}.an-sk{width:36px;height:36px}.an-s b{font-size:18px}.an-bn{height:140px}.an-bn .an-bt{font-size:20px;max-width:60%}.an-i{padding:14px}.an-ic.gm{width:70px;height:70px}}
     /* ===== v1.11: nombor berguling (setiap digit bergolek dari 0) & bar carta tumbuh ===== */
     #main .ks b,#main .tile b,#main .bj b{line-height:1.2;overflow-wrap:normal;white-space:nowrap}
     .gul{display:inline-flex;align-items:flex-start;white-space:nowrap}
@@ -1291,7 +1331,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         .signup(payload);
     }
     /* Maklumat sistem untuk pengaki (footer). Tukar mengikut keperluan. */
-    const SYS = { versi: '1.12.0', kemaskini: '24 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
+    const SYS = { versi: '1.14.0', kemaskini: '24 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
     let LBL = {};
     const hakcipta = () => {
       const o = SYS.pemilik || (T.cfg && T.cfg.org) || (T.pub && T.pub.org) || '';
@@ -1303,7 +1343,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
     const MENU = {
       Pentadbir: [
         { v: 'dash', l: 'Utama', i: 'home' },
-        { g: 'Guru', i: 'guru', c: [['cuti', 'Cuti Guru'], ['rph', 'RPH'], ['jdl', 'Jadual'], ['alw', 'Elaun'], ['blj', 'Resit Pembelian']] },
+        { g: 'Guru', i: 'guru', c: [['cuti', 'Cuti Guru'], ['ganti', 'Guru Ganti (Mengaji)'], ['rph', 'RPH'], ['jdl', 'Jadual'], ['alw', 'Elaun'], ['blj', 'Resit Pembelian']] },
         { g: 'Murid', i: 'murid', c: [['stu', 'Pelajar'], ['att', 'Kehadiran'], ['jkafa', 'Jadual KAFA'], ['spbt', 'SPBT']] },
         { g: 'Pentaksiran', i: 'nilai', c: [['prog', 'Kemajuan'], ['exam', 'Peperiksaan']] },
         { g: 'Kewangan', i: 'wang', c: [['bt', 'Buku Tunai'], ['bil', 'Yuran'], ['aging', 'Tunggakan'], ['pay', 'Bayaran']] },
@@ -1311,16 +1351,18 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       ],
       Guru: [
         { v: 'dash', l: 'Utama', i: 'home' },
-        { g: 'Murid', i: 'murid', c: [['kafa', 'Kelas Saya'], ['stu', 'Murid Saya'], ['att', 'Kehadiran'], ['emg', 'Kecemasan'], ['spbt', 'SPBT']] },
+        { g: 'Murid', i: 'murid', c: [['kafa', 'Kelas Saya'], ['stu', 'Murid Saya'], ['att', 'Kehadiran'], ['ganti', 'Guru Ganti (Mengaji)'], ['emg', 'Kecemasan'], ['spbt', 'SPBT']] },
         { g: 'Pentaksiran', i: 'nilai', c: [['prog', 'Kemajuan'], ['exam', 'Peperiksaan']] },
         { g: 'Urusan Saya', i: 'guru', c: [['rph', 'RPH'], ['jdl', 'Jadual'], ['cuti', 'Cuti'], ['alw', 'Elaun'], ['blj', 'Resit Pembelian'], ['pdpa', 'Data Saya']] },
-        { v: 'bil', l: 'Kewangan', i: 'wang' }
+        { v: 'bil', l: 'Kewangan', i: 'wang' },
+        { v: 'ann', l: 'Pengumuman', i: 'ann' }
       ],
       'Ibu Bapa': [
         { v: 'dash', l: 'Utama', i: 'home' },
         { g: 'Anak', i: 'murid', c: [['kid', 'Anak Saya'], ['jkafa', 'Jadual KAFA'], ['hadir', 'Kehadiran'], ['sej', 'Rekod Lepas'], ['spbt', 'Buku SPBT'], ['pdpa', 'Data Saya']] },
         { g: 'Pentaksiran', i: 'nilai', c: [['kep', 'Keputusan'], ['kmj', 'Perkembangan']] },
-        { v: 'bil', l: 'Kewangan', i: 'wang' }
+        { v: 'bil', l: 'Kewangan', i: 'wang' },
+        { v: 'ann', l: 'Pengumuman', i: 'ann' }
       ]
     };
     const IC = {
@@ -1329,6 +1371,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       murid: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c2.6 0 4.5 1.8 4.5 4.5"/>',
       nilai: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 14l2 2 4-4"/>',
       wang: '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1"/>',
+      ann: '<path d="M3 10v4a1 1 0 001 1h2l5 4V5L6 9H4a1 1 0 00-1 1z"/><path d="M15 9a3.5 3.5 0 010 6"/><path d="M17.5 6.5a7 7 0 010 11"/>',
       set: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
       cv: '<path d="M6 9l6 6 6-6"/>'
     };
@@ -1522,7 +1565,8 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       const peg = { A: 'PENTADBIR', G: 'GURU', I: 'IBU BAPA' }[d.r], bln = M[new Date().getMonth()] + ' ' + new Date().getFullYear();
       const kepala = `<div class="bnr"><div><span class="lbl">${peg}</span><h2>Assalamualaikum, ${esc(T.u.paparan || T.u.nama)}!</h2><p>Paparan ${bln} • ${esc(T.cfg.org)}</p></div><div class="duo"><div class="orb"><i></i><i></i><i></i><img class="bkf" src="${IMG.logoKafa}" alt="Logo KAFA"></div></div></div>
         <div class="rfb"><small>Dikemaskini: ${new Date(CT[ck('dash.get')] || Date.now()).toLocaleTimeString('ms-MY')}</small><button class="p" data-a="rf">↻ Refresh Data</button></div>`;
-      const ann = panel('Pengumuman', a.length ? a.map(x => `<div class="pgm"><b>${esc(x.tajuk)}</b> <small>${esc(x.tarikh)}</small><p>${esc(x.mesej)}</p></div>`).join('') : '<p class="em">Tiada pengumuman</p>');
+      const aA = a.filter(x => x.aktif !== false).slice(0, 4);
+      const ann = panel('Pengumuman', aA.length ? aA.map(x => `<div class="pgm">${x.penting === 'Ya' ? '<span class="an-tg lp">PENTING</span> ' : ''}<b>${esc(x.tajuk)}</b> <small>${esc(tglM(x.tarikh))}</small><p>${esc(String(x.mesej).length > 180 ? String(x.mesej).slice(0, 180) + '…' : x.mesej)}</p></div>`).join('') : '<p class="em">Tiada pengumuman</p>', B('ann', 'Lihat semua'));
       let isi = '';
       if (d.r === 'A') {
         const s = d.s, sk = d.sk || [], lama = d.bk ? (Date.now() - Date.parse(d.bk)) / 864e5 : 999, [pw, mn, bl] = d.st, mx = Math.max(1, ...d.kut.map(x => x[1]));
@@ -1783,7 +1827,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       a.forEach(x => { const o = byK[x.kelas] = byK[x.kelas] || { kelas: x.kelas || '-', Hadir: 0, 'Tidak Hadir': 0, Cuti: 0, Lewat: 0 }; o[x.status]++; });
       $('#po').innerHTML = `<div class="row"><input type="month" id="hm" value="${bln}"></div><div class="gs"><div class="rgc">${ring(pc, 'Kehadiran', '#14a38a')}</div>${['Hadir', 'Tidak Hadir', 'Cuti', 'Lewat'].map(x => `<div><b>${n(x)}</b><span>${x}</span></div>`).join('')}</div>
         <h3>Mengikut kelas</h3>${tbl([['kelas', 'Kelas'], ['Hadir', 'Hadir'], ['Tidak Hadir', 'Tidak hadir'], ['Cuti', 'Cuti'], ['Lewat', 'Lewat']], Object.values(byK))}
-        <h3>Rekod harian</h3>${tbl([['tarikh', 'Tarikh'], ['kelas', 'Kelas'], ['status', 'Status', x => chip(x.status)]], [...a].sort((p, q) => String(q.tarikh).localeCompare(p.tarikh)))}`;
+        ${a.some(x => x.ganti) ? '<p class="nt ok">📖 Pada tarikh bertanda <b>Guru ganti</b>, guru kelas Mengaji tidak hadir dan sesi dikendalikan oleh guru lain. Anak anda tetap mengaji pada hari tersebut.</p>' : ''}<h3>Rekod harian</h3>${tbl([['tarikh', 'Tarikh'], ['kelas', 'Kelas'], ['status', 'Status', x => chip(x.status)], ['ganti', 'Catatan', x => x.ganti ? `<span class="c bl">Guru ganti</span> ${esc(x.ganti)}` : '']], [...a].sort((p, q) => String(q.tarikh).localeCompare(p.tarikh)))}`;
       $('#hm').onchange = e => { T.bln = e.target.value; V.hadir(); };
     });
     V.kep = () => kidPage('Keputusan Peperiksaan', '', async st => {
@@ -2024,19 +2068,175 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       $('#abl').onchange = e => { T.abl = +e.target.value; go(V.alw); };
       $('#ath').onchange = e => { T.ath = +e.target.value || Y; go(V.alw); };
     };
-    V.ann = async () => {
-      const r = await D('ann.list');
-      ACT.na = () => form('Pengumuman', [
-        { k: 'tajuk', l: 'Tajuk', r: 1 },
-        { k: 'mesej', l: 'Mesej', t: 'textarea', r: 1 },
-        { k: 'sasaran', l: 'Sasaran', t: 'select', o: ['Semua', 'Guru', 'Ibu Bapa'] }
-      ], async o => {
-        await call('ann.save', o);
-        V.ann();
-        return true;
+    /* ===== Guru Ganti (Mengaji): guru lain mencatat kehadiran apabila guru kelas Mengaji tidak hadir ===== */
+    V.ganti = async () => {
+      const AD = T.u.peranan === 'Pentadbir';
+      const [gd, sej] = await Promise.all([AD ? Promise.resolve({ kelas: [] }) : call('ganti.get', { tarikh: T.gtT || '' }), D('ganti.list')]), kl = gd.kelas, tr = gd.tarikh || td();
+      const rekod = tbl([['tarikh', 'Tarikh', x => esc(tglM(x.tarikh))], ['kelas', 'Kelas Mengaji'], ['namaAsal', 'Guru asal'], ['namaGanti', 'Guru ganti'], ['bilMurid', 'Murid dicatat'], ['sebab', 'Sebab / catatan']], sej);
+      if (AD) {
+        const bln = T.gtB || td().slice(0, 7), l = sej.filter(x => String(x.tarikh).slice(0, 7) === bln);
+        $('#main').innerHTML = `<h2>Guru Ganti (Mengaji)</h2><p class="nt">Apabila guru kelas Mengaji tidak hadir, guru lain boleh mengendalikan sesi dan mencatat kehadiran murid di menu <b>Murid → Guru Ganti (Mengaji)</b> dalam akaun mereka. Rekod kehadiran itu dipaparkan kepada ibu bapa bertanda <b>Guru ganti</b>, dan setiap catatan direkod dalam Audit.</p>
+          <div class="row"><input type="month" id="gtB" value="${bln}"><span class="em" style="padding:0">${l.length} sesi ganti</span></div>` + (l.length ? tbl([['tarikh', 'Tarikh', x => esc(tglM(x.tarikh))], ['kelas', 'Kelas Mengaji'], ['namaAsal', 'Guru asal'], ['namaGanti', 'Guru ganti'], ['bilMurid', 'Murid dicatat'], ['sebab', 'Sebab / catatan'], ['dibuat', 'Dicatat pada']], l) : '<p class="em">Tiada sesi guru ganti pada bulan ini</p>');
+        $('#gtB').onchange = e => { T.gtB = e.target.value; V.ganti(); };
+        return;
+      }
+      const klB = kl.filter(k => !k.saya && k.murid.length), djs = [...new Set(klB.flatMap(k => k.murid.map(m => m.darjah)))].sort((a, b) => (a || 99) - (b || 99));
+      if (T.gtK && !klB.some(k => k.id === T.gtK)) T.gtK = '';
+      $('#main').innerHTML = `<h2>Guru Ganti (Mengaji)</h2><p class="nt">Gantikan guru kelas Mengaji yang tidak hadir. Pilih <b>tarikh</b>, <b>kelas</b> atau <b>darjah</b>, kemudian tandakan murid yang hadir. Ibu bapa akan melihat bahawa anak mereka tetap mengaji pada hari tersebut bersama guru ganti.</p>
+        ${klB.length ? `<div class="gt-f"><label>Tarikh sesi<input type="date" id="gtT" value="${tr}" max="${gd.hariIni || td()}"></label>
+          <label>Kelas Mengaji<select id="gtK">${opt([['', 'Semua kelas Mengaji'], ...klB.map(k => [k.id, k.nama + (k.guru ? ' — Guru ' + k.guru : '') + (k.jadual ? ' (' + k.jadual + ')' : '')])], T.gtK || '')}</select></label>
+          <label>Darjah<select id="gtD">${opt([['', 'Semua darjah'], ...djs.map(d => [String(d), d ? 'Darjah ' + d : 'Tiada kelas KAFA'])], T.gtD || '')}</select></label>
+          <label>Sebab / catatan (pilihan)<input id="gtS" placeholder="cth: Ustazah Aminah cuti sakit" maxlength="200" value="${esc(T.gtS || '')}"></label></div>
+          <div class="gt-s"><input id="gtQ" type="search" placeholder="Cari nama murid..."><button data-a="gtSemua">✔ Tanda semua Hadir</button></div>
+          <div id="gtO"></div><div class="gt-s"><button class="p" data-a="gtSimpan">💾 Simpan Kehadiran Ganti</button><b id="gtN"></b></div>`
+          : '<div class="em">' + KOSONG + '<p>Tiada kelas Mengaji guru lain yang mempunyai murid berdaftar.</p></div>'}
+        <h3 style="margin-top:24px">Rekod guru ganti saya</h3>${sej.length ? rekod : '<p class="em">Belum ada rekod</p>'}`;
+      if (!klB.length) return;
+      const pilih = {}; // pelajarId -> status (hanya murid yang dipilih disimpan)
+      const lukis = () => {
+        const k = $('#gtK').value, d = $('#gtD').value, q = norm($('#gtQ').value);
+        const l = klB.filter(x => !k || x.id === k).flatMap(x => x.murid.map(m => ({ ...m, kelas: x.nama, guru: x.guru }))).filter(m => (d === '' || m.darjah === +d) && (!q || norm(m.nama).includes(q)));
+        $('#gtO').innerHTML = l.length ? tbl([['pilih', '', m => `<input type="checkbox" class="gtC" data-p="${m.id}" aria-label="Pilih ${esc(m.nama)}"${pilih[m.id] ? ' checked' : ''}>`], ['nama', 'Murid'], ['darjah', 'Darjah', m => m.darjah ? 'Darjah ' + m.darjah : '-'], ['kelas', 'Kelas Mengaji'], ['status', 'Kehadiran', m => `<select class="gtS" data-p="${m.id}"${pilih[m.id] ? '' : ' disabled'}>${opt(['Hadir', 'Lewat', 'Tidak Hadir', 'Cuti'], pilih[m.id] || m.status || 'Hadir')}</select>${m.status ? `<br><small>Sudah dicatat: ${esc(m.status)}${m.oleh ? ' oleh ' + esc(m.oleh) : ''}</small>` : ''}`]], l) : '<p class="em">Tiada murid sepadan</p>';
+        document.querySelectorAll('.gtC').forEach(c => c.onchange = () => { const sel = document.querySelector(`.gtS[data-p="${c.dataset.p}"]`); if (c.checked) { pilih[c.dataset.p] = sel.value; sel.disabled = false; } else { delete pilih[c.dataset.p]; sel.disabled = true; } kira(); });
+        document.querySelectorAll('.gtS').forEach(x => x.onchange = () => { if (pilih[x.dataset.p]) pilih[x.dataset.p] = x.value; });
+        kira();
+      };
+      const kira = () => { $('#gtN').textContent = Object.keys(pilih).length + ' murid dipilih'; };
+      ACT.gtSemua = () => { document.querySelectorAll('.gtC').forEach(c => { if (!c.checked) { c.checked = true; pilih[c.dataset.p] = 'Hadir'; const sel = document.querySelector(`.gtS[data-p="${c.dataset.p}"]`); sel.disabled = false; sel.value = 'Hadir'; } }); kira(); };
+      ACT.gtSimpan = () => go(async () => {
+        const rows = Object.entries(pilih).map(([pelajarId, status]) => ({ pelajarId, status }));
+        if (!rows.length) return toast('Pilih sekurang-kurangnya seorang murid', 1);
+        const h = await call('ganti.save', { tarikh: $('#gtT').value, sebab: $('#gtS').value, rows });
+        segarSemua(); toast(`Kehadiran ${h.murid} murid (${h.kelas} kelas) disimpan sebagai guru ganti`); V.ganti();
       });
-      $('#main').innerHTML = `
-        <div class="bar"><h2>Pengumuman</h2><button class="p" data-a="na">+ Baharu</button></div>` + (r.map(x => `<div class="card"><b>${esc(x.tajuk)}</b> <small>${esc(x.tarikh)} ${esc(x.sasaran)}</small><p>${esc(x.mesej)}</p></div>`).join('') || '<p class="em">Tiada pengumuman</p>');
+      $('#gtT').onchange = e => { T.gtT = e.target.value; V.ganti(); };
+      $('#gtK').onchange = e => { T.gtK = e.target.value; lukis(); };
+      $('#gtD').onchange = e => { T.gtD = e.target.value; lukis(); };
+      $('#gtS').oninput = e => { T.gtS = e.target.value; };
+      $('#gtQ').oninput = lukis;
+      lukis();
+    };
+    /* ===== Pengumuman: paparan sama bagi semua peranan; pentadbir mendapat alat urus ===== */
+    const ANN_KAT = ['Umum', 'Akademik & KAFA', 'Kewangan', 'Pendaftaran', 'Cuti & Program', 'Mesyuarat'];
+    const ANN_TEMA = [['', 'Ikut kategori (automatik)'], ['masjid', 'Masjid & tanglung'], ['quran', 'Al-Quran & rehal'], ['kalendar', 'Kalendar & bulan sabit'], ['mesyuarat', 'Mesyuarat'], ['kewangan', 'Kewangan / yuran'], ['peperiksaan', 'Peperiksaan']];
+    const ANN_PAUT = [['', 'Tiada butang'], ['bil', 'Yuran / Kewangan'], ['kid', 'Anak Saya (ibu bapa)'], ['hadir', 'Kehadiran anak (ibu bapa)'], ['kep', 'Keputusan peperiksaan (ibu bapa)'], ['kmj', 'Perkembangan anak (ibu bapa)'], ['jkafa', 'Jadual KAFA'], ['att', 'Kehadiran (guru)'], ['exam', 'Peperiksaan (guru)'], ['prog', 'Kemajuan Mengaji (guru)'], ['rph', 'RPH (guru)'], ['jdl', 'Jadual mengajar (guru)'], ['cuti', 'Cuti (guru)'], ['alw', 'Elaun (guru)'], ['spbt', 'SPBT'], ['pdpa', 'Data Saya'], ['https', 'Pautan luar (https://)']];
+    const KAT_TEMA = { 'Umum': 'masjid', 'Akademik & KAFA': 'quran', 'Kewangan': 'kewangan', 'Pendaftaran': 'quran', 'Cuti & Program': 'kalendar', 'Mesyuarat': 'mesyuarat' };
+    const KAT_IK = {
+      'Umum': '<path d="M3 10v4a1 1 0 001 1h2l5 4V5L6 9H4a1 1 0 00-1 1z"/><path d="M15 9a3.5 3.5 0 010 6"/><path d="M17.5 6.5a7 7 0 010 11"/>',
+      'Akademik & KAFA': '<path d="M2 6c3-1.5 6-1.5 10 1 4-2.5 7-2.5 10-1v13c-3-1.5-6-1.5-10 1-4-2.5-7-2.5-10-1z"/><path d="M12 7v13"/>',
+      'Kewangan': '<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".6"/>',
+      'Pendaftaran': '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M19 8v6M16 11h6"/>',
+      'Cuti & Program': '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M14.5 13.5a3 3 0 11-3 3 2.2 2.2 0 003-3z"/>',
+      'Mesyuarat': '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l4-4 4 4"/><circle cx="9" cy="9" r="1.6"/><path d="M6.5 13c.5-1.4 1.4-2 2.5-2s2 .6 2.5 2"/><path d="M14 8.5h4M14 11h3"/>'
+    };
+    const katK = k => 'k-' + String(k || 'Umum').split(/[ &]/)[0];
+    const SVG = (p, c) => `<svg viewBox="0 0 24 24" aria-hidden="true"${c ? ` class="${c}"` : ''}>${p}</svg>`;
+    /* Ilustrasi banner (SVG asli dalam warna tema: krim, emas & biru) */
+    function bannerAnn(t) {
+      const L = (x, s) => `<g transform="translate(${x} 0) scale(${s})" fill="#c99a2e"><path d="M0 0v18" stroke="#b58a2a" stroke-width="1.2"/><path d="M-6 30q6-12 12 0v16q-6 6-12 0z" fill="#e7b84a"/><path d="M-6 30h12M-6 46h12" stroke="#a87a1e" stroke-width="1.5"/><path d="M-3 18h6l3 12H-6z"/><circle cy="38" r="3" fill="#fff4c9"/><path d="M0 52v6" stroke="#b58a2a" stroke-width="1.5"/></g>`;
+      const bg = `<defs><linearGradient id="anG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset=".55" stop-color="#fdeccb"/><stop offset="1" stop-color="#f8d999"/></linearGradient><radialGradient id="anS" cx=".72" cy=".45" r=".5"><stop offset="0" stop-color="#fff6d8"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient></defs><rect width="600" height="180" fill="url(#anG)"/><rect width="600" height="180" fill="url(#anS)"/><path d="M0 160q150-30 300-8t300-12v40H0z" fill="#f2cf86"/><path d="M0 172q160-20 320-4t280-8v20H0z" fill="#e9bd66"/>`;
+      const bintang = `<g fill="#e3b448"><path d="M520 30l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M420 22l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/><path d="M560 80l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/></g>`;
+      const T = {
+        masjid: `<g fill="#1f4f8f" opacity=".13" transform="translate(70 0)"><path d="M300 160V112h20v-8a40 40 0 0180 0v8h20v48z"/><path d="M290 160V60l7-14 7 14v100zM416 160V60l7-14 7 14v100z"/><path d="M330 160v-34a10 10 0 0120 0v34zM370 160v-34a10 10 0 0120 0v34z"/></g><g fill="#c9952f"><path d="M450 160v-70a42 42 0 0184 0v70z" opacity=".9"/><path d="M492 48v-14M486 40h12" stroke="#c9952f" stroke-width="3"/><path d="M462 160V104a30 30 0 0160 0v56z" fill="#fff3d6"/><path d="M548 160V80l8-14 8 14v80z"/></g>${L(400, 1)}${L(560, .85)}${bintang}`,
+        quran: `<g transform="translate(400 54)"><path d="M10 104l70-46 70 46" stroke="#8a5a1f" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M30 104l50-34 50 34" stroke="#a8722b" stroke-width="5" fill="none"/><path d="M8 40q36-16 72 6v54q-36-22-72-6z" fill="#fff8e8" stroke="#c99a2e" stroke-width="2"/><path d="M152 40q-36-16-72 6v54q36-22 72-6z" fill="#fff8e8" stroke="#c99a2e" stroke-width="2"/><path d="M20 52q26-8 52 6M20 62q26-8 52 6M20 72q26-8 52 6M88 58q26-14 52-6M88 68q26-14 52-6M88 78q26-14 52-6" stroke="#d9b36a" stroke-width="2"/><path d="M80 46v54" stroke="#1f4f8f" stroke-width="3"/></g><path d="M520 26a20 20 0 1018 30 16 16 0 11-18-30z" fill="#e3b448"/>${L(390, .8)}${bintang}`,
+        kalendar: `<g transform="translate(410 34)"><rect x="0" y="12" width="128" height="118" rx="12" fill="#fffdf6" stroke="#c99a2e" stroke-width="3"/><path d="M0 24a12 12 0 0112-12h104a12 12 0 0112 12v18H0z" fill="#1f4f8f"/><path d="M30 0v26M98 0v26" stroke="#c99a2e" stroke-width="6" stroke-linecap="round"/><g fill="#e8d4a6">${[0, 1, 2, 3].map(r => [0, 1, 2, 3, 4].map(c => `<rect x="${12 + c * 22}" y="${52 + r * 18}" width="16" height="11" rx="2"/>`).join('')).join('')}</g><rect x="56" y="70" width="16" height="11" rx="2" fill="#e0525a"/></g><path d="M372 36a22 22 0 1020 32 18 18 0 11-20-32z" fill="#e3b448"/>${bintang}`,
+        mesyuarat: `<g transform="translate(392 40)"><rect x="40" y="0" width="140" height="78" rx="8" fill="#fffdf6" stroke="#c99a2e" stroke-width="3"/><path d="M60 58l24-22 18 14 30-28 30 20" stroke="#1f4f8f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M110 78v14" stroke="#a8722b" stroke-width="4"/><rect x="0" y="100" width="220" height="12" rx="6" fill="#a8722b"/>${[24, 110, 196].map(x => `<g transform="translate(${x - 14} 86)"><circle cx="14" cy="-2" r="10" fill="#1f4f8f"/><path d="M-2 22a16 16 0 0132 0" fill="#1f4f8f"/></g>`).join('')}</g>${bintang}`,
+        kewangan: `<g transform="translate(410 40)"><rect x="40" y="18" width="130" height="76" rx="10" fill="#1f4f8f"/><rect x="40" y="18" width="130" height="20" fill="#163d70"/><rect x="128" y="50" width="42" height="24" rx="6" fill="#c99a2e"/><circle cx="140" cy="62" r="5" fill="#fff3d6"/>${[0, 1, 2, 3].map(i => `<ellipse cx="30" cy="${116 - i * 12}" rx="30" ry="9" fill="${i % 2 ? '#e3b448' : '#c99a2e'}" stroke="#a87a1e" stroke-width="1.5"/>`).join('')}<text x="30" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#7a4a0c">RM</text></g>${bintang}`,
+        peperiksaan: `<g transform="translate(420 30)"><rect x="0" y="0" width="110" height="138" rx="8" fill="#fffdf6" stroke="#c99a2e" stroke-width="3" transform="rotate(-6 55 69)"/><g transform="rotate(-6 55 69)" stroke="#d9b36a" stroke-width="4" stroke-linecap="round"><path d="M18 30h60M18 50h74M18 70h66M18 90h52"/></g><text x="64" y="128" font-size="30" font-weight="900" fill="#0f8a5f" transform="rotate(-6 55 69)">A+</text><g transform="translate(110 30) rotate(30)"><rect x="0" y="0" width="14" height="96" rx="3" fill="#1f4f8f"/><path d="M0 96l7 16 7-16z" fill="#e3b448"/><rect x="0" y="0" width="14" height="12" fill="#e0525a"/></g></g>${bintang}`
+      };
+      return `<svg viewBox="0 0 600 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bg}${T[t] || T.masjid}</svg>`;
+    }
+    const temaAnn = x => x.tema || KAT_TEMA[x.kategori] || 'masjid';
+    const gambarAnn = x => x.gambar ? `<img src="https://drive.google.com/thumbnail?id=${encodeURIComponent(x.gambar)}&sz=w1200" alt="" loading="lazy" referrerpolicy="no-referrer">` : bannerAnn(temaAnn(x));
+    const tagAnn = x => {
+      const sa = x.sasaran === 'Guru' ? '<span class="an-tg guru">Guru</span>' : x.sasaran === 'Ibu Bapa' ? '<span class="an-tg ibu">Ibu Bapa</span>' : '<span class="an-tg semua">Semua</span>';
+      return sa + (x.kategori && x.kategori !== 'Umum' ? `<span class="an-tg kat">${esc(x.kategori)}</span>` : '');
+    };
+    const stAnn = x => T.u.peranan !== 'Pentadbir' ? '' : x.status === 'Draf' ? '<span class="an-tg st">Draf</span>' : x.status === 'Arkib' ? '<span class="an-tg st">Arkib</span>' : x.luput ? '<span class="an-tg lp">Tamat tempoh</span>' : x.disemat === 'Ya' ? '<span class="an-tg kat">📌 Sorotan</span>' : '';
+    const metaAnn = x => `${esc(tglM(x.tarikh))} • Oleh: ${esc(x.oleh || 'Pentadbiran')}${x.tamat ? ' • Sehingga ' + esc(tglM(x.tamat)) : ''}`;
+    const ctaAnn = (x, i, utama) => {
+      const c = utama ? 'p' : '';
+      if (x.pautan && /^https:\/\//.test(x.pautan)) return `<a class="btn ${c}" href="${esc(x.pautan)}" target="_blank" rel="noopener noreferrer">${esc(x.butang || 'Buka pautan')}</a>`;
+      if (x.pautan) return `<button class="${c}" data-a="anGo" data-v="${esc(x.pautan)}">${esc(x.butang || 'Lihat')}</button>`;
+      if (x.lampiran) return `<a class="btn ${c}" href="${esc(x.lampiran)}" target="_blank" rel="noopener noreferrer">${esc(x.butang || 'Muat Turun Lampiran')}</a>`;
+      return `<button class="${c}" data-a="anLihat" data-i="${i}">${esc(x.butang || 'Lihat Butiran')}</button>`;
+    };
+    const urusAnn = (x, i) => T.u.peranan !== 'Pentadbir' ? '' : `<div class="an-ad"><button data-a="anEdit" data-i="${i}">✏️ Sunting</button>${x.aktif || x.disemat === 'Ya' ? `<button data-a="anSemat" data-i="${i}">${x.disemat === 'Ya' ? '📌 Nyahsemat' : '📌 Jadikan sorotan'}</button>` : ''}<button data-a="anArkib" data-i="${i}">${x.status === 'Aktif' ? '🗄 Arkib' : '✅ Aktifkan'}</button><button class="d" data-a="anPadam" data-i="${i}">🗑 Padam</button></div>`;
+    V.ann = async () => {
+      const r = await D('ann.list'), AD = T.u.peranan === 'Pentadbir';
+      const aktif = r.filter(x => x.aktif);
+      const TAB = [['semua', 'Semua', x => x.aktif], ['penting', 'Penting / Segera', x => x.aktif && x.penting === 'Ya'], ['guru', 'Guru', x => x.aktif && x.sasaran === 'Guru'], ['ibu', 'Ibu Bapa & Penjaga', x => x.aktif && x.sasaran === 'Ibu Bapa'], ['akad', 'Akademik & KAFA', x => x.aktif && x.kategori === 'Akademik & KAFA'], ['wang', 'Kewangan', x => x.aktif && x.kategori === 'Kewangan'], ...(AD ? [['arkib', 'Draf & Arkib', x => !x.aktif]] : [])];
+      const nTab = Object.fromEntries(TAB.map(t => [t[0], r.filter(t[2]).length]));
+      if (!TAB.some(t => t[0] === T.anT) || (T.anT !== 'semua' && !nTab[T.anT])) T.anT = 'semua';
+      const K = (ik, kls, l, n) => `<div class="an-s"><span class="an-sk ${kls}">${SVG(ik)}</span><span><small>${l}</small><b>${n}</b></span></div>`;
+      $('#main').innerHTML = `<div class="an-hd"><span class="an-ik">${SVG(IC.ann)}</span><div><h2>Pengumuman</h2><p>Hebahan penting dan maklumat terkini untuk Pentadbir, Guru &amp; Ibu Bapa</p></div>${AD ? '<button class="p" data-a="anBaru">＋ Pengumuman Baharu</button>' : ''}</div>
+        <div class="an-bar"><div class="an-tab" role="tablist">${TAB.filter(t => t[0] === 'semua' || nTab[t[0]]).map(t => `<button role="tab" data-a="anTab" data-t="${t[0]}" class="${T.anT === t[0] ? 'on' : ''}" aria-selected="${T.anT === t[0]}">${t[1]}${t[0] !== 'semua' ? `<small>${nTab[t[0]]}</small>` : ''}</button>`).join('')}</div>
+          <div class="an-cari"><input id="anQ" type="search" placeholder="Cari pengumuman..." aria-label="Cari pengumuman" value="${esc(T.anQ || '')}"><button type="button" data-a="anPt" aria-label="Tapisan" title="Tapisan">${SVG('<path d="M3 5h18l-7 8v6l-4 2v-8z"/>')}</button></div></div>
+        <div class="an-pt" id="anPt"${T.anPt ? '' : ' hidden'}><label>Kategori<select id="anK">${opt([['', 'Semua kategori'], ...ANN_KAT], T.anK || '')}</select></label><label>Susunan<select id="anS">${opt([['baru', 'Terbaru dahulu'], ['lama', 'Terlama dahulu']], T.anS || 'baru')}</select></label></div>
+        <div id="anIsi"></div>`;
+      const lukis = () => {
+        const q = norm(T.anQ || ''), tf = TAB.find(t => t[0] === T.anT)[2];
+        let l = r.filter(x => tf(x) && (!T.anK || x.kategori === T.anK) && (!q || norm(x.tajuk + ' ' + x.mesej + ' ' + x.kategori + ' ' + (x.oleh || '')).includes(q)));
+        if (T.anS === 'lama') l = l.slice().reverse().sort((a, b) => (b.disemat === 'Ya') - (a.disemat === 'Ya'));
+        cur = l;
+        const sor = l.find(x => x.disemat === 'Ya' && x.aktif) || (T.anT === 'semua' || T.anT === 'penting' ? l.find(x => x.penting === 'Ya') : null) || null;
+        const lain = l.filter(x => x !== sor);
+        const kad = x => { const i = l.indexOf(x), gm = x.gambar;
+          return `<article class="an-c${x.penting === 'Ya' ? ' pt' : ''}"><div class="an-i"><span class="an-ic ${gm ? 'gm' : katK(x.kategori)}">${gm ? gambarAnn(x) : SVG(KAT_IK[x.kategori] || KAT_IK.Umum)}</span><div style="min-width:0"><div class="an-hdr"><div>${tagAnn(x)}${stAnn(x)}</div>${x.penting === 'Ya' ? '<span class="an-sg">⚠ Tindakan Segera</span>' : ''}</div><h3 class="an-tj" style="margin:4px 0 2px;font-size:15.5px;color:#0d2f5c;text-transform:uppercase;line-height:1.35">${esc(x.tajuk)}</h3><p class="an-m">${metaAnn(x)}</p><div class="an-ft" style="margin-top:4px;align-items:flex-end"><p class="an-x" style="flex:1;min-width:200px">${esc(x.mesej)}</p>${ctaAnn(x, i)}</div></div></div>${urusAnn(x, i)}</article>`; };
+        const ut = sor ? (() => { const i = l.indexOf(sor); return `<article class="an-c${sor.penting === 'Ya' ? ' pt' : ''}"><div class="an-bn">${sor.penting === 'Ya' ? '<span class="an-pk">⚠ PENTING</span>' : ''}${gambarAnn(sor)}${!sor.gambar ? `<span class="an-bt">${esc(sor.teksBanner || sor.kategori || 'Pengumuman')}</span>` : sor.teksBanner ? `<span class="an-bt ad">${esc(sor.teksBanner)}</span>` : ''}</div><div class="an-bd"><h3>${esc(sor.tajuk)}</h3><p class="an-m">${metaAnn(sor)}</p><p class="an-x">${esc(sor.mesej)}</p><div class="an-ft"><div>${tagAnn(sor)}${stAnn(sor)}</div>${ctaAnn(sor, i, 1)}</div></div>${urusAnn(sor, i)}</article>`; })() : '';
+        const stat = `<div class="an-st">${K(IC.ann, 'k-ann', 'Pengumuman Aktif', aktif.length)}${K(KAT_IK.Kewangan, 'k-pent', 'Penting (Sila Ambil Tindakan)', aktif.filter(x => x.penting === 'Ya').length)}${K(IC.murid, 'k-ibu', 'Untuk Ibu Bapa', aktif.filter(x => x.sasaran === 'Ibu Bapa').length)}${K(KAT_IK.Mesyuarat, 'k-guru', 'Untuk Guru', aktif.filter(x => x.sasaran === 'Guru').length)}</div>`;
+        $('#anIsi').innerHTML = !l.length ? stat + `<div class="em" style="margin-top:16px">${KOSONG}<p>${q || T.anK ? 'Tiada pengumuman sepadan dengan carian.' : AD ? 'Belum ada pengumuman. Tekan <b>＋ Pengumuman Baharu</b> untuk mula.' : 'Tiada pengumuman buat masa ini.'}</p></div>`
+          : ut ? `<div class="an-g">${ut}<div class="an-kn">${stat}${lain[0] ? kad(lain[0]) : ''}</div></div>${lain.length > 1 ? `<div class="an-l">${lain.slice(1).map(kad).join('')}</div>` : ''}`
+          : stat + `<div class="an-l">${lain.map(kad).join('')}</div>`;
+      };
+      let cur = [];
+      ACT.anTab = d => { T.anT = d.t; document.querySelectorAll('.an-tab button').forEach(b => { const on = b.dataset.t === d.t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }); lukis(); };
+      ACT.anPt = () => { T.anPt = !T.anPt; $('#anPt').hidden = !T.anPt; };
+      ACT.anLihat = d => { const x = cur[d.i]; if (!x) return; info('', `<div class="an-ds"><div class="an-bn">${x.penting === 'Ya' ? '<span class="an-pk">⚠ PENTING</span>' : ''}${gambarAnn(x)}${!x.gambar ? `<span class="an-bt">${esc(x.teksBanner || x.kategori || 'Pengumuman')}</span>` : ''}</div><div>${tagAnn(x)}${stAnn(x)}</div><h3 style="margin:6px 0 2px;color:#0d2f5c;text-transform:uppercase">${esc(x.tajuk)}</h3><p class="an-m">${metaAnn(x)}</p><div class="an-tx">${esc(x.mesej)}</div><div class="an-ft">${x.lampiran ? `<a class="btn" href="${esc(x.lampiran)}" target="_blank" rel="noopener noreferrer">📎 ${esc(x.namaLampiran || 'Lampiran')}</a>` : '<span></span>'}${x.pautan ? ctaAnn(x, d.i, 1) : ''}</div></div>`, 1); };
+      ACT.anGo = d => { if (!$(`nav a[data-v="${d.v}"]`) && d.v !== 'dash') return toast('Halaman ini tidak tersedia untuk akaun anda', 1); $('#dlg').open && $('#dlg').close(); show(d.v); };
+      if (AD) {
+        const borang = (x = {}) => {
+          const pt = x.pautan && /^https:/.test(x.pautan) ? 'https' : x.pautan || '';
+          form(x.id ? 'Sunting Pengumuman' : 'Pengumuman Baharu', [
+            { t: 'note', l: '<b>1. Kandungan</b>' },
+            { k: 'tajuk', l: 'Tajuk', v: x.tajuk, r: 1 }, { k: 'mesej', l: 'Mesej', t: 'textarea', v: x.mesej, r: 1 },
+            { k: 'sasaran', l: 'Untuk siapa', t: 'select', o: [['Semua', 'Semua (guru & ibu bapa)'], ['Guru', 'Guru sahaja'], ['Ibu Bapa', 'Ibu bapa & penjaga sahaja']], v: x.sasaran || 'Semua' },
+            { k: 'kategori', l: 'Kategori', t: 'select', o: ANN_KAT, v: x.kategori || 'Umum' },
+            { k: 'penting', l: 'Tahap', t: 'select', o: [['', 'Biasa'], ['Ya', '⚠ Penting / Tindakan segera']], v: x.penting || '' },
+            { k: 'oleh', l: 'Oleh (nama / jawatan yang dipaparkan)', v: x.oleh || 'Pentadbiran' },
+            { t: 'note', l: '<b>2. Paparan</b> — sorotan dipaparkan besar di bahagian atas bersama banner' },
+            { k: 'disemat', l: 'Jadikan sorotan utama', t: 'select', o: [['', 'Tidak'], ['Ya', 'Ya (menggantikan sorotan sedia ada)']], v: x.disemat || '' },
+            { k: 'tema', l: 'Ilustrasi banner', t: 'select', o: ANN_TEMA, v: x.tema || '' },
+            { k: 'teksBanner', l: 'Teks pada banner (cth: Pendaftaran Sesi 2027)', v: x.teksBanner },
+            { k: 'gambar', l: 'Gambar banner sendiri (JPG/PNG, maks 5MB — pilihan, menggantikan ilustrasi)', t: 'file' },
+            ...(x.gambar ? [{ k: 'buangGambar', l: 'Gambar sedia ada', t: 'select', o: [['', 'Kekalkan'], ['1', 'Buang gambar']] }] : []),
+            { t: 'note', l: '<b>3. Lampiran &amp; butang tindakan</b>' },
+            { k: 'lampiran', l: 'Lampiran (PDF/JPG/PNG, maks 5MB — cth: agenda, surat, borang)' + (x.lampiran ? ' — sudah ada: ' + esc(x.namaLampiran || 'lampiran') : ''), t: 'file' },
+            ...(x.lampiran ? [{ k: 'buangLampiran', l: 'Lampiran sedia ada', t: 'select', o: [['', 'Kekalkan'], ['1', 'Buang lampiran']] }] : []),
+            { k: 'pautan', l: 'Butang membawa ke', t: 'select', o: ANN_PAUT, v: pt },
+            { k: 'url', l: 'Alamat pautan luar (jika dipilih), cth: https://...', v: pt === 'https' ? x.pautan : '' },
+            { k: 'butang', l: 'Label butang (cth: Semak Status, Muat Turun Agenda)', v: x.butang },
+            { t: 'note', l: '<b>4. Tempoh &amp; status</b>' },
+            { k: 'tamat', l: 'Papar sehingga (kosongkan jika tiada tarikh tamat)', t: 'date', v: x.tamat },
+            { k: 'status', l: 'Status', t: 'select', o: [['Aktif', 'Terbitkan sekarang'], ['Draf', 'Simpan sebagai draf (tidak dipaparkan)']], v: x.status === 'Draf' ? 'Draf' : 'Aktif' }
+          ], async o => {
+            const fl = async f => { if (!f) return null; if (f.size > 5e6) throw new Error('Fail melebihi 5MB'); return { nama: f.name, mime: f.type, data: await b64(f) }; };
+            if (o.gambar && !/^image\/(jpeg|png)$/.test(o.gambar.type)) throw new Error('Gambar banner mesti JPG atau PNG');
+            const q = { ...o, id: x.id || '', pautan: o.pautan === 'https' ? o.url.trim() : o.pautan, gambar: await fl(o.gambar), lampiran: await fl(o.lampiran), buangGambar: o.buangGambar === '1', buangLampiran: o.buangLampiran === '1' };
+            if (o.pautan === 'https' && !/^https:\/\//.test(q.pautan)) throw new Error('Masukkan alamat pautan luar yang bermula dengan https://');
+            delete q.url; await call('ann.save', q); segarSemua(); toast(x.id ? 'Pengumuman dikemas kini' : 'Pengumuman diterbitkan'); V.ann(); return true;
+          });
+        };
+        ACT.anBaru = () => borang(); ACT.na = ACT.anBaru;
+        ACT.anEdit = d => borang(cur[d.i]);
+        ACT.anSemat = d => go(async () => { const x = cur[d.i]; await call('ann.status', { id: x.id, semat: x.disemat !== 'Ya' }); segarSemua(); toast(x.disemat === 'Ya' ? 'Sorotan dibuang' : 'Dijadikan sorotan utama'); V.ann(); });
+        ACT.anArkib = d => go(async () => { const x = cur[d.i]; await call('ann.status', { id: x.id, status: x.status === 'Aktif' ? 'Arkib' : 'Aktif' }); segarSemua(); toast(x.status === 'Aktif' ? 'Dipindahkan ke arkib' : 'Pengumuman diaktifkan'); V.ann(); });
+        ACT.anPadam = d => { const x = cur[d.i]; form('Padam Pengumuman', [{ t: 'note', c: 'am', l: `Padam <b>${esc(x.tajuk)}</b> secara kekal? Gambar dan lampirannya juga dibuang. Untuk menyembunyikan sahaja, guna <b>Arkib</b>.` }], async () => { await call('ann.del', { id: x.id }); segarSemua(); toast('Pengumuman dipadam'); V.ann(); return true; }); };
+      }
+      $('#anQ').oninput = e => { T.anQ = e.target.value; lukis(); };
+      $('#anK').onchange = e => { T.anK = e.target.value; lukis(); };
+      $('#anS').onchange = e => { T.anS = e.target.value; lukis(); };
+      lukis();
     };
     V.aud = async () => {
       const c = [['masa', 'Masa'], ['pengguna', 'Pengguna'], ['tindakan', 'Tindakan'], ['butiran', 'Butiran']];
