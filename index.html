@@ -394,9 +394,10 @@
     .jw-r .jw-l{border-left:4px solid var(--jl)}
     .jw-KAFA{--jl:#0b6b3a}.jw-Mengaji{--jl:#b8860b}.jw-Tusyen{--jl:#1d4ed8}.jw-Rehat{--jl:#94a3b8}
     .jw-g{overflow-x:auto;background:#fff;border:1px solid #0b2a1d;border-radius:8px;margin-bottom:14px}.jw-g table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:640px;background:#fff;margin:0}
-    .jw-g thead th{background:#0b2a1d;color:#fff;padding:11px 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-align:center;border:1px solid #1d4a35;vertical-align:top}.jw-g thead th:first-child{width:72px;color:#e3c25a}.jw-g thead th.jw-kini{box-shadow:inset 0 -3px #e3c25a}
-    .jw th small,.jw h4 small{display:block;margin-top:4px;font:400 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:0;color:#bcd6c5}
+    .jw-g thead th{background:#0b2a1d;color:#fff;padding:11px 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-align:center;border:1px solid #1d4a35;vertical-align:top}.jw-g thead th:first-child{width:118px;color:#e3c25a}.jw-g thead th.jw-kini{box-shadow:inset 0 -3px #e3c25a}
+    .jw th small,.jw h4 small{display:block;margin-top:5px;font:700 12px/1.3 inherit;font-family:inherit;letter-spacing:0;text-transform:none;color:#e9f3ec}
     .jw-g tbody th{background:#f3f6f4;color:#0b2a1d;text-align:center;padding:8px;border:1px solid #dbe3dc;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.jw-g tbody th small,.jw time small{display:block;font-weight:400;color:#64766b}
+    .jw-g tbody th.jw-ms{font-family:inherit;padding:8px 6px;white-space:nowrap;line-height:1.25}.jw-g tbody th.jw-ms b{display:block;font-size:14.5px;font-weight:800;color:#0b2a1d}.jw-g tbody th.jw-ms span{display:block;font-size:11px;font-weight:600;color:#5b6d61;margin:1px 0}
     .jw-g td{border:1px solid #dbe3dc;padding:5px;height:58px;vertical-align:middle}.jw-g td i{display:block;text-align:center;color:#b7c4bb;font-style:normal}.jw-g td.jw-kini{background:#fbf8ec}
     .jw em{display:inline-block;margin-left:6px;font-style:normal;font-size:9px;border:1px solid #e3c25a;color:#e3c25a;border-radius:3px;padding:0 5px}.jw-g thead em{display:block;width:max-content;margin:4px auto 0}
     .jw-s{border:1px solid #dbe3dc;border-left:4px solid var(--jl);border-radius:4px;background:#fff;color:#12261b;padding:7px 9px;line-height:1.3;overflow-wrap:anywhere}.jw-s b{display:block;font-size:12.5px}.jw-s small{font-size:11px;color:#5b6d61}.jw-s.jw-Rehat{background:#f1f5f9}
@@ -1290,7 +1291,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         .signup(payload);
     }
     /* Maklumat sistem untuk pengaki (footer). Tukar mengikut keperluan. */
-    const SYS = { versi: '1.11.1', kemaskini: '24 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
+    const SYS = { versi: '1.11.2', kemaskini: '24 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
     let LBL = {};
     const hakcipta = () => {
       const o = SYS.pemilik || (T.cfg && T.cfg.org) || (T.pub && T.pub.org) || '';
@@ -2406,7 +2407,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       const kepala = h => `${h}${h === kini ? '<em>HARI INI</em>' : ''}${o.balik && julat(h) ? `<small>${esc(julat(h))}</small>` : ''}`;
       return `<div class="jw">
         <div class="jw-g"><table><thead><tr><th>MASA</th>${hari.map(h => `<th${h === kini ? ' class="jw-kini"' : ''}>${kepala(h)}</th>`).join('')}</tr></thead>
-          <tbody>${masa.map(m => { const [a, z] = m.split('|'); return `<tr><th><b>${esc(j12(a))}</b><small>hingga ${esc(j12(z))}</small></th>${hari.map(h => `<td${h === kini ? ' class="jw-kini"' : ''}>${r.filter(x => x.hari === h && x.mula === a && x.tamat === z).map(slot).join('') || '<i aria-hidden="true">–</i>'}</td>`).join('')}</tr>`; }).join('')}</tbody></table></div>
+          <tbody>${masa.map(m => { const [a, z] = m.split('|'); return `<tr><th class="jw-ms"><b>${esc(j12(a))}</b><span>hingga</span><b>${esc(j12(z))}</b></th>${hari.map(h => `<td${h === kini ? ' class="jw-kini"' : ''}>${r.filter(x => x.hari === h && x.mula === a && x.tamat === z).map(slot).join('') || '<i aria-hidden="true">–</i>'}</td>`).join('')}</tr>`; }).join('')}</tbody></table></div>
         <div class="jw-m">${hari.map(h => `<section class="${h === kini ? 'jw-kini' : ''}"><h4>${kepala(h)}</h4>${ikut(h).map(x => `<div class="jw-b"><time>🕒 ${esc(jj12(x.mula, x.tamat))}</time>${slot(x)}</div>`).join('') || '<p>Tiada kelas</p>'}</section>`).join('')}</div></div>`;
     }
     // Masa jadual: '14:30', '1899-12-30 14:30:00' atau '1899-12-30T06:30:00.000Z' -> '14:30'; dipapar 12 jam: '2:30 p.m.'
