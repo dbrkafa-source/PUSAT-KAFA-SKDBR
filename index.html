@@ -456,6 +456,8 @@
     .u-gh{margin:18px 0 8px;color:#0d2f5c;font-size:16px;display:flex;align-items:baseline;gap:8px;padding-bottom:6px;border-bottom:2px solid #c9a227}.u-gh small{font-size:12.5px;color:#566a85;font-weight:600}
     .yvis{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1px solid #e3ecf8;border-left:4px solid #c9a227;border-radius:12px;padding:10px 12px;margin:0 0 12px}.yvis button{font-size:13px;padding:6px 12px}.yvis small{flex-basis:100%;color:#566a85}
     #bo td:last-child{white-space:normal;min-width:190px}#bo td:last-child button{margin:2px}
+    #bao th,#bao td{padding:8px 6px;font-size:13px}#bao .c{white-space:nowrap;font-size:11px;padding:2px 6px}
+    .an-tab.sbtab{margin:0 0 12px;display:inline-flex}.baf{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:6px 0}.baf label{display:flex;gap:8px;align-items:center;margin:0}.baf input[type=checkbox]{width:18px;height:18px;flex:none}.baf input[type=date]{width:170px;margin:0}
     #dlg label[hidden]{display:none}#dlg textarea[name=masa]{min-height:190px}
     .gt-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}.gt-f label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#344a68}.gt-f input,.gt-f select{margin:0;width:100%}
     .gt-s{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}.gt-s input{flex:1;min-width:200px;margin:0}.gt-s button{flex:none}.gt-s b{color:#1565c0}
@@ -1339,7 +1341,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         .signup(payload);
     }
     /* Maklumat sistem untuk pengaki (footer). Tukar mengikut keperluan. */
-    const SYS = { versi: '1.21.0', kemaskini: '28 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
+    const SYS = { versi: '1.22.0', kemaskini: '28 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
     let LBL = {};
     const hakcipta = () => {
       const o = SYS.pemilik || (T.cfg && T.cfg.org) || (T.pub && T.pub.org) || '';
@@ -2472,13 +2474,52 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
     };
     /* ===== SPBT: buku teks (Pentadbir rekod; guru & ibu bapa lihat) ===== */
     const fd = s => s ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(2, 4) : '';
+    /* ===== SPBT: dua bahagian — Buku Teks dan Buku Aktiviti ===== */
+    const sbTab = () => `<div class="an-tab sbtab" role="tablist">${[['teks', '📘 Buku Teks'], ['akt', '📝 Buku Aktiviti']].map(([k, l]) => { const on = (T.spTab || 'teks') === k; return `<button role="tab" data-a="spTab" data-t="${k}" class="${on ? 'on' : ''}" aria-selected="${on}">${l}</button>`; }).join('')}</div>`;
+    const BA_BAYAR = { ya: ['ok', '✔ Sudah bayar'], tunggu: ['wa', 'Menunggu pengesahan'], sebahagian: ['wa', 'Bayar sebahagian — semak'], belum: ['no', 'Belum bayar'], tiada: ['no', 'Tiada bil yuran'] };
+    const chipBa = k => { const v = BA_BAYAR[k] || BA_BAYAR.tiada; return `<span class="c ${v[0]}">${v[1]}</span>`; };
+    async function bukuAktiviti(IB, AD, ED, kf, bk) {
+      $('#main').innerHTML = `<div class="bar"><h2>SPBT — Buku Aktiviti</h2></div>${sbTab()}<p class="nt">${IB ? 'Senarai buku aktiviti yang telah diambil oleh anak anda. Paparan sahaja.' : ED ? 'Buku aktiviti hanya boleh diserahkan kepada murid yang <b>sudah membayar</b> yuran Buku Aktiviti.' + (AD ? '' : ' Anda mengurus murid <b>kelas anda sahaja</b>.') : 'Anda belum ditetapkan sebagai guru kelas. Sila hubungi pentadbir.'}</p>
+        <div class="row">${IB ? '' : `<select id="bak">${opt([['', AD ? 'Semua kelas' : 'Kelas saya'], ...kf.map(x => [x.id, kfl(x)])], '')}</select><select id="bab">${opt([['', 'Semua status bayaran'], ['ya', 'Sudah bayar'], ['x', 'Belum boleh diberi']], '')}</select><input id="baq" placeholder="Cari nama murid...">`}<input id="bay" type="number" value="${Y}"><button class="p" id="bat">Muat</button>${IB ? '' : '<button id="bax">CSV</button>'}${ED ? '<button data-a="bas">✔ Tanda serentak satu kelas</button>' : ''}</div><div id="bao"></div>`;
+      let r = [], cur = [];
+      const draw = () => {
+        const q = IB ? '' : norm($('#baq').value), fb = IB ? '' : $('#bab').value; cur = r.filter(x => (!q || norm(x.nama + ' ' + x.noPel).includes(q)) && (!fb || (fb === 'ya' ? x.bayar === 'ya' : x.bayar !== 'ya')));
+        if (IB) { $('#bao').innerHTML = r.length ? r.map(x => `<div class="card"><b>${esc(x.nama)}</b> <small>Kelas ${esc(x.kelasNama)}</small>${tbl([['n', 'Buku Aktiviti'], ['a', 'Diambil', y => y.t ? '✔ ' + fd(y.t) : '—']], bk.map(n => ({ n, t: x.buku[n] })))}</div>`).join('') : '<p class="em">Tiada rekod murid.</p>'; return; }
+        const n = r.filter(x => x.bayar === 'ya').length;
+        $('#bao').innerHTML = `<p class="nt ysm"><span><b>Sudah bayar:</b> ${n}</span><span><b>Belum boleh diberi:</b> ${r.length - n}</span></p>` + tbl([['nama', 'Murid', x => esc(x.nama) + '<br><small>' + esc(x.noPel) + ' • diambil ' + bk.filter(t => x.buku[t]).length + '/' + bk.length + '</small>'], ['kelasNama', 'Kelas'], ['bayar', 'Yuran Buku Aktiviti', x => chipBa(x.bayar)], ...bk.map(t => [t, t, x => x.buku[t] ? `<span class="c ok">✔ ${fd(x.buku[t])}</span>` : '<span class="em">—</span>'])], cur, ED ? (x, i) => x.bayar === 'ya' || Object.keys(x.buku).length ? `<button class="p" data-a="bae" data-i="${i}">Kemas kini</button>` : '<small>Menunggu bayaran</small>' : null);
+      };
+      const ld = () => go(async () => { r = await call('ba.list', { tahun: $('#bay').value, kelasKafa: IB ? '' : $('#bak').value }); r.th = $('#bay').value; draw(); });
+      $('#bat').onclick = ld;
+      if (!IB) { $('#baq').oninput = draw; $('#bab').onchange = draw; $('#bak').onchange = ld;
+        $('#bax').onclick = () => csv('buku-aktiviti-' + $('#bay').value, [['nama', 'Nama'], ['kelasNama', 'Kelas'], ['bayar', 'Yuran Buku Aktiviti'], ...bk.map((t, i) => ['b' + i, t])], cur.map(x => ({ nama: x.nama, kelasNama: x.kelasNama, bayar: (BA_BAYAR[x.bayar] || BA_BAYAR.tiada)[1].replace('✔ ', ''), ...Object.fromEntries(bk.map((t, i) => ['b' + i, x.buku[t] || ''])) }))); }
+      ACT.bas = () => { const kid = $('#bak').value || (kf.length === 1 ? kf[0].id : ''); if (!kid) return toast('Pilih satu kelas dahulu', 1); const c = kf.find(x => x.id === kid);
+        form('Tanda serentak — ' + esc(kfl(c)), [{ t: 'note', l: 'Hanya murid yang <b>sudah membayar</b> akan ditanda. Buku yang sudah ditanda tidak diubah.' }, { k: 'tajuk', l: 'Tajuk buku aktiviti', t: 'select', o: [['', 'Semua tajuk'], ...bk.map(t => [t, t])] }, { k: 'tarikh', l: 'Tarikh diambil', t: 'date', v: td(), r: 1 }],
+          async o => { const h = await call('ba.bulk', { kelasKafa: kid, tahun: $('#bay').value, tajuk: o.tajuk, tarikh: o.tarikh }); toast(h.n + ' murid ditanda' + (h.langkau ? ' • ' + h.langkau + ' belum bayar dilangkau' : '')); ld(); return true; }); };
+      ACT.bae = d => {
+        const x = cur[d.i], dl = $('#dlg'), paid = x.bayar === 'ya'; dl.className = '';
+        dl.innerHTML = `<form id="baf"><h3>Buku Aktiviti ${esc(r.th)} — ${esc(x.nama)}</h3><p class="nt${paid ? '' : ' am'}">Yuran Buku Aktiviti: ${chipBa(x.bayar)}${paid ? '' : '<br>Buku baharu tidak boleh ditanda sehingga bayaran disahkan.'}</p>
+          ${bk.map((t, i) => `<div class="baf"><label><input type="checkbox" data-i="${i}" ${x.buku[t] ? 'checked' : paid ? '' : 'disabled'}> ${esc(t)}</label><input type="date" data-d="${i}" value="${esc(x.buku[t] || '')}" aria-label="Tarikh ${esc(t)}" ${x.buku[t] ? '' : 'disabled'}></div>`).join('')}
+          <div class="bt">${paid ? '<button type="button" id="baa">Tanda semua diambil</button>' : ''}<button type="button" id="fc">Batal</button><button class="p">Simpan</button></div></form>`;
+        const q = i => dl.querySelector(`input[data-i="${i}"]`), t = i => dl.querySelector(`input[data-d="${i}"]`);
+        const set = (i, on) => { q(i).checked = on; t(i).disabled = !on; t(i).value = on ? (t(i).value || td()) : ''; };
+        $('#baf').onchange = e => { if (e.target.dataset.i !== undefined) set(+e.target.dataset.i, e.target.checked); };
+        if ($('#baa')) $('#baa').onclick = () => bk.forEach((n, i) => set(i, true));
+        $('#fc').onclick = () => dl.close();
+        $('#baf').onsubmit = e => { e.preventDefault(); go(async () => { const buku = {}; bk.forEach((n, i) => { if (q(i).checked) buku[n] = t(i).value || td(); });
+          await call('ba.save', { pelajarId: x.pelajarId, tahun: r.th, buku }); toast('Buku aktiviti dikemas kini'); dl.close(); ld(); }); };
+        if (!dl.open) dl.showModal();
+      };
+      ld();
+    }
+    ACT.spTab = d => { T.spTab = d.t; go(V.spbt); };
     V.spbt = async () => {
       const R = T.u.peranan, AD = R === 'Pentadbir' || !!T.u.spbt, IB = R === 'Ibu Bapa', bk = T.cfg.spbt || []; // AD: pengurusan SPBT (Pentadbir / Guru SPBT, semua kelas)
       const kf = IB ? [] : (await D('kafa.list')).filter(x => x.dj <= 5 && (AD || x.guruId === T.u.id));
       const ED = AD || (!IB && kf.length > 0); // guru kelas boleh menanda murid kelas sendiri sahaja
+      if (T.spTab === 'akt') return bukuAktiviti(IB, AD, ED, kf, bk);
       const gn = v => v.g ? `<span class="c ok">✔ diganti ${fd(v.g)} (${v.j === 'Bayar' ? 'bayar RM ' + (+v.m).toFixed(2) : 'buku baharu'})</span>` : '<span class="c no">belum diganti</span>';
       const st = v => v && v.a ? `<div class="sbc"><span class="c ok">✔ ${fd(v.a)}</span>${v.h ? `<span class="c no">⚠ hilang ${fd(v.h)}</span>${gn(v)}` : v.p ? `<span class="c bl">↩ ${fd(v.p)}</span>` : '<span class="c wa">belum pulang</span>'}</div>` : '<span class="em">—</span>';
-      $('#main').innerHTML = `<div class="bar"><h2>SPBT — Buku Teks</h2></div><p class="nt">✔ tarikh = buku diambil • ↩ tarikh = buku dipulangkan • ⚠ = buku hilang (kemudian ditanda <b>diganti</b> jika murid beri buku baharu atau membayar harga buku). ${AD ? 'Tekan <b>Kemas kini</b> pada murid untuk menanda buku yang diberi / dipulangkan.' : ED ? 'Anda mengurus murid <b>kelas anda sahaja</b>: tekan <b>Kemas kini</b> untuk menanda buku diambil, dipulangkan, hilang atau diganti.' : IB ? 'Paparan sahaja.' : 'Anda belum ditetapkan sebagai guru kelas. Sila hubungi pentadbir.'}</p>
+      $('#main').innerHTML = `<div class="bar"><h2>SPBT — Buku Teks</h2></div>${sbTab()}<p class="nt">✔ tarikh = buku diambil • ↩ tarikh = buku dipulangkan • ⚠ = buku hilang (kemudian ditanda <b>diganti</b> jika murid beri buku baharu atau membayar harga buku). ${AD ? 'Tekan <b>Kemas kini</b> pada murid untuk menanda buku yang diberi / dipulangkan.' : ED ? 'Anda mengurus murid <b>kelas anda sahaja</b>: tekan <b>Kemas kini</b> untuk menanda buku diambil, dipulangkan, hilang atau diganti.' : IB ? 'Paparan sahaja.' : 'Anda belum ditetapkan sebagai guru kelas. Sila hubungi pentadbir.'}</p>
         <div class="row">${IB ? '' : `<select id="sbk">${opt([['', AD ? 'Semua kelas' : 'Kelas saya'], ...kf.map(x => [x.id, kfl(x)])], '')}</select><input id="sbq" placeholder="Cari nama murid...">`}<input id="sby" type="number" value="${Y}"><button class="p" id="sbt">Muat</button>${IB ? '' : '<button id="sbx">CSV</button>'}${ED ? '<button data-a="sbb">✔ Tanda serentak satu kelas</button>' : ''}</div><div id="sbo"></div>`;
       let r = [], cur = [];
       const draw = () => {
