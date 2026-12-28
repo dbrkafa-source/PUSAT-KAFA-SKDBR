@@ -456,6 +456,8 @@
     /* ===== v1.13: Pengumuman (kad sorotan, tab, statistik) — sama bagi pentadbir, guru & ibu bapa ===== */
     a.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;padding:8px 14px;border:1px solid #cfdcef;border-radius:10px;background:#fff;color:#0d2f5c;font-weight:600;font-size:14px;cursor:pointer}a.btn.p{background:#1565c0;border-color:#1565c0;color:#fff}a.btn:hover{filter:brightness(.97)}
     .u-gh{margin:18px 0 8px;color:#0d2f5c;font-size:16px;display:flex;align-items:baseline;gap:8px;padding-bottom:6px;border-bottom:2px solid #c9a227}.u-gh small{font-size:12.5px;color:#566a85;font-weight:600}
+    .ysesi{background:#fff;border:1px solid #e3ecf8;border-left:4px solid #1565c0;border-radius:12px;padding:10px 12px;margin:0 0 12px}.ysesi summary{cursor:pointer;font-weight:600;color:#0d3b76}.ysesi>div{margin-top:8px}.ysesi td button{font-size:12px;padding:4px 10px}
+    .wab{display:inline-block;background:#128c4b;color:#fff;text-decoration:none;border-radius:8px;padding:5px 12px;font-size:13px;font-weight:600}.wab.sdh{background:#e2e8f0;color:#334155}
     .yvis{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1px solid #e3ecf8;border-left:4px solid #c9a227;border-radius:12px;padding:10px 12px;margin:0 0 12px}.yvis button{font-size:13px;padding:6px 12px}.yvis small{flex-basis:100%;color:#566a85}
     #bo td:last-child{white-space:normal;min-width:190px}#bo td:last-child button{margin:2px}
     #bao th,#bao td{padding:8px 6px;font-size:13px}#bao .c{white-space:nowrap;font-size:11px;padding:2px 6px}
@@ -938,10 +940,11 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         <footer>Bayaran <b>tunai</b> boleh diserahkan kepada guru kelas atau pentadbir.</footer></section>`;
       const sum = due.length ? `<p class="nt ysm"><span><b>Bil belum dijelaskan:</b> ${due.length}</span><span><b>Jumlah baki:</b> ${RM(tot)}</span></p>` : '';
       const kad = r.map((x, i) => { const bl = x.status === 'Belum Bayar' || x.status === 'Separa', l = tanda(x);
-        return `<div class="bc ${bl ? 'due' : ''}"><div><b>${esc(x.pelajar)}</b><small>${esc(tpm(x))}${x.program === 'Tahunan' ? (x.darjah ? ' • Darjah ' + esc(x.darjah) : '') : ' • ' + esc(x.program === 'UPKK' ? 'Tusyen UPKK' : x.program)}</small><small>Tarikh akhir: ${esc(tglM(x.akhir))}</small>${l.length ? `<small class="bit">Perkara: ${l.map(t => '<span>' + t + '</span>').join(' • ')}</small>` : ''}${x.status === 'Separa' ? `<small>Telah dibayar ${RM(x.dibayar)} • Baki ${RM(baki(x))}</small>` : ''}</div><div class="bj"><b>${RM(x.jumlah)}</b>${chip(x.status)}</div><div class="bb">${bl && x.tutup ? '<span class="c wa">⏳ Pembayaran belum dibuka</span>' : bl ? `<button class="p" data-a="by" data-i="${i}">${x.status === 'Separa' ? 'Bayar Baki' : 'Bayar Sekarang'}</button>` : ''}${x.status === 'Menunggu Pengesahan' ? '<small>Bukti pembayaran telah diterima dan sedang menunggu pengesahan pentadbir.</small>' : ''}${(x.resit || []).map(q => `<button data-a="rc" data-id="${q.id}">🧾 Resit ${esc(q.no)} (${RM(q.j)})</button>`).join('')}</div></div>`; }).join('');
-      const tahan = due.filter(x => x.tutup), semuaTahan = due.length && tahan.length === due.length; // pembayaran ditahan oleh pentadbir
+        return `<div class="bc ${bl ? 'due' : ''}"><div><b>${esc(x.pelajar)}</b><small>${esc(tpm(x))}${x.program === 'Tahunan' ? (x.darjah ? ' • Darjah ' + esc(x.darjah) : '') : ' • ' + esc(x.program === 'UPKK' ? 'Tusyen UPKK' : x.program)}</small><small>${x.mula ? 'Tempoh bayar: ' + esc(tglM(x.mula)) + ' – ' + esc(tglM(x.tamat)) : 'Tarikh akhir: ' + esc(tglM(x.akhir))}</small>${l.length ? `<small class="bit">Perkara: ${l.map(t => '<span>' + t + '</span>').join(' • ')}</small>` : ''}${x.status === 'Separa' ? `<small>Telah dibayar ${RM(x.dibayar)} • Baki ${RM(baki(x))}</small>` : ''}</div><div class="bj"><b>${RM(x.jumlah)}</b>${chip(x.status)}</div><div class="bb">${bl && x.tutup ? `<span class="c wa">⏳ ${x.lewat ? 'Tempoh bayaran telah tamat' : x.belum ? 'Dibuka mulai ' + esc(tglM(x.mula)) : 'Pembayaran belum dibuka'}</span>` : bl ? `<button class="p" data-a="by" data-i="${i}">${x.status === 'Separa' ? 'Bayar Baki' : 'Bayar Sekarang'}</button>` : ''}${x.status === 'Menunggu Pengesahan' ? '<small>Bukti pembayaran telah diterima dan sedang menunggu pengesahan pentadbir.</small>' : ''}${(x.resit || []).map(q => `<button data-a="rc" data-id="${q.id}">🧾 Resit ${esc(q.no)} (${RM(q.j)})</button>`).join('')}</div></div>`; }).join('');
+      const tahan = due.filter(x => x.tutup && !x.belum && !x.lewat), semuaTahan = due.length && due.every(x => x.tutup); // pembayaran ditahan oleh pentadbir / di luar sesi
+      const nSesi = (due.some(x => x.belum) ? '<p class="nt am">⏳ Ada bil yang <b>belum dibuka untuk bayaran</b>. Lihat tarikh mula pada bil.</p>' : '') + (due.some(x => x.lewat) ? '<p class="nt am">⛔ Ada bil yang <b>tempoh bayarannya telah tamat</b>. Sila hubungi pihak pusat.</p>' : '')
       const nTahan = tahan.length ? `<p class="nt am">⏳ <b>Pembayaran yuran ${[...new Set(tahan.map(x => (x.program === 'Tahunan' ? 'KAFA' : x.program === 'UPKK' ? 'Tusyen' : x.program) + ' ' + x.tahun))].join(', ')} belum dibuka</b> oleh pihak pusat. Anda boleh melihat bil, tetapi <b>jangan buat pembayaran dahulu</b> sehingga dimaklumkan.</p>` : '';
-      return nTahan + (semuaTahan ? '' : cara) + sum + (kad || '<p class="em">Tiada bil untuk tempoh ini.</p>');
+      return nTahan + nSesi + (semuaTahan ? '' : cara) + sum + (kad || '<p class="em">Tiada bil untuk tempoh ini.</p>');
     };
     /* ===== Slip laporan pelajar: imej kad rasmi sebagai latar, nilai ditindih mengikut kedudukan ===== */
     const kad = (st, rec, guru) => {
@@ -1344,7 +1347,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         .signup(payload);
     }
     /* Maklumat sistem untuk pengaki (footer). Tukar mengikut keperluan. */
-    const SYS = { versi: '1.24.1', kemaskini: '28 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
+    const SYS = { versi: '1.26.0', kemaskini: '28 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
     let LBL = {};
     const hakcipta = () => {
       const o = SYS.pemilik || (T.cfg && T.cfg.org) || (T.pub && T.pub.org) || '';
@@ -1879,14 +1882,14 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       const R = T.u.peranan, AD = R === 'Pentadbir', KW = AD || !!T.u.bendahari, GU = R === 'Guru'; // KW: pengurusan kewangan (Pentadbir / Guru Bendahari); GU: paparan guru
       $('#main').innerHTML = `
         <div class="bar"><h2>Yuran</h2>${KW ? `<span>${AD ? '<button class="p" data-a="bg">Jana Bil</button> <button data-a="bt">Jana Yuran Tahunan</button> <button class="d" data-a="bpd">🗑 Padam Yuran Tersalah Jana</button> <button data-a="rm">Hantar Peringatan</button> ' : ''}<button data-a="yh">⚙ Tetapan Harga Yuran</button></span>` : ''}</div>
-        ${KW ? '<div id="yvis" class="yvis"></div>' : ''}
+        ${KW ? '<div id="yvis" class="yvis"></div><details id="ysesi" class="ysesi"><summary>📅 Sesi Bayaran Bulanan — Mengaji &amp; Tusyen (tarikh mula &amp; tamat bayar)</summary><div id="ysb"></div></details>' : ''}
         ${GU ? `<p class="nt">Senarai yuran <b>KAFA (yuran tahunan)</b>, <b>Mengaji</b> dan <b>Tusyen</b> bagi murid di bawah seliaan anda${T.u.bendahari ? ' (sebagai Guru Bendahari: semua murid)' : ''} — sudah bayar, separa, menunggu pengesahan atau belum bayar. ${T.u.bendahari ? 'Jika ibu bapa membayar tanpa memuat naik bukti (tunai, pindahan, cek), tekan <b>✔ Tanda Sudah Bayar</b> pada bil tersebut; resit / bukti boleh dilampirkan (pilihan).' : 'Jika ibu bapa membayar <b>tunai</b> kepada anda, tekan <b>Rekod Tunai</b> pada bil murid tersebut; rekod akan disahkan oleh pentadbir / bendahari selepas wang diserahkan, kemudian resit dikeluarkan kepada ibu bapa.'}</p><div id="gsum"></div>` : ''}
         <div id="fr"><select id="fb"${R === 'Ibu Bapa' ? ' hidden' : ''}>${mOpt('', 1)}</select>${GU ? `<select id="fpg" aria-label="Program">${opt([['', 'Semua program'], ['Tahunan', 'KAFA (yuran tahunan)'], ['Mengaji', 'Mengaji'], ['UPKK', 'Tusyen']], T.fpg || '')}</select>` : ''}<input id="fy" type="number" value="${Y}" aria-label="Tahun"><select id="fs">${opt([['', 'Semua status'], 'Belum Bayar', 'Separa', 'Menunggu Pengesahan', 'Sudah Bayar'], '')}</select><button class="p" id="ft">Tapis</button><button id="fx">CSV</button></div><div id="bo"></div><div id="tm"></div>`;
       const c = [['pelajar', 'Pelajar'], GU ? ['program', 'Program', x => x.program === 'Tahunan' ? 'KAFA' + (x.darjah ? '<br><small>Darjah ' + esc(x.darjah) + '</small>' : '') : x.program === 'UPKK' ? 'Tusyen' : esc(x.program)] : ['program', 'Program'], ['bulan', 'Tempoh', tpm], ['jumlah', 'Jumlah', x => RM(x.jumlah) + (x.status === 'Separa' ? '<br><small>dibayar ' + RM(x.dibayar) + '</small>' : '') + pcn(x)], ['akhir', 'Akhir'], ['status', 'Status', x => chip(x.status)]];
       let r = [], cm = [];
       const ld = () => go(async () => {
         r = await D('bil.list', { bulan: $('#fb').value, tahun: $('#fy').value, status: $('#fs').value });
-        if (KW) visYuran();
+        if (KW) { visYuran(); sesiYuran(); }
         if (GU) { // ringkasan & tapisan program (paparan guru sahaja)
           T.fpg = $('#fpg').value; if (T.fpg) r = r.filter(x => x.program === T.fpg);
           const n = st => r.filter(x => x.status === st), jum = l => l.reduce((a, x) => a + (+x.jumlah || 0), 0), dib = l => l.reduce((a, x) => a + (x.status === 'Sudah Bayar' ? +x.jumlah || 0 : +x.dibayar || 0), 0);
@@ -1906,6 +1909,40 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         const th = +$('#fy').value || Y, v = (await call('yuran.vis.get')).find(a => a.tahun === th) || Object.fromEntries(YP.map(g => [g[0], true]));
         $('#yvis').innerHTML = `<b>Pembayaran oleh ibu bapa — ${th}:</b>${YP.map(([g, l]) => `<button data-a="yvs" data-g="${g}" data-b="${v[g] ? 0 : 1}" class="${v[g] ? '' : 'd'}" title="Tekan untuk ${v[g] ? 'tahan' : 'buka'}">${v[g] ? '🔓' : '🔒'} ${l}: <b>${v[g] ? 'DIBUKA' : 'DITAHAN'}</b></button>`).join('')}<small>Apabila ditahan, ibu bapa boleh melihat bil tetapi tidak boleh membayar / memuat naik bukti. Tanda Sudah Bayar oleh pentadbir / bendahari tidak terjejas.</small>`;
       };
+      /* Sesi bayaran bulanan: pentadbir / bendahari menetapkan tarikh mula & tamat bayar */
+      let sx = null;
+      const sesiYuran = async () => {
+        sx = await call('sesi.get', { tahun: +$('#fy').value || Y });
+        $('#ysb').innerHTML = `<p class="nt">Bil Mengaji &amp; Tusyen <b>dijana secara automatik</b> pada tarikh mula setiap sesi. Ibu bapa hanya boleh membayar mulai tarikh mula.${sx.pencetus ? '' : '<br><b style="color:#c62828">⚠ Pencetus harian belum dipasang: jalankan fungsi setup dalam Apps Script sekali.</b>'}</p><button class="p" data-a="sbt">+ Tetapkan Sesi ${sx.tahun}</button> <button data-a="sbw">📲 Peringatan WhatsApp (semua tunggakan ${sx.tahun})</button>`
+          + tbl([['bulan', 'Bulan', x => M[x.bulan - 1]], ['mula', 'Mula bayar', x => x.mula ? esc(tglM(x.mula)) : '—'], ['tamat', 'Tamat bayar', x => x.tamat ? esc(tglM(x.tamat)) + (x.tutup ? '<br><small>ditutup selepas tamat</small>' : '') : '—'], ['keadaan', 'Status', x => x.keadaan ? `<span class="c ${x.keadaan === 'Sedang dibuka' ? 'ok' : x.keadaan === 'Belum dibuka' ? 'wa' : ''}">${x.keadaan}</span>` : '<small>Belum ditetapkan</small>']], sx.sesi, x => `<button data-a="sbt" data-b="${x.bulan}">${x.mula ? 'Sunting' : 'Tetapkan'}</button>${x.mula ? ` <button class="d" data-a="sbx" data-b="${x.bulan}">Buang</button>` : ''} <button data-a="sbw" data-b="${x.bulan}" title="Peringatan WhatsApp bulan ini">📲 Ingatkan</button>`) + '<div id="ysw"></div>';
+      };
+      const dihantar = new Set(); // ditanda semasa sesi ini sahaja
+      ACT.sbw = d => go(async () => {
+        const bl = +d.b || 0, th = sx.tahun, l = await call('sesiwa.list', { tahun: th, bulan: bl || '' });
+        const no = t => { let n = String(t || '').replace(/\D/g, ''); if (n[0] === '0') n = '6' + n; return n.length < 10 ? '' : n; };
+        const mesej = g => `Assalamualaikum${g.nama ? ' ' + g.nama : ''}. Peringatan bayaran yuran kelas:\n${g.bil.map(b => `• ${b.pelajar} — ${b.program === 'UPKK' ? 'Tusyen UPKK' : b.program} ${M[b.bulan - 1]} ${b.tahun}: ${RM(b.baki)} (${b.lewat ? 'tempoh telah tamat ' : 'bayar sebelum '}${tglM(b.akhir)})`).join('\n')}\nJumlah: ${RM(g.jumlah)}\n${g.bil.some(b => !b.lewat) ? 'Sila buat pembayaran melalui portal' : 'Sila hubungi pihak pusat'}. Terima kasih. - ${T.cfg.org}`;
+        $('#ysw').innerHTML = `<h3>📲 Peringatan WhatsApp — ${bl ? M[bl - 1] + ' ' : 'semua bulan '}${th}</h3>` + (l.length ? `<p class="nt">${l.length} ibu bapa belum selesai membayar. Tekan <b>WhatsApp</b>, kemudian tekan hantar di WhatsApp. Satu mesej merangkumi semua anak.</p>` + tbl([['nama', 'Ibu Bapa', g => esc(g.nama || '(tiada akaun)')], ['bil', 'Murid', g => g.bil.map(b => esc(b.pelajar) + ' <small>' + (b.program === 'UPKK' ? 'Tusyen' : 'Mengaji') + ' ' + M[b.bulan - 1] + '</small>').join('<br>')], ['jumlah', 'Baki', g => RM(g.jumlah)], ['wa', 'Peringatan', g => no(g.telefon) ? `<a class="wab${dihantar.has(g.parentId + '|' + bl) ? ' sdh' : ''}" data-k="${esc(g.parentId + '|' + bl)}" href="https://wa.me/${no(g.telefon)}?text=${encodeURIComponent(mesej(g))}" target="_blank" rel="noopener">${dihantar.has(g.parentId + '|' + bl) ? '✔ Dibuka' : 'WhatsApp'}</a>` : '<span class="em">Tiada no. telefon</span>']], l) : '<p class="em">Tiada tunggakan untuk diingatkan.</p>');
+        document.querySelectorAll('#ysw .wab').forEach(a => a.onclick = () => { dihantar.add(a.dataset.k); a.classList.add('sdh'); a.textContent = '✔ Dibuka'; });
+        $('#ysw').scrollIntoView({ block: 'nearest' });
+      });
+      ACT.sbt = d => {
+        const bl = +d.b || (+sx.tahun === Y ? MN : 1), x = sx.sesi[bl - 1], ym = sx.tahun + '-' + String(bl).padStart(2, '0');
+        form('Sesi Bayaran Yuran ' + sx.tahun, [
+          { k: 'bulan', l: 'Bulan sesi', t: 'select', o: M.map((m, i) => [i + 1, m]), v: bl },
+          { k: 'mula', l: 'Tarikh mula bayar', t: 'date', v: x.mula || ym + '-01', r: 1 },
+          { k: 'tamat', l: 'Tarikh tamat bayar', t: 'date', v: x.tamat || ym + '-10', r: 1 },
+          { k: 'hingga', l: 'Guna hari yang sama untuk bulan-bulan berikutnya hingga', t: 'select', o: [['', 'Bulan ini sahaja'], ...M.map((m, i) => [i + 1, m])], v: '' },
+          { k: 'tutup', l: 'Selepas tarikh tamat', t: 'select', o: [['0', 'Ibu bapa masih boleh bayar (tunggakan)'], ['1', 'Tutup bayaran oleh ibu bapa']], v: String(x.tutup || 0) }
+        ], async o => {
+          if (o.hingga && +o.hingga < +o.bulan) return toast('"Hingga" mesti selepas bulan sesi', 1), false;
+          const h = await call('sesi.save', Object.assign(o, { tahun: sx.tahun }));
+          segarSemua(); toast('Sesi disimpan' + (h.jana ? ' — ' + h.jana + ' bil dijana' : '')); ld(); return true;
+        });
+      };
+      ACT.sbx = d => go(async () => {
+        if (!confirm('Buang sesi ' + M[d.b - 1] + ' ' + sx.tahun + '? Bil yang sudah dijana kekal dan boleh dibayar pada bila-bila masa.')) return;
+        await call('sesi.padam', { tahun: sx.tahun, bulan: d.b }); segarSemua(); toast('Sesi dibuang'); ld();
+      });
       ACT.yvs = d => go(async () => { const th = $('#fy').value, b = d.b === '1', l = YP.find(g => g[0] === d.g)[1];
         await call('yuran.vis.set', { tahun: th, program: d.g, buka: b }); segarSemua(); toast(b ? 'Pembayaran ' + l + ' ' + th + ' DIBUKA kepada ibu bapa' : 'Pembayaran ' + l + ' ' + th + ' DITAHAN'); ld(); });
       $('#ft').onclick = ld; if (GU) $('#fpg').onchange = ld;
