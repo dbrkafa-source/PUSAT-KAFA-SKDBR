@@ -453,6 +453,9 @@
     @media (max-width:800px){body:not(.dlm) #bg .fl i{animation:fm 4s linear infinite!important}body:not(.dlm) #bg .cw{animation:fy 7s ease-in-out infinite alternate!important}body:not(.dlm) #bg .cb{animation:sp 24s linear infinite!important}}
     /* ===== v1.13: Pengumuman (kad sorotan, tab, statistik) — sama bagi pentadbir, guru & ibu bapa ===== */
     a.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;padding:8px 14px;border:1px solid #cfdcef;border-radius:10px;background:#fff;color:#0d2f5c;font-weight:600;font-size:14px;cursor:pointer}a.btn.p{background:#1565c0;border-color:#1565c0;color:#fff}a.btn:hover{filter:brightness(.97)}
+    .u-gh{margin:18px 0 8px;color:#0d2f5c;font-size:16px;display:flex;align-items:baseline;gap:8px;padding-bottom:6px;border-bottom:2px solid #c9a227}.u-gh small{font-size:12.5px;color:#566a85;font-weight:600}
+    .yvis{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1px solid #e3ecf8;border-left:4px solid #c9a227;border-radius:12px;padding:10px 12px;margin:0 0 12px}.yvis button{font-size:13px;padding:6px 12px}.yvis small{flex-basis:100%;color:#566a85}
+    #bo td:last-child{white-space:normal;min-width:190px}#bo td:last-child button{margin:2px}
     .gt-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}.gt-f label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#344a68}.gt-f input,.gt-f select{margin:0;width:100%}
     .gt-s{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}.gt-s input{flex:1;min-width:200px;margin:0}.gt-s button{flex:none}.gt-s b{color:#1565c0}
     .an-hd{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}.an-hd .an-ik{width:52px;height:52px;border-radius:14px;background:#e3eefc;display:grid;place-items:center;flex:none}
@@ -929,8 +932,10 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         <footer>Bayaran <b>tunai</b> boleh diserahkan kepada guru kelas atau pentadbir.</footer></section>`;
       const sum = due.length ? `<p class="nt ysm"><span><b>Bil belum dijelaskan:</b> ${due.length}</span><span><b>Jumlah baki:</b> ${RM(tot)}</span></p>` : '';
       const kad = r.map((x, i) => { const bl = x.status === 'Belum Bayar' || x.status === 'Separa', l = tanda(x);
-        return `<div class="bc ${bl ? 'due' : ''}"><div><b>${esc(x.pelajar)}</b><small>${esc(tpm(x))}${x.program === 'Tahunan' ? (x.darjah ? ' • Darjah ' + esc(x.darjah) : '') : ' • ' + esc(x.program === 'UPKK' ? 'Tusyen UPKK' : x.program)}</small><small>Tarikh akhir: ${esc(tglM(x.akhir))}</small>${l.length ? `<small class="bit">Perkara: ${l.map(t => '<span>' + t + '</span>').join(' • ')}</small>` : ''}${x.status === 'Separa' ? `<small>Telah dibayar ${RM(x.dibayar)} • Baki ${RM(baki(x))}</small>` : ''}</div><div class="bj"><b>${RM(x.jumlah)}</b>${chip(x.status)}</div><div class="bb">${bl ? `<button class="p" data-a="by" data-i="${i}">${x.status === 'Separa' ? 'Bayar Baki' : 'Bayar Sekarang'}</button>` : ''}${x.status === 'Menunggu Pengesahan' ? '<small>Bukti pembayaran telah diterima dan sedang menunggu pengesahan pentadbir.</small>' : ''}${(x.resit || []).map(q => `<button data-a="rc" data-id="${q.id}">🧾 Resit ${esc(q.no)} (${RM(q.j)})</button>`).join('')}</div></div>`; }).join('');
-      return cara + sum + (kad || '<p class="em">Tiada bil untuk tempoh ini.</p>');
+        return `<div class="bc ${bl ? 'due' : ''}"><div><b>${esc(x.pelajar)}</b><small>${esc(tpm(x))}${x.program === 'Tahunan' ? (x.darjah ? ' • Darjah ' + esc(x.darjah) : '') : ' • ' + esc(x.program === 'UPKK' ? 'Tusyen UPKK' : x.program)}</small><small>Tarikh akhir: ${esc(tglM(x.akhir))}</small>${l.length ? `<small class="bit">Perkara: ${l.map(t => '<span>' + t + '</span>').join(' • ')}</small>` : ''}${x.status === 'Separa' ? `<small>Telah dibayar ${RM(x.dibayar)} • Baki ${RM(baki(x))}</small>` : ''}</div><div class="bj"><b>${RM(x.jumlah)}</b>${chip(x.status)}</div><div class="bb">${bl && x.tutup ? '<span class="c wa">⏳ Pembayaran belum dibuka</span>' : bl ? `<button class="p" data-a="by" data-i="${i}">${x.status === 'Separa' ? 'Bayar Baki' : 'Bayar Sekarang'}</button>` : ''}${x.status === 'Menunggu Pengesahan' ? '<small>Bukti pembayaran telah diterima dan sedang menunggu pengesahan pentadbir.</small>' : ''}${(x.resit || []).map(q => `<button data-a="rc" data-id="${q.id}">🧾 Resit ${esc(q.no)} (${RM(q.j)})</button>`).join('')}</div></div>`; }).join('');
+      const tahan = due.filter(x => x.tutup), semuaTahan = due.length && tahan.length === due.length; // pembayaran ditahan oleh pentadbir
+      const nTahan = tahan.length ? `<p class="nt am">⏳ <b>Pembayaran yuran ${[...new Set(tahan.map(x => (x.program === 'Tahunan' ? 'KAFA' : x.program === 'UPKK' ? 'Tusyen' : x.program) + ' ' + x.tahun))].join(', ')} belum dibuka</b> oleh pihak pusat. Anda boleh melihat bil, tetapi <b>jangan buat pembayaran dahulu</b> sehingga dimaklumkan.</p>` : '';
+      return nTahan + (semuaTahan ? '' : cara) + sum + (kad || '<p class="em">Tiada bil untuk tempoh ini.</p>');
     };
     /* ===== Slip laporan pelajar: imej kad rasmi sebagai latar, nilai ditindih mengikut kedudukan ===== */
     const kad = (st, rec, guru) => {
@@ -1333,7 +1338,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         .signup(payload);
     }
     /* Maklumat sistem untuk pengaki (footer). Tukar mengikut keperluan. */
-    const SYS = { versi: '1.16.0', kemaskini: '26 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
+    const SYS = { versi: '1.18.0', kemaskini: '28 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
     let LBL = {};
     const hakcipta = () => {
       const o = SYS.pemilik || (T.cfg && T.cfg.org) || (T.pub && T.pub.org) || '';
@@ -1637,15 +1642,23 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       ACT.ue = d => form('Sunting Pengguna', f(cur[d.i]), o => sv({ ...o, id: cur[d.i].id }));
       ACT.ur = d => go(async () => { const x = await call('users.reset', { id: cur[d.i].id }); info('Kata laluan direset', `<p>ID: <b>${esc(cur[d.i].id)}</b><br>Kata laluan sementara: <b>${x.tmp}</b></p>`); });
       ACT.ux = d => { const x = cur[d.i]; form('Padam Pengguna', [{ t: 'note', l: `Padam akaun <b>${esc(x.nama)}</b> (ID: <b>${esc(x.id)}</b>, ${esc(x.peranan)}) secara kekal? Tindakan ini <b>tidak boleh dibatalkan</b>. Rekod lama (kehadiran, bayaran, RPH) kekal dalam sistem.` }, { k: 'sahkan', l: 'Taip ID pengguna untuk mengesahkan', r: 1 }], async o => { await call('users.del', { id: x.id, r: x._r, sahkan: o.sahkan }); segarSemua(); toast('Akaun dipadam'); V.users(); return true; }); };
+      const UTAB = [['semua', 'Semua', () => true], ['guru', 'Guru', x => x.peranan === 'Guru'], ['ibu', 'Ibu Bapa', x => x.peranan === 'Ibu Bapa'], ['admin', 'Pentadbir', x => x.peranan === 'Pentadbir'], ['menunggu', 'Menunggu kelulusan', x => x.aktif === 'Menunggu']], nU = t => r.filter(t[2]).length;
+      if (!UTAB.some(t => t[0] === T.uT) || (T.uT === 'menunggu' && !r.some(x => x.aktif === 'Menunggu'))) T.uT = 'semua';
       ACT.uv = d => go(async () => { await call('users.approve', { id: cur[d.i].id, lulus: d.l === '1' }); toast(d.l === '1' ? 'Akaun diluluskan' : 'Akaun ditolak'); V.users(); });
-      $('#main').innerHTML = `<div class="bar"><h2>Pengguna</h2><button class="p" data-a="ua">+ Tambah</button></div><div class="row"><input id="uq" placeholder="Cari nama / ID / e-mel..."><select id="up">${opt([['', 'Semua peranan'], 'Pentadbir', 'Guru', 'Ibu Bapa'])}</select></div>${jumPendua ? `<div class="nt am"><b>${jumPendua} akaun berganda dikesan</b> (ditanda <b>Berganda</b>). Kekalkan <b>satu</b> akaun sahaja bagi setiap guru (yang <b>Aktif: Ya</b>), dan padam yang lain dengan butang <b>Padam</b>. Selepas itu, tetapkan guru kelas di <b>Kelas KAFA → Guru kelas</b>.</div>` : ''}<div id="ut"></div>`;
+      $('#main').innerHTML = `<div class="bar"><h2>Pengguna</h2><button class="p" data-a="ua">+ Tambah</button></div><div class="an-bar"><div class="an-tab" role="tablist" id="upT">${UTAB.filter(t => t[0] === 'semua' || t[0] !== 'menunggu' || nU(t)).map(t => `<button role="tab" data-a="uTab" data-t="${t[0]}" class="${T.uT === t[0] ? 'on' : ''}" aria-selected="${T.uT === t[0]}">${t[1]}<small>${nU(t)}</small></button>`).join('')}</div><div class="an-cari"><input id="uq" type="search" placeholder="Cari nama / ID / e-mel..." aria-label="Cari pengguna"></div></div>${jumPendua ? `<div class="nt am"><b>${jumPendua} akaun berganda dikesan</b> (ditanda <b>Berganda</b>). Kekalkan <b>satu</b> akaun sahaja bagi setiap guru (yang <b>Aktif: Ya</b>), dan padam yang lain dengan butang <b>Padam</b>. Selepas itu, tetapkan guru kelas di <b>Kelas KAFA → Guru kelas</b>.</div>` : ''}<div id="ut"></div>`;
       const draw = () => {
-        const q = norm($('#uq').value), p = $('#up').value;
-        cur = r.filter(x => (!q || norm(x.id + ' ' + x.nama + ' ' + x.email).includes(q)) && (!p || x.peranan === p));
-        $('#ut').innerHTML = tbl([['id', 'ID'], ['nama', 'Nama', x => esc(x.nama) + anakNota(x)], ['peranan', 'Peranan / Jawatan', jaw], ['email', 'E-mel'], ['aktif', 'Status', x => chip(x.aktif) + (pendua(x) ? ' <span class="c no" title="Akaun berganda">Berganda</span>' : '')]], cur,
-          (x, i) => x.peranan === 'Pentadbir' ? `<button data-a="ue" data-i="${i}">Sunting</button>` : x.aktif === 'Menunggu' ? (x.peranan === 'Ibu Bapa' ? `<button class="p" data-a="ul" data-i="${i}">Lulus &amp; pilih anak</button>` : `<button class="p" data-a="uv" data-l="1" data-i="${i}">Lulus</button>`) + `<button class="d" data-a="uv" data-l="0" data-i="${i}">Tolak</button>` : (x.peranan === 'Ibu Bapa' ? `<button class="p" data-a="uk" data-i="${i}">👨‍👩‍👧 Edit anak</button>` : '') + `<button data-a="ue" data-i="${i}">Sunting</button><button data-a="ur" data-i="${i}">Reset</button><button class="d" data-a="ux" data-i="${i}">Padam</button>`) + `<p class="em">${cur.length} daripada ${r.length} pengguna</p>`;
+        const q = norm($('#uq').value), tf = (UTAB.find(t => t[0] === T.uT) || UTAB[0])[2];
+        const l = r.filter(x => tf(x) && (!q || norm(x.id + ' ' + x.nama + ' ' + x.email).includes(q)));
+        // Diasingkan mengikut peranan: Guru, Ibu Bapa, Pentadbir (setiap satu jadual sendiri)
+        const kump = [['Guru', '👩‍🏫 Guru'], ['Ibu Bapa', '👨‍👩‍👧 Ibu Bapa / Penjaga'], ['Pentadbir', '🛡 Pentadbir']].map(([k, h]) => [k, h, l.filter(x => x.peranan === k)]).filter(g => g[2].length);
+        cur = kump.flatMap(g => g[2]);
+        const kol = [['id', 'ID'], ['nama', 'Nama', x => esc(x.nama) + anakNota(x)], ['peranan', 'Peranan / Jawatan', jaw], ['email', 'E-mel'], ['aktif', 'Status', x => chip(x.aktif) + (pendua(x) ? ' <span class="c no" title="Akaun berganda">Berganda</span>' : '')]];
+        let off = 0;
+        $('#ut').innerHTML = (cur.length ? kump.map(([k, h, g]) => { const o = off; off += g.length; return `<h3 class="u-gh">${h} <small>${g.length} akaun</small></h3>` + tbl(kol, g, (x, i) => butU(x, i + o)); }).join('') : '<p class="em">Tiada pengguna sepadan</p>') + `<p class="em">${cur.length} daripada ${r.length} pengguna</p>`;
       };
-      $('#uq').oninput = draw; $('#up').onchange = draw; draw();
+      const butU = (x, i) => x.peranan === 'Pentadbir' ? `<button data-a="ue" data-i="${i}">Sunting</button>` : x.aktif === 'Menunggu' ? (x.peranan === 'Ibu Bapa' ? `<button class="p" data-a="ul" data-i="${i}">Lulus &amp; pilih anak</button>` : `<button class="p" data-a="uv" data-l="1" data-i="${i}">Lulus</button>`) + `<button class="d" data-a="uv" data-l="0" data-i="${i}">Tolak</button>` : (x.peranan === 'Ibu Bapa' ? `<button class="p" data-a="uk" data-i="${i}">👨‍👩‍👧 Edit anak</button>` : '') + `<button data-a="ue" data-i="${i}">Sunting</button><button data-a="ur" data-i="${i}">Reset</button><button class="d" data-a="ux" data-i="${i}">Padam</button>`;
+      ACT.uTab = d => { T.uT = d.t; document.querySelectorAll('#upT button').forEach(b => { const on = b.dataset.t === d.t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }); draw(); };
+      $('#uq').oninput = draw; draw();
     };
     /* Hubungan kecemasan (Guru): telefon ibu bapa/penjaga + waris murid dalam kelas sendiri */
     V.emg = async () => {
@@ -1848,13 +1861,15 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
     V.bil = async () => {
       const R = T.u.peranan, AD = R === 'Pentadbir', KW = AD || !!T.u.bendahari, GU = R === 'Guru'; // KW: pengurusan kewangan (Pentadbir / Guru Bendahari); GU: paparan guru
       $('#main').innerHTML = `
-        <div class="bar"><h2>Yuran</h2>${KW ? `<span>${AD ? '<button class="p" data-a="bg">Jana Bil</button> <button data-a="bt">Jana Yuran Tahunan</button> <button data-a="rm">Hantar Peringatan</button> ' : ''}<button data-a="yh">⚙ Tetapan Harga Yuran</button></span>` : ''}</div>
+        <div class="bar"><h2>Yuran</h2>${KW ? `<span>${AD ? '<button class="p" data-a="bg">Jana Bil</button> <button data-a="bt">Jana Yuran Tahunan</button> <button class="d" data-a="bpd">🗑 Padam Yuran Tersalah Jana</button> <button data-a="rm">Hantar Peringatan</button> ' : ''}<button data-a="yh">⚙ Tetapan Harga Yuran</button></span>` : ''}</div>
+        ${KW ? '<div id="yvis" class="yvis"></div>' : ''}
         ${GU ? `<p class="nt">Senarai yuran <b>KAFA (yuran tahunan)</b>, <b>Mengaji</b> dan <b>Tusyen</b> bagi murid di bawah seliaan anda${T.u.bendahari ? ' (sebagai Guru Bendahari: semua murid)' : ''} — sudah bayar, separa, menunggu pengesahan atau belum bayar. ${T.u.bendahari ? 'Jika ibu bapa membayar tanpa memuat naik bukti (tunai, pindahan, cek), tekan <b>✔ Tanda Sudah Bayar</b> pada bil tersebut; resit / bukti boleh dilampirkan (pilihan).' : 'Jika ibu bapa membayar <b>tunai</b> kepada anda, tekan <b>Rekod Tunai</b> pada bil murid tersebut; rekod akan disahkan oleh pentadbir / bendahari selepas wang diserahkan, kemudian resit dikeluarkan kepada ibu bapa.'}</p><div id="gsum"></div>` : ''}
         <div id="fr"><select id="fb"${R === 'Ibu Bapa' ? ' hidden' : ''}>${mOpt('', 1)}</select>${GU ? `<select id="fpg" aria-label="Program">${opt([['', 'Semua program'], ['Tahunan', 'KAFA (yuran tahunan)'], ['Mengaji', 'Mengaji'], ['UPKK', 'Tusyen']], T.fpg || '')}</select>` : ''}<input id="fy" type="number" value="${Y}" aria-label="Tahun"><select id="fs">${opt([['', 'Semua status'], 'Belum Bayar', 'Separa', 'Menunggu Pengesahan', 'Sudah Bayar'], '')}</select><button class="p" id="ft">Tapis</button><button id="fx">CSV</button></div><div id="bo"></div><div id="tm"></div>`;
       const c = [['pelajar', 'Pelajar'], GU ? ['program', 'Program', x => x.program === 'Tahunan' ? 'KAFA' + (x.darjah ? '<br><small>Darjah ' + esc(x.darjah) + '</small>' : '') : x.program === 'UPKK' ? 'Tusyen' : esc(x.program)] : ['program', 'Program'], ['bulan', 'Tempoh', tpm], ['jumlah', 'Jumlah', x => RM(x.jumlah) + (x.status === 'Separa' ? '<br><small>dibayar ' + RM(x.dibayar) + '</small>' : '') + pcn(x)], ['akhir', 'Akhir'], ['status', 'Status', x => chip(x.status)]];
       let r = [], cm = [];
       const ld = () => go(async () => {
         r = await D('bil.list', { bulan: $('#fb').value, tahun: $('#fy').value, status: $('#fs').value });
+        if (KW) visYuran();
         if (GU) { // ringkasan & tapisan program (paparan guru sahaja)
           T.fpg = $('#fpg').value; if (T.fpg) r = r.filter(x => x.program === T.fpg);
           const n = st => r.filter(x => x.status === st), jum = l => l.reduce((a, x) => a + (+x.jumlah || 0), 0), dib = l => l.reduce((a, x) => a + (x.status === 'Sudah Bayar' ? +x.jumlah || 0 : +x.dibayar || 0), 0);
@@ -1862,12 +1877,20 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
           const K = (l, b, k, w) => `<div class="tile"><small>${l}</small><b>${b}</b><span style="font-size:12px;color:${w}">${k}</span></div>`;
           $('#gsum').innerHTML = r.length ? `<div class="tiles" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 12px">${K('Murid / bil', murid + ' / ' + r.length, 'Jumlah ' + RM(jum(r)), '#566a85')}${K('Sudah bayar', sb.length, RM(dib(sb)), '#0f8a5f')}${K('Separa', sp.length, 'dibayar ' + RM(dib(sp)), '#b7791f')}${K('Menunggu pengesahan', mp.length, 'tunai / pindahan', '#1e40af')}${K('Belum bayar', bb.length, 'baki tertunggak ' + RM(jum([...bb, ...sp]) - dib(sp)), '#c62828')}</div>` : '';
         }
-        $('#bo').innerHTML = R === 'Ibu Bapa' ? bilKad(r) : GU && !r.length ? `<div class="em">${KOSONG}<p>Tiada bil bagi tapisan ini.<br><small>Senarai ini memaparkan bil murid dalam <b>kelas KAFA anda (guru kelas)</b> dan <b>kelas Mengaji / Tusyen anda</b>. Jika kosong, semak dengan pentadbir bahawa anda telah ditetapkan sebagai guru kelas dan bil telah dijana untuk tahun / bulan ini.</small></p></div>` : tbl(c, r, (x, i) => (AD ? wa(x) : '') + (R !== 'Ibu Bapa' && (x.status === 'Belum Bayar' || x.status === 'Separa') ? (KW ? `<button class="p" data-a="tb" data-i="${i}">✔ Tanda Sudah Bayar</button>` : `<button class="p" data-a="tn" data-i="${i}">Rekod Tunai</button>`) : '') + (R === 'Ibu Bapa' && x.status === 'Belum Bayar' ? `<button class="p" data-a="by" data-i="${i}">Bayar</button>` : '') + (R !== 'Guru' || T.u.bendahari ? (x.resit || []).map(q => `<button data-a="rc" data-id="${q.id}">Resit ${esc(q.no)}</button>`).join('') : '') + (KW ? `<button data-a="be" data-i="${i}">Edit</button>` + (x.status === 'Belum Bayar' && !(+x.dibayar > 0) ? `<button class="d" data-a="bd" data-i="${i}">Padam</button>` : '') : ''));
+        $('#bo').innerHTML = R === 'Ibu Bapa' ? bilKad(r) : GU && !r.length ? `<div class="em">${KOSONG}<p>Tiada bil bagi tapisan ini.<br><small>Senarai ini memaparkan bil murid dalam <b>kelas KAFA anda (guru kelas)</b> dan <b>kelas Mengaji / Tusyen anda</b>. Jika kosong, semak dengan pentadbir bahawa anda telah ditetapkan sebagai guru kelas dan bil telah dijana untuk tahun / bulan ini.</small></p></div>` : tbl(c, r, (x, i) => (AD && !x.tutup ? wa(x) : '') + (R !== 'Ibu Bapa' && (x.status === 'Belum Bayar' || x.status === 'Separa') ? (KW ? `<button class="p" data-a="tb" data-i="${i}">✔ Tanda Sudah Bayar</button>` : `<button class="p" data-a="tn" data-i="${i}">Rekod Tunai</button>`) : '') + (R === 'Ibu Bapa' && x.status === 'Belum Bayar' ? `<button class="p" data-a="by" data-i="${i}">Bayar</button>` : '') + (R !== 'Guru' || T.u.bendahari ? (x.resit || []).map(q => `<button data-a="rc" data-id="${q.id}">Resit ${esc(q.no)}</button>`).join('') : '') + (AD && (x.status === 'Sudah Bayar' || x.status === 'Separa') ? `<button class="d" data-a="prv" data-i="${i}">↩ Belum Bayar</button>` : '') + (KW ? `<button data-a="be" data-i="${i}">Edit</button>` + (x.status === 'Belum Bayar' && !(+x.dibayar > 0) ? `<button class="d" data-a="bd" data-i="${i}">Padam</button>` : '') : ''));
         if (R === 'Guru') {
           cm = await D('cash.list');
           $('#tm').innerHTML = cm.length ? '<h3 style="margin-top:22px">Rekod tunai saya</h3><p class="nt">Rekod berstatus Menunggu akan disahkan oleh pentadbir selepas wang diserahkan.</p>' + tbl([['tarikh', 'Tarikh'], ['pelajar', 'Pelajar'], ['bulan', 'Tempoh', tpm], ['jumlah', 'Jumlah', x => RM(x.jumlah)], ['status', 'Status', x => chip(x.status)], ['catatan', 'Catatan', x => esc(x.catatan || '')]], cm, (x, i) => x.status === 'Menunggu' ? `<button class="d" data-a="tc" data-i="${i}">Batal</button>` : '') : '';
         }
       });
+      /* Buka / tahan pembayaran ibu bapa mengikut tahun & program (seperti keputusan peperiksaan) */
+      const YP = [['Tahunan', 'KAFA (yuran tahunan)'], ['Mengaji', 'Mengaji'], ['UPKK', 'Tusyen']];
+      const visYuran = async () => {
+        const th = +$('#fy').value || Y, v = (await call('yuran.vis.get')).find(a => a.tahun === th) || Object.fromEntries(YP.map(g => [g[0], true]));
+        $('#yvis').innerHTML = `<b>Pembayaran oleh ibu bapa — ${th}:</b>${YP.map(([g, l]) => `<button data-a="yvs" data-g="${g}" data-b="${v[g] ? 0 : 1}" class="${v[g] ? '' : 'd'}" title="Tekan untuk ${v[g] ? 'tahan' : 'buka'}">${v[g] ? '🔓' : '🔒'} ${l}: <b>${v[g] ? 'DIBUKA' : 'DITAHAN'}</b></button>`).join('')}<small>Apabila ditahan, ibu bapa boleh melihat bil tetapi tidak boleh membayar / memuat naik bukti. Tanda Sudah Bayar oleh pentadbir / bendahari tidak terjejas.</small>`;
+      };
+      ACT.yvs = d => go(async () => { const th = $('#fy').value, b = d.b === '1', l = YP.find(g => g[0] === d.g)[1];
+        await call('yuran.vis.set', { tahun: th, program: d.g, buka: b }); segarSemua(); toast(b ? 'Pembayaran ' + l + ' ' + th + ' DIBUKA kepada ibu bapa' : 'Pembayaran ' + l + ' ' + th + ' DITAHAN'); ld(); });
       $('#ft').onclick = ld; if (GU) $('#fpg').onchange = ld;
       $('#fx').onclick = () => csv('yuran', c.map(x => [x[0], x[1]]), r);
       ACT.by = d => {
@@ -2022,6 +2045,38 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
           ld();
           return true;
         });
+      };
+      /* Pentadbir: tukar semula Sudah Bayar / Separa -> Belum Bayar */
+      ACT.prv = d => {
+        const b = r[d.i];
+        form('Tukar kepada Belum Bayar — ' + esc(b.pelajar), [
+          { t: 'note', c: 'am', l: esc(tpm(b)) + ' • Telah dibayar: <b>' + RM(b.dibayar) + '</b><br>Semua bayaran yang disahkan bagi bil ini akan <b>dibatalkan</b>: resitnya tidak lagi sah dan terimaan dikeluarkan daripada Buku Tunai. Tindakan direkod dalam Audit.' },
+          { k: 'sebab', l: 'Sebab (cth: tersalah tanda)', r: 1 },
+          { k: 'maklum', l: 'Maklumkan ibu bapa melalui e-mel', t: 'select', o: [['1', 'Ya'], ['', 'Tidak']], v: '1' }
+        ], async o => { await call('pay.revert', { bilId: b.id, sebab: o.sebab, maklum: o.maklum === '1' }); segarSemua(); toast('Bil ditukar kepada Belum Bayar'); ld(); return true; });
+      };
+      /* Pentadbir: padam serentak bil yang tersalah jana */
+      ACT.bpd = () => {
+        form('Padam Yuran Tersalah Jana', [
+          { t: 'note', c: 'am', l: 'Semua bil bagi pilihan di bawah akan dipadam <b>secara kekal</b>. Bil yang sudah menerima bayaran atau menunggu pengesahan <b>dikekalkan</b>.' },
+          { k: 'tahun', l: 'Tahun', t: 'number', v: +$('#fy').value || Y, r: 1 },
+          { k: 'program', l: 'Jenis yuran', t: 'select', o: [['Tahunan', 'Yuran Tahunan KAFA'], ['Mengaji', 'Mengaji (bulanan)'], ['UPKK', 'Tusyen (bulanan)'], ['semua', 'Semua jenis']], v: 'Tahunan' },
+          { k: 'bulan', l: 'Bulan (untuk bil bulanan sahaja)', t: 'select', o: [['', 'Semua bulan'], ...M.map((m, i) => [i + 1, m])] },
+          { t: 'html', l: '<p class="nt" id="bpdN">Mengira...</p>' },
+          { k: 'sebab', l: 'Sebab pemadaman', r: 1 },
+          { k: 'sahkan', l: 'Taip PADAM untuk mengesahkan', r: 1 }
+        ], async o => {
+          const h = await call('bil.delYear', o); segarSemua(); toast(h.padam + ' bil dipadam' + (h.kekal ? ' • ' + h.kekal + ' dikekalkan (ada bayaran)' : '')); ld(); return true;
+        });
+        const q = n => $('#dlg [name=' + n + ']');
+        const kira = async () => { // pratonton bilangan bil sebelum dipadam
+          const th = q('tahun').value, g = q('program').value, bl = +q('bulan').value;
+          const l = (await call('bil.list', { bulan: '', tahun: th, status: '' })).filter(x => (g === 'semua' || x.program === g) && (!bl || g === 'Tahunan' || +x.bulan === bl));
+          const boleh = l.filter(x => x.status === 'Belum Bayar' && !(+x.dibayar > 0)).length;
+          if ($('#bpdN')) $('#bpdN').innerHTML = `<b>${boleh}</b> bil akan dipadam` + (l.length - boleh ? ` • <b>${l.length - boleh}</b> dikekalkan (ada bayaran)` : '');
+        };
+        ['tahun', 'program', 'bulan'].forEach(n => q(n).onchange = () => go(kira));
+        go(kira);
       };
       ACT.tc = d => go(async () => { await call('cash.cancel', { id: cm[d.i].id }); toast('Rekod dibatalkan'); ld(); });
       ACT.bg = () => form('Jana Bil', [
@@ -2750,7 +2805,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         <div class="frw"><select id="btMod" aria-label="Tempoh">${opt([['bulan', 'Bulanan'], ['tahun', 'Tahunan']], T.btMod)}</select>${T.btMod === 'tahun' ? `<input id="btY" type="number" min="2000" max="2099" value="${esc(T.btY)}" aria-label="Tahun">` : `<input id="btB" type="month" value="${esc(T.btB)}" aria-label="Bulan">`}<button data-a="btc">🖨 Cetak A4</button><button data-a="btx">CSV</button></div>
         <div class="tiles btt">${tl(k.dibawa.tunai + k.dibawa.bank, 'Baki dibawa', 'Tunai ' + RM(k.dibawa.tunai) + ' • Bank ' + RM(k.dibawa.bank))}${tl(k.masuk, 'Jumlah wang masuk')}${tl(k.keluar, 'Jumlah wang keluar')}${tl(k.akhirBaki.tunai + k.akhirBaki.bank, 'Baki akhir', 'Tunai ' + RM(k.akhirBaki.tunai) + ' • Bank ' + RM(k.akhirBaki.bank))}</div>
         <h3 class="bth">${esc(tempoh)}</h3><div class="tw">${jadual(false)}</div>
-        <p class="nt">Terimaan yuran yang disahkan dan resit pembelian yang dibayar direkod <b>secara automatik</b>. Rekod tidak boleh dipadam; rekod yang salah <b>dibatalkan dengan sebab</b> dan dicatat dalam Audit.</p>`;
+        <p class="nt">Terimaan yuran yang disahkan dan resit pembelian yang dibayar direkod <b>secara automatik</b>. Rekod yang salah <b>dibatalkan dengan sebab</b>: ia tidak lagi dipaparkan atau dicetak, tetapi catatannya kekal dalam Audit.</p>`;
       $('#btMod').onchange = e => { T.btMod = e.target.value; go(V.bt); };
       if ($('#btB')) $('#btB').onchange = e => { if (e.target.value) { T.btB = e.target.value; go(V.bt); } };
       if ($('#btY')) $('#btY').onchange = e => { T.btY = +e.target.value || Y; go(V.bt); };
@@ -2761,7 +2816,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         await call(a, q); toast('Rekod disimpan dalam Buku Tunai'); V.bt(); return true;
       };
       const catat = (jenis, kat) => form('Wang ' + jenis, [
-        { t: 'note', l: 'Rekod akan dicatat dalam Buku Tunai dan Audit. Rekod <b>tidak boleh dipadam</b>; jika tersilap, batalkan dengan menyatakan sebab.' },
+        { t: 'note', l: 'Rekod akan dicatat dalam Buku Tunai dan Audit. Jika tersilap, batalkan dengan menyatakan sebab: rekod tidak lagi dipaparkan atau dicetak.' },
         { k: 'tarikh', l: 'Tarikh', t: 'date', v: td(), r: 1 },
         { k: 'akaun', l: 'Akaun', t: 'select', o: ['Tunai', 'Bank'] },
         { k: 'kategori', l: 'Kategori', t: 'select', o: kat },
