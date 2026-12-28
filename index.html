@@ -1342,7 +1342,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         .signup(payload);
     }
     /* Maklumat sistem untuk pengaki (footer). Tukar mengikut keperluan. */
-    const SYS = { versi: '1.23.0', kemaskini: '28 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
+    const SYS = { versi: '1.24.0', kemaskini: '28 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
     let LBL = {};
     const hakcipta = () => {
       const o = SYS.pemilik || (T.cfg && T.cfg.org) || (T.pub && T.pub.org) || '';
@@ -1354,7 +1354,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
     const MENU = {
       Pentadbir: [
         { v: 'dash', l: 'Utama', i: 'home' },
-        { g: 'Guru', i: 'guru', c: [['cuti', 'Cuti Guru'], ['ganti', 'Guru Ganti (Mengaji)'], ['rph', 'RPH'], ['jdl', 'Jadual'], ['alw', 'Elaun'], ['blj', 'Resit Pembelian']] },
+        { g: 'Guru', i: 'guru', c: [['cuti', 'Cuti Guru'], ['ganti', 'Guru Ganti'], ['rph', 'RPH'], ['jdl', 'Jadual'], ['alw', 'Elaun'], ['blj', 'Resit Pembelian']] },
         { g: 'Murid', i: 'murid', c: [['stu', 'Pelajar'], ['att', 'Kehadiran'], ['jkafa', 'Jadual KAFA'], ['spbt', 'SPBT']] },
         { g: 'Pentaksiran', i: 'nilai', c: [['prog', 'Kemajuan'], ['exam', 'Peperiksaan']] },
         { g: 'Kewangan', i: 'wang', c: [['bt', 'Buku Tunai'], ['bil', 'Yuran'], ['aging', 'Tunggakan'], ['pay', 'Bayaran']] },
@@ -1362,7 +1362,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       ],
       Guru: [
         { v: 'dash', l: 'Utama', i: 'home' },
-        { g: 'Murid', i: 'murid', c: [['kafa', 'Kelas Saya'], ['stu', 'Murid Saya'], ['att', 'Kehadiran'], ['ganti', 'Guru Ganti (Mengaji)'], ['emg', 'Kecemasan'], ['spbt', 'SPBT']] },
+        { g: 'Murid', i: 'murid', c: [['kafa', 'Kelas Saya'], ['stu', 'Murid Saya'], ['att', 'Kehadiran'], ['ganti', 'Guru Ganti'], ['emg', 'Kecemasan'], ['spbt', 'SPBT']] },
         { g: 'Pentaksiran', i: 'nilai', c: [['prog', 'Kemajuan'], ['exam', 'Peperiksaan']] },
         { g: 'Urusan Saya', i: 'guru', c: [['rph', 'RPH'], ['jdl', 'Jadual'], ['cuti', 'Cuti'], ['alw', 'Elaun'], ['blj', 'Resit Pembelian'], ['pdpa', 'Data Saya']] },
         { v: 'bil', l: 'Kewangan', i: 'wang' },
@@ -1858,7 +1858,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       a.forEach(x => { const o = byK[x.kelas] = byK[x.kelas] || { kelas: x.kelas || '-', Hadir: 0, 'Tidak Hadir': 0, Cuti: 0, Lewat: 0 }; o[x.status]++; });
       $('#po').innerHTML = `<div class="row"><input type="month" id="hm" value="${bln}"></div><div class="gs"><div class="rgc">${ring(pc, 'Kehadiran', '#14a38a')}</div>${['Hadir', 'Tidak Hadir', 'Cuti', 'Lewat'].map(x => `<div><b>${n(x)}</b><span>${x}</span></div>`).join('')}</div>
         <h3>Mengikut kelas</h3>${tbl([['kelas', 'Kelas'], ['Hadir', 'Hadir'], ['Tidak Hadir', 'Tidak hadir'], ['Cuti', 'Cuti'], ['Lewat', 'Lewat']], Object.values(byK))}
-        ${a.some(x => x.ganti) ? '<p class="nt ok">📖 Pada tarikh bertanda <b>Guru ganti</b>, guru kelas Mengaji tidak hadir dan sesi dikendalikan oleh guru lain. Anak anda tetap mengaji pada hari tersebut.</p>' : ''}<h3>Rekod harian</h3>${tbl([['tarikh', 'Tarikh'], ['kelas', 'Kelas'], ['status', 'Status', x => chip(x.status)], ['ganti', 'Catatan', x => x.ganti ? `<span class="c bl">Guru ganti</span> ${esc(x.ganti)}` : '']], [...a].sort((p, q) => String(q.tarikh).localeCompare(p.tarikh)))}`;
+        ${a.some(x => x.ganti) ? '<p class="nt ok">📖 Pada tarikh bertanda <b>Guru ganti</b>, guru kelas tidak hadir dan sesi dikendalikan oleh guru lain. Anak anda tetap mengikuti kelas pada hari tersebut.</p>' : ''}<h3>Rekod harian</h3>${tbl([['tarikh', 'Tarikh'], ['kelas', 'Kelas'], ['status', 'Status', x => chip(x.status)], ['ganti', 'Catatan', x => x.ganti ? `<span class="c bl">Guru ganti</span> ${esc(x.ganti)}` : '']], [...a].sort((p, q) => String(q.tarikh).localeCompare(p.tarikh)))}`;
       $('#hm').onchange = e => { T.bln = e.target.value; V.hadir(); };
     });
     V.kep = () => kidPage('Keputusan Peperiksaan', '', async st => {
@@ -2132,8 +2132,9 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       form('Tetapan Yuran Mengaji &amp; Tusyen', [
         { t: 'note', l: 'Yuran baharu digunakan untuk semua kelas berkenaan dan bil yang <b>dijana selepas ini</b>. Bil yang sudah dijana tidak berubah.' },
         { k: 'mengaji', l: 'Yuran Mengaji sebulan (RM)', t: 'number', v: c.mengaji, r: 1 },
-        { k: 'sesi', l: 'Bilangan sesi Mengaji sebulan (3 kali × 4 minggu = 12)', t: 'number', v: c.sesi, r: 1 },
-        { k: 'upkk', l: 'Yuran Tusyen UPKK sebulan (RM) — kosongkan jika belum ditetapkan', t: 'number', v: c.upkk }
+        { k: 'sesi', l: 'Bilangan sesi Mengaji sebulan', t: 'number', v: c.sesi, r: 1 },
+        { k: 'upkk', l: 'Yuran Tusyen UPKK sebulan (RM)', t: 'number', v: c.upkk },
+        { k: 'sesiUpkk', l: 'Bilangan sesi Tusyen sebulan', t: 'number', v: c.sesiUpkk }
       ], async o => { await call('alw.cfg.save', o); segarSemua(); toast('Yuran dikemas kini'); semula(); return true; }); });
     V.alw = async () => {
       const PT = T.u.peranan === 'Pentadbir', AD = PT || !!T.u.bendahari, bl = T.abl || MN, th = T.ath || Y; // AD: urus & bayar (Pentadbir / Bendahari); PT: Pentadbir
@@ -2146,7 +2147,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
           tuntut: l.filter(x => x.keadaan === 'Telah Dituntut').reduce((s, x) => s + x.elaun, 0), n: layak.length, boleh: layak.reduce((s, x) => s + x.elaun, 0),
           anggar: l.filter(x => x.keadaan === 'Menunggu Hujung Bulan').reduce((s, x) => s + x.anggaran, 0) };
       };
-      const senarai = g => tbl([['pelajar', 'Pelajar', x => esc(x.pelajar) + (x.noPel ? ' <small>' + esc(x.noPel) + '</small>' : '')], ['kelas', 'Kelas', x => esc(x.kelas) + ' <small>' + esc(PL(x.program)) + '</small>'], ['sesi', 'Sesi Mengaji', x => esc(x.sesi || '—')], ['bayaran', 'Bayaran Yuran', x => chip(x.bayaran)], ['keadaan', 'Status Elaun', x => `<span class="c ${WK[x.keadaan] || ''}">${esc(x.keadaan)}</span>`], ['elaun', 'Elaun', x => x.keadaan === 'Menunggu Hujung Bulan' ? '<small>anggaran ' + RM(x.anggaran) + '</small>' : RM(x.elaun)]], g.baris);
+      const senarai = g => tbl([['pelajar', 'Pelajar', x => esc(x.pelajar) + (x.noPel ? ' <small>' + esc(x.noPel) + '</small>' : '')], ['kelas', 'Kelas', x => esc(x.kelas) + ' <small>' + esc(PL(x.program)) + '</small>'], ['sesi', 'Sesi', x => esc(x.sesi || '—')], ['bayaran', 'Bayaran Yuran', x => chip(x.bayaran)], ['keadaan', 'Status Elaun', x => `<span class="c ${WK[x.keadaan] || ''}">${esc(x.keadaan)}</span>`], ['elaun', 'Elaun', x => x.keadaan === 'Menunggu Hujung Bulan' ? '<small>anggaran ' + RM(x.anggaran) + '</small>' : RM(x.elaun)]], g.baris);
       const lain = g => g.lain.length ? `<p class="nt">Ada elaun belum dituntut bagi bulan lain: ${g.lain.map(x => `<button data-a="apl" data-b="${x.bulan}" data-t="${x.tahun}">${M[x.bulan - 1]} ${x.tahun}: ${x.bil} pelajar, ${RM(x.jumlah)}</button>`).join(' ')}</p>` : '';
       const tuntut = gid => go(async () => { await call('alw.claim', { guruId: gid, bulan: bl, tahun: th }); toast('Tuntutan dihantar untuk kelulusan'); V.alw(); });
       ACT.apl = d => { T.abl = +d.b; T.ath = +d.t; go(V.alw); };
@@ -2156,7 +2157,6 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
           async o => { const h = await call('alw.pay', { guruId: g.id, bulan: bl, tahun: th, akaun: o.akaun, rujukan: o.rujukan }); segarSemua(); toast('Elaun ' + RM(h.jumlah) + ' direkod dibayar'); V.alw(); return true; }); };
       ACT.ycfg = () => tetapanYuran(V.alw);
       ACT.ab = d => { const g = k.guru[d.i]; info(esc(g.nama) + ' — ' + tempoh, senarai(g) + lain(g).replace(/<button[^>]*>/g, '<b>').replace(/<\/button>/g, '</b>;'), 1); };
-      ACT.ar = d => { const c = k.kelas[d.i]; form('Kadar Elaun — ' + esc(c.nama), [{ t: 'note', l: 'Jumlah yang guru terima bagi <b>setiap pelajar yang sudah membayar</b> yuran bulanan (' + RM(c.yuran) + '). Tuntutan yang sudah dihantar tidak berubah.' }, { k: 'kadar', l: 'Elaun setiap pelajar berbayar (RM)', t: 'number', v: c.kadar || '', r: 1 }], async o => { await call('alw.rate', { kelasId: c.id, kadar: o.kadar }); V.alw(); return true; }); };
       ACT.ax = d => { const x = r[d.i]; info('Butiran Tuntutan — ' + esc(x.guru) + ' (' + M[x.bulan - 1] + ' ' + x.tahun + ')', tbl([['pelajar', 'Pelajar', y => esc(y.pelajar) + (y.noPel ? ' <small>' + esc(y.noPel) + '</small>' : '')], ['kelas', 'Kelas'], ['program', 'Program', y => esc(PL(y.program))], ['elaun', 'Elaun', y => RM(y.elaun)]], x.butiran) + `<p><b>Jumlah: ${RM(x.jumlah)}</b></p>`, 1); };
       ACT.as = d => go(async () => { await call('alw.status', { id: r[d.i].id, status: d.s }); V.alw(); });
       ACT.ad = d => form('Pembayaran Elaun', [{ t: 'note', l: 'Bayaran elaun akan direkod sebagai <b>wang keluar</b> dalam Buku Tunai secara automatik.' }, { k: 'akaun', l: 'Dibayar daripada akaun', t: 'select', o: [['Bank', 'Bank'], ['Tunai', 'Tunai']] }, { k: 'rujukan', l: 'No. rujukan', r: 1 }], async o => {
@@ -2164,7 +2164,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         V.alw();
         return true;
       });
-      const jad = l => tbl([['nama', 'Kelas'], ['program', 'Program', x => esc(PL(x.program))], ...(AD ? [['guru', 'Guru']] : []), ['yuran', 'Yuran', x => RM(x.yuran)], ['kadar', 'Kadar Elaun', x => x.program === 'Mengaji' ? RM(x.kadar) + ' <small>setiap sesi × ' + k.sesi + ' sesi</small>' : x.kadar > 0 ? RM(x.kadar) + ' <small>setiap pelajar berbayar</small>' : '<span class="c wa">Belum ditetapkan</span>']], l, PT ? (x, i) => x.program === 'Mengaji' ? '<small>automatik</small>' : `<button data-a="ar" data-i="${k.kelas.indexOf(x)}">Tetapkan kadar</button>` : null);
+      const jad = l => tbl([['nama', 'Kelas'], ['program', 'Program', x => esc(PL(x.program))], ...(AD ? [['guru', 'Guru']] : []), ['yuran', 'Yuran', x => RM(x.yuran)], ['kadar', 'Kadar Elaun', x => x.kadar > 0 ? RM(x.kadar) + ' <small>setiap sesi × ' + (x.program === 'UPKK' ? k.sesiUpkk : k.sesi) + ' sesi</small>' : '<span class="c wa">Yuran belum ditetapkan</span>']], l);
       const bahagian = pg => k.kelas.filter(x => x.program === pg), kadar = `<h4>Mengaji</h4>${jad(bahagian('Mengaji'))}` + (bahagian('UPKK').length ? `<h4>Tusyen (UPKK)</h4>${jad(bahagian('UPKK'))}` : '');
       let atas;
       if (AD) {
@@ -2174,11 +2174,11 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
             (g, i) => `<button data-a="ab" data-i="${i}">Butiran</button>` + (kira(g).n ? (g.id === T.u.id ? '<small>dibayar oleh pentadbir</small>' : `<button class="p" data-a="abp" data-i="${i}">💵 Bayar</button>`) : '')) + '</div>';
       } else {
         const g = k.guru[0], s = kira(g);
-        atas = `<div class="card"><p>${tempoh}: <b>${s.murid}</b> pelajar • <b>${s.bayar}</b> sudah bayar • <b>${s.belum}</b> belum bayar</p><p>Telah dituntut: <b>${RM(s.tuntut)}</b></p>${s.anggar ? `<p>Anggaran Mengaji (boleh dituntut pada hujung bulan): <b>${RM(s.anggar)}</b></p>` : ''}<p>Boleh dituntut sekarang: <b>${RM(s.boleh)}</b> (${s.n} pelajar)</p>${s.n ? `<button class="p" data-a="ac" data-g="${esc(g.id)}">Tuntut ${RM(s.boleh)}</button>` : ''}</div>${lain(g)}<h3>Pelajar seliaan saya</h3>${senarai(g)}<h3>Kadar elaun kelas saya</h3>${kadar}`;
+        atas = `<div class="card"><p>${tempoh}: <b>${s.murid}</b> pelajar • <b>${s.bayar}</b> sudah bayar • <b>${s.belum}</b> belum bayar</p><p>Telah dituntut: <b>${RM(s.tuntut)}</b></p>${s.anggar ? `<p>Anggaran (boleh dituntut pada hujung bulan): <b>${RM(s.anggar)}</b></p>` : ''}<p>Boleh dituntut sekarang: <b>${RM(s.boleh)}</b> (${s.n} pelajar)</p>${s.n ? `<button class="p" data-a="ac" data-g="${esc(g.id)}">Tuntut ${RM(s.boleh)}</button>` : ''}</div>${lain(g)}<h3>Pelajar seliaan saya</h3>${senarai(g)}<h3>Kadar elaun kelas saya</h3>${kadar}`;
       }
       $('#main').innerHTML = `
         <div class="bar"><h2>Elaun Guru</h2>${PT ? '<button data-a="ycfg">⚙️ Tetapan Yuran Mengaji &amp; Tusyen</button>' : ''}</div>
-        <p class="nt">Elaun dikira daripada pelajar yang <b>sudah membayar</b> yuran bulanan.<br><b>Mengaji:</b> yuran dibahagi ${k.sesi} sesi sebulan. Guru kelas menerima semua sesi (termasuk cuti sekolah); sesi yang dicatat oleh <b>guru ganti</b> dipindahkan kepada guru ganti. Boleh dibayar mulai hari terakhir bulan itu.<br><b>Tusyen UPKK:</b> kadar tetap bagi setiap pelajar berbayar.</p>
+        <p class="nt">Elaun dikira daripada pelajar yang <b>sudah membayar</b> yuran bulanan.<br><b>Mengaji:</b> yuran dibahagi ${k.sesi} sesi sebulan. <b>Tusyen UPKK:</b> yuran dibahagi ${k.sesiUpkk} sesi sebulan.<br>Guru kelas menerima semua sesi (termasuk cuti sekolah); sesi yang dicatat oleh <b>guru ganti</b> dipindahkan kepada guru ganti. Boleh dibayar mulai hari terakhir bulan itu.</p>
         <div class="row"><select id="abl">${mOpt(bl)}</select><input id="ath" type="number" value="${th}" min="2020"></div>` + atas +
         `<h3>${AD ? '3. ' : ''}Rekod tuntutan</h3>` +
         tbl([['guru', 'Guru'], ['bulan', 'Tempoh', x => M[x.bulan - 1] + ' ' + x.tahun], ['kuantiti', 'Bil. Pelajar', x => x.butiran.length ? x.butiran.length : esc(x.kaedah) + ' × ' + esc(x.kuantiti)], ['jumlah', 'Jumlah', x => RM(x.jumlah)], ['status', 'Status', x => chip(x.status)], ['tarikhBayar', 'Dibayar'], ['rujukan', 'Rujukan']], r, (x, i) =>
@@ -2192,31 +2192,31 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
     V.ganti = async () => {
       const AD = T.u.peranan === 'Pentadbir';
       const [gd, sej] = await Promise.all([AD ? Promise.resolve({ kelas: [] }) : call('ganti.get', { tarikh: T.gtT || '' }), D('ganti.list')]), kl = gd.kelas, tr = gd.tarikh || td();
-      const rekod = tbl([['tarikh', 'Tarikh', x => esc(tglM(x.tarikh))], ['kelas', 'Kelas Mengaji'], ['namaAsal', 'Guru asal'], ['namaGanti', 'Guru ganti'], ['bilMurid', 'Murid dicatat'], ['sebab', 'Sebab / catatan']], sej);
+      const rekod = tbl([['tarikh', 'Tarikh', x => esc(tglM(x.tarikh))], ['kelas', 'Kelas'], ['namaAsal', 'Guru asal'], ['namaGanti', 'Guru ganti'], ['bilMurid', 'Murid dicatat'], ['sebab', 'Sebab / catatan']], sej);
       if (AD) {
         const bln = T.gtB || td().slice(0, 7), l = sej.filter(x => String(x.tarikh).slice(0, 7) === bln);
-        $('#main').innerHTML = `<h2>Guru Ganti (Mengaji)</h2><p class="nt">Apabila guru kelas Mengaji tidak hadir, guru lain boleh mengendalikan sesi dan mencatat kehadiran murid di menu <b>Murid → Guru Ganti (Mengaji)</b> dalam akaun mereka. Rekod kehadiran itu dipaparkan kepada ibu bapa bertanda <b>Guru ganti</b>, dan setiap catatan direkod dalam Audit.</p>
-          <div class="row"><input type="month" id="gtB" value="${bln}"><span class="em" style="padding:0">${l.length} sesi ganti</span></div>` + (l.length ? tbl([['tarikh', 'Tarikh', x => esc(tglM(x.tarikh))], ['kelas', 'Kelas Mengaji'], ['namaAsal', 'Guru asal'], ['namaGanti', 'Guru ganti'], ['bilMurid', 'Murid dicatat'], ['sebab', 'Sebab / catatan'], ['dibuat', 'Dicatat pada']], l) : '<p class="em">Tiada sesi guru ganti pada bulan ini</p>');
+        $('#main').innerHTML = `<h2>Guru Ganti</h2><p class="nt">Apabila guru kelas Mengaji atau Tusyen tidak hadir, guru lain boleh mengendalikan sesi dan mencatat kehadiran murid di menu <b>Murid → Guru Ganti</b> dalam akaun mereka. Rekod kehadiran itu dipaparkan kepada ibu bapa bertanda <b>Guru ganti</b>, dan setiap catatan direkod dalam Audit.</p>
+          <div class="row"><input type="month" id="gtB" value="${bln}"><span class="em" style="padding:0">${l.length} sesi ganti</span></div>` + (l.length ? tbl([['tarikh', 'Tarikh', x => esc(tglM(x.tarikh))], ['kelas', 'Kelas'], ['namaAsal', 'Guru asal'], ['namaGanti', 'Guru ganti'], ['bilMurid', 'Murid dicatat'], ['sebab', 'Sebab / catatan'], ['dibuat', 'Dicatat pada']], l) : '<p class="em">Tiada sesi guru ganti pada bulan ini</p>');
         $('#gtB').onchange = e => { T.gtB = e.target.value; V.ganti(); };
         return;
       }
       const klB = kl.filter(k => !k.saya && k.murid.length), djs = [...new Set(klB.flatMap(k => k.murid.map(m => m.darjah)))].sort((a, b) => (a || 99) - (b || 99));
       if (T.gtK && !klB.some(k => k.id === T.gtK)) T.gtK = '';
-      $('#main').innerHTML = `<h2>Guru Ganti (Mengaji)</h2><p class="nt">Gantikan guru kelas Mengaji yang tidak hadir. Pilih <b>tarikh</b>, <b>kelas</b> atau <b>darjah</b>, kemudian tandakan murid yang hadir. Ibu bapa akan melihat bahawa anak mereka tetap mengaji pada hari tersebut bersama guru ganti.</p>
+      $('#main').innerHTML = `<h2>Guru Ganti</h2><p class="nt">Gantikan guru kelas Mengaji atau Tusyen yang tidak hadir. Pilih <b>tarikh</b>, <b>kelas</b> atau <b>darjah</b>, kemudian tandakan murid yang hadir. Ibu bapa akan melihat bahawa anak mereka tetap mengikuti kelas pada hari tersebut bersama guru ganti.</p>
         ${klB.length ? `<div class="gt-f"><label>Tarikh sesi<input type="date" id="gtT" value="${tr}" max="${gd.hariIni || td()}"></label>
-          <label>Kelas Mengaji<select id="gtK">${opt([['', 'Semua kelas Mengaji'], ...klB.map(k => [k.id, k.nama + (k.guru ? ' — Guru ' + k.guru : '') + (k.jadual ? ' (' + k.jadual + ')' : '')])], T.gtK || '')}</select></label>
+          <label>Kelas<select id="gtK">${opt([['', 'Semua kelas Mengaji & Tusyen'], ...klB.map(k => [k.id, (k.program === 'UPKK' ? 'Tusyen: ' : 'Mengaji: ') + k.nama + (k.guru ? ' — Guru ' + k.guru : '') + (k.jadual ? ' (' + k.jadual + ')' : '')])], T.gtK || '')}</select></label>
           <label>Darjah<select id="gtD">${opt([['', 'Semua darjah'], ...djs.map(d => [String(d), d ? 'Darjah ' + d : 'Tiada kelas KAFA'])], T.gtD || '')}</select></label>
           <label>Sebab / catatan (pilihan)<input id="gtS" placeholder="cth: Ustazah Aminah cuti sakit" maxlength="200" value="${esc(T.gtS || '')}"></label></div>
           <div class="gt-s"><input id="gtQ" type="search" placeholder="Cari nama murid..."><button data-a="gtSemua">✔ Tanda semua Hadir</button></div>
           <div id="gtO"></div><div class="gt-s"><button class="p" data-a="gtSimpan">💾 Simpan Kehadiran Ganti</button><b id="gtN"></b></div>`
-          : '<div class="em">' + KOSONG + '<p>Tiada kelas Mengaji guru lain yang mempunyai murid berdaftar.</p></div>'}
+          : '<div class="em">' + KOSONG + '<p>Tiada kelas Mengaji / Tusyen guru lain yang mempunyai murid berdaftar.</p></div>'}
         <h3 style="margin-top:24px">Rekod guru ganti saya</h3>${sej.length ? rekod : '<p class="em">Belum ada rekod</p>'}`;
       if (!klB.length) return;
       const pilih = {}; // pelajarId -> status (hanya murid yang dipilih disimpan)
       const lukis = () => {
         const k = $('#gtK').value, d = $('#gtD').value, q = norm($('#gtQ').value);
-        const l = klB.filter(x => !k || x.id === k).flatMap(x => x.murid.map(m => ({ ...m, kelas: x.nama, guru: x.guru }))).filter(m => (d === '' || m.darjah === +d) && (!q || norm(m.nama).includes(q)));
-        $('#gtO').innerHTML = l.length ? tbl([['pilih', '', m => `<input type="checkbox" class="gtC" data-p="${m.id}" aria-label="Pilih ${esc(m.nama)}"${pilih[m.id] ? ' checked' : ''}>`], ['nama', 'Murid'], ['darjah', 'Darjah', m => m.darjah ? 'Darjah ' + m.darjah : '-'], ['kelas', 'Kelas Mengaji'], ['status', 'Kehadiran', m => `<select class="gtS" data-p="${m.id}"${pilih[m.id] ? '' : ' disabled'}>${opt(['Hadir', 'Lewat', 'Tidak Hadir', 'Cuti'], pilih[m.id] || m.status || 'Hadir')}</select>${m.status ? `<br><small>Sudah dicatat: ${esc(m.status)}${m.oleh ? ' oleh ' + esc(m.oleh) : ''}</small>` : ''}`]], l) : '<p class="em">Tiada murid sepadan</p>';
+        const l = klB.filter(x => !k || x.id === k).flatMap(x => x.murid.map(m => ({ ...m, kunci: x.id + '|' + m.id, kelas: (x.program === 'UPKK' ? 'Tusyen: ' : '') + x.nama, guru: x.guru }))).filter(m => (d === '' || m.darjah === +d) && (!q || norm(m.nama).includes(q)));
+        $('#gtO').innerHTML = l.length ? tbl([['pilih', '', m => `<input type="checkbox" class="gtC" data-p="${m.kunci}" aria-label="Pilih ${esc(m.nama)}"${pilih[m.kunci] ? ' checked' : ''}>`], ['nama', 'Murid'], ['darjah', 'Darjah', m => m.darjah ? 'Darjah ' + m.darjah : '-'], ['kelas', 'Kelas'], ['status', 'Kehadiran', m => `<select class="gtS" data-p="${m.kunci}"${pilih[m.kunci] ? '' : ' disabled'}>${opt(['Hadir', 'Lewat', 'Tidak Hadir', 'Cuti'], pilih[m.kunci] || m.status || 'Hadir')}</select>${m.status ? `<br><small>Sudah dicatat: ${esc(m.status)}${m.oleh ? ' oleh ' + esc(m.oleh) : ''}</small>` : ''}`]], l) : '<p class="em">Tiada murid sepadan</p>';
         document.querySelectorAll('.gtC').forEach(c => c.onchange = () => { const sel = document.querySelector(`.gtS[data-p="${c.dataset.p}"]`); if (c.checked) { pilih[c.dataset.p] = sel.value; sel.disabled = false; } else { delete pilih[c.dataset.p]; sel.disabled = true; } kira(); });
         document.querySelectorAll('.gtS').forEach(x => x.onchange = () => { if (pilih[x.dataset.p]) pilih[x.dataset.p] = x.value; });
         kira();
@@ -2224,7 +2224,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       const kira = () => { $('#gtN').textContent = Object.keys(pilih).length + ' murid dipilih'; };
       ACT.gtSemua = () => { document.querySelectorAll('.gtC').forEach(c => { if (!c.checked) { c.checked = true; pilih[c.dataset.p] = 'Hadir'; const sel = document.querySelector(`.gtS[data-p="${c.dataset.p}"]`); sel.disabled = false; sel.value = 'Hadir'; } }); kira(); };
       ACT.gtSimpan = () => go(async () => {
-        const rows = Object.entries(pilih).map(([pelajarId, status]) => ({ pelajarId, status }));
+        const rows = Object.entries(pilih).map(([kunci, status]) => { const [kelasId, pelajarId] = kunci.split('|'); return { kelasId, pelajarId, status }; });
         if (!rows.length) return toast('Pilih sekurang-kurangnya seorang murid', 1);
         const h = await call('ganti.save', { tarikh: $('#gtT').value, sebab: $('#gtS').value, rows });
         segarSemua(); toast(`Kehadiran ${h.murid} murid (${h.kelas} kelas) disimpan sebagai guru ganti`); V.ganti();
