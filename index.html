@@ -456,7 +456,7 @@
     .u-gh{margin:18px 0 8px;color:#0d2f5c;font-size:16px;display:flex;align-items:baseline;gap:8px;padding-bottom:6px;border-bottom:2px solid #c9a227}.u-gh small{font-size:12.5px;color:#566a85;font-weight:600}
     .yvis{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1px solid #e3ecf8;border-left:4px solid #c9a227;border-radius:12px;padding:10px 12px;margin:0 0 12px}.yvis button{font-size:13px;padding:6px 12px}.yvis small{flex-basis:100%;color:#566a85}
     #bo td:last-child{white-space:normal;min-width:190px}#bo td:last-child button{margin:2px}
-    #dlg label[hidden]{display:none}
+    #dlg label[hidden]{display:none}#dlg textarea[name=masa]{min-height:190px}
     .gt-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}.gt-f label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#344a68}.gt-f input,.gt-f select{margin:0;width:100%}
     .gt-s{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}.gt-s input{flex:1;min-width:200px;margin:0}.gt-s button{flex:none}.gt-s b{color:#1565c0}
     .an-hd{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}.an-hd .an-ik{width:52px;height:52px;border-radius:14px;background:#e3eefc;display:grid;place-items:center;flex:none}
@@ -1339,7 +1339,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         .signup(payload);
     }
     /* Maklumat sistem untuk pengaki (footer). Tukar mengikut keperluan. */
-    const SYS = { versi: '1.19.0', kemaskini: '28 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
+    const SYS = { versi: '1.19.1', kemaskini: '28 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
     let LBL = {};
     const hakcipta = () => {
       const o = SYS.pemilik || (T.cfg && T.cfg.org) || (T.pub && T.pub.org) || '';
@@ -2607,10 +2607,10 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
     const tkhPendek = d => d.split('-').reverse().join('/');
     const mingguSekolah = blok => blok.flatMap(([a, z]) => { const l = []; for (let m = isninNya(a); m <= z; m = tambahHari(m, 7)) l.push({ isnin: m, mula: m < a ? a : m, tamat: tambahHari(m, 4) > z ? z : tambahHari(m, 4) }); return l; });
     V.rph = async () => {
-      const AD = T.u.peranan === 'Pentadbir', [bank, r, kf, tw, jkl] = await Promise.all([D('rphbank.list'), D('rph.list'), D('kafa.list'), D('rph.takwim.get').catch(() => ({})), D('jk.list').catch(() => [])]);
-      const blok = tw && tw.blok || RPH_BLOK, masaLain = tw && tw.masa && tw.masa.length ? tw.masa : RPH_MASA, MG = mingguSekolah(blok);
+      const AD = T.u.peranan === 'Pentadbir', [bank, r, kf, tw, jkl, masaSaya] = await Promise.all([D('rphbank.list'), D('rph.list'), D('kafa.list'), D('rph.takwim.get').catch(() => ({})), D('jk.list').catch(() => []), D('rph.masa.get').catch(() => [])]);
+      const blok = tw && tw.blok || RPH_BLOK, masaLain = masaSaya.length ? masaSaya : RPH_MASA, MG = mingguSekolah(blok);
       const mine = kf.filter(c => c.dj <= 5 && (AD || c.guruId === T.u.id)), sj = T.cfg.subjek, sjO = sj.map(v => [v, jsj(v)]);
-      $('#main').innerHTML = `<div class="bar"><h2>RPH — Rancangan Pengajaran Harian</h2><span><button class="p" data-a="rpn">+ RPH Baharu</button> <button data-a="rpm">✏️ Isi Muka Hadapan &amp; Biodata</button> <button data-a="rpmc">📕 Cetak Muka Hadapan &amp; Biodata</button> <button data-a="rpk">📄 Cetak RPH Kosong</button>${AD ? ' <button data-a="rptw">⚙️ Takwim &amp; Masa</button>' : ''}</span></div>
+      $('#main').innerHTML = `<div class="bar"><h2>RPH — Rancangan Pengajaran Harian</h2><span><button class="p" data-a="rpn">+ RPH Baharu</button> <button data-a="rpm">✏️ Isi Muka Hadapan &amp; Biodata</button> <button data-a="rpmc">📕 Cetak Muka Hadapan &amp; Biodata</button> <button data-a="rpk">📄 Cetak RPH Kosong</button>${AD ? ' <button data-a="rptw">⚙️ Takwim</button>' : ' <button data-a="rpms">⏰ Edit Masa Saya</button>'}</span></div>
         <p class="nt">Isi <b>Muka Hadapan &amp; Biodata</b> sekali sahaja. Untuk setiap hari, tekan <b>+ RPH Baharu</b> (satu muka A4 memuatkan dua waktu mengajar). Tajuk daripada <b>Bank RPH</b> mengisi objektif, aktiviti dan bahan secara automatik. ${bank.length ? 'Bank RPH: <b>' + bank.length + '</b> tajuk.' : '<b>Bank RPH masih kosong</b>' + (AD ? ' — tambah, import atau muat bank siap di bawah.' : '. Anda masih boleh menaip tajuk sendiri.')}</p>
         <div class="row"><input id="rq" placeholder="Cari tajuk / subjek..."><select id="rs">${opt([['', 'Semua subjek'], ...sjO], '')}</select></div><div id="rt"></div>${AD ? '<div id="rbk"></div>' : ''}`;
       let cur = r, bc = bank;
@@ -2696,13 +2696,17 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
           s.onchange = () => lihat(f['s' + n + '_masaLain'], s.value === 'lain'); k.onchange = () => { isi(); masaPilihan(); }; });
       };
       ACT.rpn = () => bukaRPH(); ACT.rpe = d => bukaRPH(cur[d.i]);
+      /* Guru menyunting senarai masanya sendiri */
+      ACT.rpms = () => form('Edit Masa Saya', [
+        { t: 'note', l: 'Tulis waktu mengajar anda, <b>satu baris satu masa</b> (cth: 2:15 p.m. – 2:45 p.m.). Senarai ini untuk akaun anda sahaja. Kosongkan semua untuk kembali kepada senarai asal.' },
+        { k: 'masa', l: 'Senarai masa', t: 'textarea', v: masaLain.join('\n') }
+      ], async o => { await call('rph.masa.save', { masa: o.masa.split('\n') }); segarSemua(); toast('Senarai masa disimpan'); V.rph(); return true; });
       ACT.rptw = () => {
         const nama = ['Penggal 1 (bahagian 1)', 'Penggal 1 (bahagian 2)', 'Penggal 2 (bahagian 1)', 'Penggal 2 (bahagian 2)'];
-        form('Takwim &amp; Masa RPH', [
+        form('Takwim RPH', [
           { t: 'note', l: 'Sunting jika takwim KPM dipinda. Nombor minggu dikira automatik daripada tarikh ini.' },
-          ...blok.flatMap((b, i) => [{ k: 'm' + i, l: nama[i] + ' — mula', t: 'date', v: b[0], r: 1 }, { k: 'z' + i, l: nama[i] + ' — tamat', t: 'date', v: b[1], r: 1 }]),
-          { k: 'masa', l: 'Senarai masa (satu baris satu masa)', t: 'textarea', v: masaLain.join('\n') }
-        ], async o => { await call('rph.takwim.save', { blok: blok.map((_, i) => [o['m' + i], o['z' + i]]), masa: o.masa.split('\n') }); segarSemua(); toast('Takwim RPH disimpan'); V.rph(); return true; });
+          ...blok.flatMap((b, i) => [{ k: 'm' + i, l: nama[i] + ' — mula', t: 'date', v: b[0], r: 1 }, { k: 'z' + i, l: nama[i] + ' — tamat', t: 'date', v: b[1], r: 1 }])
+        ], async o => { await call('rph.takwim.save', { blok: blok.map((_, i) => [o['m' + i], o['z' + i]]) }); segarSemua(); toast('Takwim RPH disimpan'); V.rph(); return true; });
       };
       ACT.rpp = d => go(async () => { await muatAset(); papar(pgHari(cur[d.i])); });
       ACT.rpl = d => go(async () => { const x = cur[d.i], [{ m, foto }] = await Promise.all([ambilMuka(x.guruId), muatAset()]); papar(pgMuka(m) + pgBio(m, foto) + pgHari(x)); });
