@@ -1339,7 +1339,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         .signup(payload);
     }
     /* Maklumat sistem untuk pengaki (footer). Tukar mengikut keperluan. */
-    const SYS = { versi: '1.19.1', kemaskini: '28 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
+    const SYS = { versi: '1.21.0', kemaskini: '28 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
     let LBL = {};
     const hakcipta = () => {
       const o = SYS.pemilik || (T.cfg && T.cfg.org) || (T.pub && T.pub.org) || '';
@@ -1707,6 +1707,13 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       ACT.sa = () => form('Tambah Pelajar', f(), sv(''));
       ACT.se = d => form('Sunting Pelajar', f(cur[d.i]), sv(cur[d.i].id));
       ACT.sl = d => { const x = cur[d.i]; form('Lulus Pendaftaran', [{ t: 'note', l: det(x) }, { k: 'kelasKafa', l: 'Kelas KAFA (dipohon ibu bapa; boleh ditukar)', t: 'select', o: kfo, v: x.kelasKafa }, { k: 'kelasMengaji', l: 'Guru Mengaji (pilihan)', t: 'select', o: [['', '—'], ...km] }, { k: 'kelasUPKK', l: 'Guru Tusyen (pilihan)', t: 'select', o: [['', '—'], ...ku] }], async o => { await call('stu.approve', { id: x.id, lulus: true, ...o }); V.stu(); return true; }); };
+      /* Pentadbir: padam pelajar yang tidak diperlukan */
+      ACT.sp = d => { const x = cur[d.i];
+        form('Padam Pelajar', [
+          { t: 'note', c: 'am', l: '<b>' + esc(x.nama) + '</b> ' + esc(x.noPel || '') + '<br>Nama pelajar ini serta rekod kemajuan, peperiksaan, SPBT dan bil yang belum dibayar akan dipadam <b>secara kekal</b>. Pelajar yang sudah membayar yuran tidak boleh dipadam.' },
+          { k: 'sahkan', l: 'Taip PADAM untuk mengesahkan', r: 1 }
+        ], async o => { const h = await call('stu.del', { id: x.id, sahkan: o.sahkan }); segarSemua(); toast('Pelajar dipadam' + (h.bil ? ' • ' + h.bil + ' bil turut dipadam' : '')); V.stu(); return true; });
+      };
       ACT.sx = d => { const x = cur[d.i]; form('Tolak Pendaftaran', [{ t: 'note', l: det(x) }, { k: 'sebab', l: 'Sebab penolakan (dihantar kepada ibu bapa)', t: 'textarea' }], async o => { await call('stu.approve', { id: x.id, lulus: false, sebab: o.sebab }); V.stu(); return true; }); };
       const np = r.filter(x => x.aktif === 'Menunggu').length;
       $('#main').innerHTML = `<div class="bar"><h2>${AD ? 'Pelajar' : 'Murid Saya'}</h2><span class="bts"><button class="p" data-a="dm">+ Daftar Murid</button> <button data-a="if">📂 Import Fail (Excel/Word/PDF)</button>${AD ? ' <button data-a="im">⬇ Import dari Sheet</button> <button data-a="sa">+ Tambah (lengkap)</button>' : ''}</span></div>${AD && np ? `<p class="nt">${np} pendaftaran anak menunggu semakan. Tekan Lulus untuk mengesahkan kelas.</p>` : ''}
@@ -1717,7 +1724,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       const draw = () => {
         const q = norm($('#sq').value), fk = $('#sk').value, fs = AD ? $('#ss').value : '';
         cur = r.filter(x => (!q || norm(x.nama + ' ' + (x.noPel || '') + ' ' + x.ibuBapa + ' ' + ((kc[x.kelasMengaji] || {}).guru || '') + ' ' + ((kc[x.kelasUPKK] || {}).guru || '')).includes(q)) && (!fk || (fk === '-' ? !x.kelasKafa : x.kelasKafa === fk)) && (!fs || x.aktif === fs));
-        $('#st').innerHTML = tbl(cols, cur, AD ? (x, i) => x.aktif === 'Menunggu' ? `<button class="p" data-a="sl" data-i="${i}">Lulus</button><button class="d" data-a="sx" data-i="${i}">Tolak</button>` : x.aktif === 'Ditolak' ? '' : `<button data-a="se" data-i="${i}">Sunting</button><button data-a="sj" data-id="${x.id}">Sejarah</button>` : null) + `<p class="em">${cur.length} daripada ${r.length} murid</p>`;
+        $('#st').innerHTML = tbl(cols, cur, AD ? (x, i) => x.aktif === 'Menunggu' ? `<button class="p" data-a="sl" data-i="${i}">Lulus</button><button class="d" data-a="sx" data-i="${i}">Tolak</button>` : x.aktif === 'Ditolak' ? `<button class="d" data-a="sp" data-i="${i}">Padam</button>` : `<button data-a="se" data-i="${i}">Sunting</button><button data-a="sj" data-id="${x.id}">Sejarah</button><button class="d" data-a="sp" data-i="${i}">Padam</button>` : null) + `<p class="em">${cur.length} daripada ${r.length} murid</p>`;
       };
       $('#sq').oninput = draw; $('#sk').onchange = draw; if (AD) $('#ss').onchange = draw; draw();
     };
@@ -2468,20 +2475,21 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
     V.spbt = async () => {
       const R = T.u.peranan, AD = R === 'Pentadbir' || !!T.u.spbt, IB = R === 'Ibu Bapa', bk = T.cfg.spbt || []; // AD: pengurusan SPBT (Pentadbir / Guru SPBT, semua kelas)
       const kf = IB ? [] : (await D('kafa.list')).filter(x => x.dj <= 5 && (AD || x.guruId === T.u.id));
+      const ED = AD || (!IB && kf.length > 0); // guru kelas boleh menanda murid kelas sendiri sahaja
       const gn = v => v.g ? `<span class="c ok">✔ diganti ${fd(v.g)} (${v.j === 'Bayar' ? 'bayar RM ' + (+v.m).toFixed(2) : 'buku baharu'})</span>` : '<span class="c no">belum diganti</span>';
       const st = v => v && v.a ? `<div class="sbc"><span class="c ok">✔ ${fd(v.a)}</span>${v.h ? `<span class="c no">⚠ hilang ${fd(v.h)}</span>${gn(v)}` : v.p ? `<span class="c bl">↩ ${fd(v.p)}</span>` : '<span class="c wa">belum pulang</span>'}</div>` : '<span class="em">—</span>';
-      $('#main').innerHTML = `<div class="bar"><h2>SPBT — Buku Teks</h2></div><p class="nt">✔ tarikh = buku diambil • ↩ tarikh = buku dipulangkan • ⚠ = buku hilang (kemudian ditanda <b>diganti</b> jika murid beri buku baharu atau membayar harga buku). ${AD ? 'Tekan <b>Kemas kini</b> pada murid untuk menanda buku yang diberi / dipulangkan.' : 'Paparan sahaja. Rekod dikemas kini oleh pentadbir.'}</p>
-        <div class="row">${IB ? '' : `<select id="sbk">${opt([['', 'Semua kelas'], ...kf.map(x => [x.id, kfl(x)])], '')}</select><input id="sbq" placeholder="Cari nama murid...">`}<input id="sby" type="number" value="${Y}"><button class="p" id="sbt">Muat</button>${IB ? '' : '<button id="sbx">CSV</button>'}${AD ? '<button data-a="sbb">✔ Tanda serentak satu kelas</button>' : ''}</div><div id="sbo"></div>`;
+      $('#main').innerHTML = `<div class="bar"><h2>SPBT — Buku Teks</h2></div><p class="nt">✔ tarikh = buku diambil • ↩ tarikh = buku dipulangkan • ⚠ = buku hilang (kemudian ditanda <b>diganti</b> jika murid beri buku baharu atau membayar harga buku). ${AD ? 'Tekan <b>Kemas kini</b> pada murid untuk menanda buku yang diberi / dipulangkan.' : ED ? 'Anda mengurus murid <b>kelas anda sahaja</b>: tekan <b>Kemas kini</b> untuk menanda buku diambil, dipulangkan, hilang atau diganti.' : IB ? 'Paparan sahaja.' : 'Anda belum ditetapkan sebagai guru kelas. Sila hubungi pentadbir.'}</p>
+        <div class="row">${IB ? '' : `<select id="sbk">${opt([['', AD ? 'Semua kelas' : 'Kelas saya'], ...kf.map(x => [x.id, kfl(x)])], '')}</select><input id="sbq" placeholder="Cari nama murid...">`}<input id="sby" type="number" value="${Y}"><button class="p" id="sbt">Muat</button>${IB ? '' : '<button id="sbx">CSV</button>'}${ED ? '<button data-a="sbb">✔ Tanda serentak satu kelas</button>' : ''}</div><div id="sbo"></div>`;
       let r = [], cur = [];
       const draw = () => {
         const q = IB ? '' : norm($('#sbq').value); cur = r.filter(x => !q || norm(x.nama + ' ' + x.noPel).includes(q));
         if (IB) { $('#sbo').innerHTML = r.length ? r.map(x => `<div class="card"><b>${esc(x.nama)}</b> <small>Kelas ${esc(x.kelasNama)}</small>${tbl([['n', 'Buku'], ['a', 'Diambil', y => y.v.a ? '✔ ' + fd(y.v.a) : '—'], ['p', 'Dipulangkan', y => y.v.h ? '<span class="c no">⚠ hilang ' + fd(y.v.h) + '</span>' : y.v.p ? '↩ ' + fd(y.v.p) : (y.v.a ? '<small>belum</small>' : '—')], ['g', 'Ganti', y => y.v.h ? gn(y.v) : '']], bk.map(n => ({ n, v: x.buku[n] || {} })))}</div>`).join('') : '<p class="em">Tiada rekod murid.</p>'; return; }
         const c = [['nama', 'Murid', x => esc(x.nama) + '<br><small>' + esc(x.noPel) + '</small>'], ['kelasNama', 'Kelas'], ...bk.map(n => [n, n, x => st(x.buku[n])]), ['r', 'Ringkasan', x => { const a = bk.filter(n => (x.buku[n] || {}).a).length, p = bk.filter(n => (x.buku[n] || {}).p).length; const h = bk.filter(n => (x.buku[n] || {}).h).length, g = bk.filter(n => (x.buku[n] || {}).g).length; return `<small>Diambil ${a}/${bk.length}<br>Pulang ${p}/${bk.length}${h ? '<br><b>Hilang ' + h + ' • Diganti ' + g + '</b>' : ''}</small>`; }]];
-        $('#sbo').innerHTML = tbl(c, cur, AD ? (x, i) => `<button class="p" data-a="sbe" data-i="${i}">Kemas kini</button>` : null);
+        $('#sbo').innerHTML = tbl(c, cur, ED ? (x, i) => `<button class="p" data-a="sbe" data-i="${i}">Kemas kini</button>` : null);
       };
       const ld = () => go(async () => { r = await call('spbt.list', { tahun: $('#sby').value, kelasKafa: IB ? '' : $('#sbk').value }); r.th = $('#sby').value; draw(); });
       $('#sbt').onclick = ld; if (!IB) { $('#sbq').oninput = draw; $('#sbk').onchange = ld; $('#sbx').onclick = () => csv('spbt-' + $('#sby').value, [['nama', 'Nama'], ['kelasNama', 'Kelas'], ...bk.flatMap((n, i) => [['a' + i, n + ' (ambil)'], ['p' + i, n + ' (pulang)'], ['h' + i, n + ' (hilang)'], ['g' + i, n + ' (ganti)'], ['j' + i, n + ' (cara ganti)'], ['m' + i, n + ' (bayaran RM)']])], cur.map(x => ({ nama: x.nama, kelasNama: x.kelasNama, ...Object.fromEntries(bk.flatMap((n, i) => [['a' + i, (x.buku[n] || {}).a || ''], ['p' + i, (x.buku[n] || {}).p || ''], ['h' + i, (x.buku[n] || {}).h || ''], ['g' + i, (x.buku[n] || {}).g || ''], ['j' + i, (x.buku[n] || {}).j || ''], ['m' + i, (x.buku[n] || {}).m || '']])) }))); }
-      ACT.sbb = () => { const kid = $('#sbk').value; if (!kid) return toast('Pilih satu kelas dahulu', 1); const c = kf.find(x => x.id === kid);
+      ACT.sbb = () => { const kid = $('#sbk').value || (kf.length === 1 ? kf[0].id : ''); if (!kid) return toast('Pilih satu kelas dahulu', 1); const c = kf.find(x => x.id === kid);
         form('Tanda serentak — ' + esc(kfl(c)), [{ t: 'note', l: 'Menanda <b>semua ' + bk.length + ' buku</b> bagi semua murid dalam kelas ini. Buku yang sudah ditanda tidak diubah. Pemulangan hanya untuk buku yang sudah diambil.' }, { k: 'jenis', l: 'Tindakan', t: 'select', o: [['a', 'Semua buku DIAMBIL'], ['p', 'Semua buku DIPULANGKAN']] }, { k: 'tarikh', l: 'Tarikh', t: 'date', v: td(), r: 1 }],
           async o => { const n = await call('spbt.bulk', { kelasKafa: kid, tahun: $('#sby').value, jenis: o.jenis, tarikh: o.tarikh }); toast(n + ' murid dikemas kini'); ld(); return true; }); };
       ACT.sbe = d => {
