@@ -627,6 +627,9 @@
     .nt{display:block;background:#fcfaf4;border:1px solid #e7dcbc;border-left:4px solid #b8860b;border-radius:6px;padding:10px 14px;margin:10px 0;font-size:13px;line-height:1.65;color:#2e2a1f;text-align:left;overflow-wrap:anywhere}
     .nt b{color:#1d1a12}.nt a{color:#0d3c75;font-weight:600}.nt button{margin:4px 4px 0 0}
     input.cari{display:block;width:100%;margin:0 0 12px;padding:11px 14px;font-size:15px;border:1px solid #b9cbe6;border-radius:10px;background:#fff}
+    .dsa{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#fff5f5;border:1px solid #f0c9c9;border-left:5px solid #c62828;border-radius:12px;padding:14px 16px;margin:0 0 14px}.dsa b{display:block;color:#8e1b1b}.dsa small{color:#6b4545}
+    .lcn{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#e53935;color:#fff;font-size:12px;font-weight:700;line-height:20px;font-style:normal;text-align:center}
+    .dsk{background:#fff;border:1px solid #dbe6f5;border-left:5px solid #1565c0;border-radius:12px;padding:14px 16px;margin:0 0 12px}.dsk.br{border-left-color:#c62828;background:#fffafa}.dsk header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.dsk header small{display:block;color:#566a85}.dsk p{margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.dsk .dst{background:#f4f8fd;border-radius:8px;padding:8px 10px}.dsk .dsb{background:#f3f9f5;border-radius:8px;padding:8px 10px}.dsk footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
     .jbk{display:flex;gap:10px;margin:10px 0}.jbk>div{flex:1 1 0;min-width:0;text-align:center;border:1px solid #c9d8ee;border-top:4px solid #0d3c75;background:#f4f8fd;border-radius:10px;padding:10px 6px}
     .jbk small{display:block;font-size:12px;font-weight:600;color:#566a85}.jbk b{display:block;font-size:22px;line-height:1.3;color:#0d3c75;white-space:nowrap}
     .jbk .sd{border-color:#cde4d5;border-top-color:#1f7a43;background:#f3f9f5}.jbk .sd b{color:#1f7a43}.jbk .bk{border-color:#f0c9c9;border-top-color:#c62828;background:#fdf4f4}.jbk .bk b{color:#c62828}
@@ -1393,7 +1396,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         .signup(payload);
     }
     /* Maklumat sistem untuk pengaki (footer). Tukar mengikut keperluan. */
-    const SYS = { versi: '1.36.0', kemaskini: '28 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
+    const SYS = { versi: '1.37.0', kemaskini: '28 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
     let LBL = {};
     const hakcipta = () => {
       const o = SYS.pemilik || (T.cfg && T.cfg.org) || (T.pub && T.pub.org) || '';
@@ -1407,6 +1410,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         { v: 'dash', l: 'Utama', i: 'home' },
         { g: 'Guru', i: 'guru', c: [['cuti', 'Cuti Guru'], ['ganti', 'Guru Ganti'], ['rph', 'RPH'], ['jdl', 'Jadual'], ['alw', 'Elaun'], ['blj', 'Resit Pembelian']] },
         { g: 'Murid', i: 'murid', c: [['stu', 'Pelajar'], ['att', 'Kehadiran'], ['jkafa', 'Jadual KAFA'], ['spbt', 'SPBT']] },
+        { v: 'dsp', l: 'Disiplin', i: 'dsp' },
         { g: 'Pentaksiran', i: 'nilai', c: [['prog', 'Kemajuan'], ['exam', 'Peperiksaan']] },
         { g: 'Kewangan', i: 'wang', c: [['bt', 'Buku Tunai'], ['bil', 'Yuran'], ['aging', 'Tunggakan'], ['pay', 'Bayaran']] },
         { g: 'Tetapan', i: 'set', c: [['kafa', 'Kelas KAFA'], ['cls', 'Mengaji & Tusyen'], ['users', 'Pengguna'], ['ann', 'Pengumuman'], ['aud', 'Audit'], ['pdpa', 'Permohonan Data']] }
@@ -1414,6 +1418,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       Guru: [
         { v: 'dash', l: 'Utama', i: 'home' },
         { g: 'Murid', i: 'murid', c: [['kafa', 'Kelas Saya'], ['stu', 'Murid Saya'], ['att', 'Kehadiran'], ['ganti', 'Guru Ganti'], ['emg', 'Kecemasan'], ['spbt', 'SPBT']] },
+        { v: 'dsp', l: 'Disiplin', i: 'dsp' },
         { g: 'Pentaksiran', i: 'nilai', c: [['prog', 'Kemajuan'], ['exam', 'Peperiksaan']] },
         { g: 'Urusan Saya', i: 'guru', c: [['rph', 'RPH'], ['jdl', 'Jadual'], ['cuti', 'Cuti'], ['alw', 'Elaun'], ['blj', 'Resit Pembelian'], ['pdpa', 'Data Saya']] },
         { g: 'Kewangan', i: 'wang', c: [['bil', 'Yuran'], ['pay', 'Bayaran']] },
@@ -1422,6 +1427,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       'Ibu Bapa': [
         { v: 'dash', l: 'Utama', i: 'home' },
         { g: 'Anak', i: 'murid', c: [['kid', 'Anak Saya'], ['jkafa', 'Jadual KAFA'], ['hadir', 'Kehadiran'], ['sej', 'Rekod Lepas'], ['spbt', 'Buku SPBT'], ['pdpa', 'Data Saya']] },
+        { v: 'dsp', l: 'Disiplin', i: 'dsp' },
         { g: 'Pentaksiran', i: 'nilai', c: [['kep', 'Keputusan'], ['kmj', 'Perkembangan']] },
         { v: 'bil', l: 'Kewangan', i: 'wang' },
         { v: 'ann', l: 'Pengumuman', i: 'ann' }
@@ -1435,6 +1441,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       wang: '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1"/>',
       ann: '<path d="M3 10v4a1 1 0 001 1h2l5 4V5L6 9H4a1 1 0 00-1 1z"/><path d="M15 9a3.5 3.5 0 010 6"/><path d="M17.5 6.5a7 7 0 010 11"/>',
       set: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+      dsp: '<path d="M12 3l8 3v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.5-8-9V6z"/><path d="M12 8v5"/><path d="M12 16h.01"/>',
       cv: '<path d="M6 9l6 6 6-6"/>'
     };
     const ico = k => `<svg class="si" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
@@ -1662,6 +1669,66 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
           ${d.anak.map(s => panel(esc(s.n), `<p><small>${esc([s.kf && 'KAFA ' + s.kf, ...s.kls].filter(Boolean).join(' • '))}</small></p><p>Kehadiran bulan ini <b>${s.h == null ? '-' : s.h + '%'}</b><br>${s.l ? `Terkini: ${esc(s.l.p)} — ${esc(s.l.t)} <small>(${esc(s.l.d)})</small>` : 'Belum ada rekod kemajuan'}</p><div class="qa2">${Bk('hadir', '📅 Kehadiran', s.id)}${Bk('kep', '🎓 Keputusan', s.id)}${Bk('kmj', '📈 Perkembangan', s.id)}</div>`)).join('') || panel('Anak saya', '<p class="em">Belum ada anak dipautkan pada akaun anda.<br>Pentadbir akan menetapkannya.</p>')}${ann}</div>`;
       }
       $('#main').innerHTML = `<div class="db">${kepala}${isi}</div>`;
+      if (T.u.peranan === 'Ibu Bapa') D('dsp.list').then(l => {
+        const n = lencanaDsp(l), db = $('#main .db .kss');
+        if (n && db && T.v === 'dash') db.insertAdjacentHTML('beforebegin', `<div class="dsa"><div><b>🔔 ${n} makluman disiplin / tingkah laku anak belum dibaca</b><small>Sila baca dan sahkan bahawa anda telah maklum.</small></div><button class="p" data-a="go" data-v="dsp">Baca sekarang</button></div>`);
+      }).catch(() => {});
+    };
+    /* ===== Disiplin & tingkah laku ===== */
+    const DSP_C = { 'Salah Laku': 'no', 'Aduan': 'wa', 'Perkembangan': 'ung', 'Pujian': 'ok' };
+    const lencanaDsp = l => { // bilangan belum dibaca pada menu ibu bapa
+      const n = l.filter(x => !x.dibaca).length;
+      document.querySelectorAll('nav a[data-v="dsp"]').forEach(a => { let b = a.querySelector('.lcn'); if (!n) { if (b) b.remove(); return; } if (!b) { a.insertAdjacentHTML('beforeend', '<em class="lcn"></em>'); b = a.querySelector('.lcn'); } b.textContent = n; });
+      return n;
+    };
+    const dspChip = x => `<span class="c ${DSP_C[x.jenis] || ''}">${esc(x.jenis)}</span>${x.tahap ? '<br><small>Tahap: ' + esc(x.tahap) + '</small>' : ''}`;
+    V.dsp = async () => {
+      const IB = T.u.peranan === 'Ibu Bapa', r = await D('dsp.list');
+      if (IB) {
+        lencanaDsp(r);
+        $('#main').innerHTML = `<h2>Disiplin &amp; Tingkah Laku</h2><p class="nt">Makluman daripada guru mengenai perkembangan, disiplin dan tingkah laku anak anda di sekolah. Tekan <b>Saya telah maklum</b> selepas membaca.</p>` + (r.length ? r.map((x, i) => `<article class="dsk${x.dibaca ? '' : ' br'}"><header><div><b>${esc(x.pelajar)}</b><small>${esc(tglM(x.tarikh))} • Direkod oleh ${esc(x.namaOleh)}</small></div><div>${dspChip(x)}</div></header><p>${esc(x.perkara)}</p>${x.tindakan ? `<p class="dst"><b>Tindakan / nasihat guru:</b> ${esc(x.tindakan)}</p>` : ''}${x.balas ? `<p class="dsb"><b>Maklum balas anda:</b> ${esc(x.balas)}</p>` : ''}<footer>${x.dibaca ? `<span class="c ok">✔ Telah dibaca ${esc(tglM(x.dibaca))}</span> <button data-a="dsm" data-i="${i}">Beri maklum balas</button>` : `<span class="c no">Belum disahkan</span> <button class="p" data-a="dsm" data-i="${i}">Saya telah maklum</button>`}</footer></article>`).join('') : '<p class="em">Tiada makluman setakat ini.</p>');
+        ACT.dsm = d => { const x = r[d.i]; form('Makluman — ' + esc(x.pelajar), [
+          { t: 'note', l: esc(x.jenis) + ' • ' + esc(tglM(x.tarikh)) },
+          { k: 'balas', l: 'Maklum balas kepada guru (pilihan)', t: 'textarea' }
+        ], async o => { await call('dsp.baca', { id: x.id, balas: o.balas }); segarSemua(); toast('Terima kasih. Guru dimaklumkan bahawa anda telah membaca'); V.dsp(); return true; }); };
+        return;
+      }
+      const s = (await D('stu.list')).filter(x => x.aktif === 'Ya').sort((a, z) => String(a.nama).localeCompare(z.nama));
+      const noWa = t => { let n = String(t || '').replace(/\D/g, ''); if (n[0] === '0') n = '6' + n; return n.length < 10 ? '' : n; };
+      const wa = x => { const n = noWa(x.telefon); return n ? `<a class="wab" href="https://wa.me/${n}?text=${encodeURIComponent('Assalamualaikum' + (x.namaIbu ? ' ' + x.namaIbu : '') + '. Makluman daripada Pusat KAFA mengenai anak tuan/puan, ' + x.pelajar + ' (' + x.jenis + ', ' + tglM(x.tarikh) + '). Sila log masuk portal dan buka menu Disiplin untuk membaca butiran. Terima kasih.')}" target="_blank" rel="noopener">WhatsApp</a>` : '<small class="wax">Tiada no. telefon</small>'; };
+      $('#main').innerHTML = `<div class="bar"><h2>Disiplin &amp; Tingkah Laku</h2><button class="p" data-a="dsn">+ Rekod Baharu</button></div>
+        <p class="nt">Rekod salah laku, aduan, perkembangan dan pujian. Ibu bapa dimaklumkan melalui portal dan e-mel; gunakan <b>WhatsApp</b> untuk peringatan tambahan. Lajur <b>Makluman ibu bapa</b> menunjukkan sama ada sudah dibaca.</p>
+        <div class="row"><select id="dsj" aria-label="Jenis">${opt([['', 'Semua jenis'], 'Salah Laku', 'Aduan', 'Perkembangan', 'Pujian'], '')}</select></div>${kotakCari('dsc')}<div id="dso"></div>`;
+      const lukis = () => {
+        const j = $('#dsj').value, l = r.filter(x => !j || x.jenis === j);
+        $('#dso').innerHTML = l.length ? tbl([['tarikh', 'Tarikh', x => esc(tglM(x.tarikh))], ['pelajar', 'Pelajar', x => esc(x.pelajar) + (x.kelas ? '<br><small>Darjah ' + esc(x.darjah) + ' • ' + esc(x.kelas) + '</small>' : '')], ['jenis', 'Jenis', dspChip], ['perkara', 'Perkara', x => esc(x.perkara) + (x.tindakan ? '<br><small><b>Tindakan:</b> ' + esc(x.tindakan) + '</small>' : '')], ['namaOleh', 'Direkod oleh'], ['dibaca', 'Makluman ibu bapa', x => !x.adaAkaun ? '<span class="c wa">Tiada akaun ibu bapa</span>' : x.dibaca ? '<span class="c ok">Dibaca ' + esc(tglM(x.dibaca)) + '</span>' + (x.balas ? '<br><small>“' + esc(x.balas) + '”</small>' : '') : '<span class="c no">Belum dibaca</span>']], l, x => { const i = r.indexOf(x); return wa(x) + (x.bolehUbah ? `<button data-a="dse" data-i="${i}">Sunting</button><button class="d" data-a="dsx" data-i="${i}">Padam</button>` : ''); }) : '<p class="em">Tiada rekod.</p>';
+        tapisNama($('#dsc'), '#dso');
+      };
+      const borang = x => {
+        if (!x && !s.length) return toast('Tiada murid dalam seliaan anda', 1);
+        form(x ? 'Sunting Rekod — ' + esc(x.pelajar) : 'Rekod Disiplin Baharu', [
+          ...(x ? [] : [{ t: 'html', l: `<label>Cari nama pelajar<input type="search" id="dcn" placeholder="Taip nama…" autocomplete="off"></label><label>Pelajar<select id="dpl"></select></label>` }]),
+          { k: 'jenis', l: 'Jenis rekod', t: 'select', o: ['Salah Laku', 'Aduan', 'Perkembangan', 'Pujian'], v: x ? x.jenis : 'Salah Laku' },
+          { k: 'tahap', l: 'Tahap (bagi salah laku / aduan)', t: 'select', o: ['Ringan', 'Sederhana', 'Serius'], v: x && x.tahap || 'Ringan' },
+          { k: 'tarikh', l: 'Tarikh kejadian', t: 'date', v: x ? x.tarikh : td(), r: 1 },
+          { k: 'perkara', l: 'Perkara / tingkah laku', t: 'textarea', v: x ? x.perkara : '' },
+          { k: 'tindakan', l: 'Tindakan guru / nasihat kepada ibu bapa (pilihan)', t: 'textarea', v: x ? x.tindakan : '' }
+        ], async o => {
+          const pelajarId = x ? x.pelajarId : $('#dpl').value;
+          if (!pelajarId) throw new Error('Sila pilih pelajar');
+          const h = await call('dsp.save', Object.assign(o, { id: x ? x.id : '', pelajarId }));
+          segarSemua(); toast(!h.adaAkaun ? 'Disimpan. Murid ini belum ada akaun ibu bapa: hubungi melalui WhatsApp / telefon' : h.emel ? 'Disimpan. Ibu bapa dimaklumkan' : 'Disimpan. Ibu bapa akan melihatnya dalam portal (e-mel tidak dihantar)'); V.dsp(); return true;
+        });
+        if (!x) {
+          const isi = () => { const q = $('#dcn').value.trim().toLowerCase(), l = s.filter(y => !q || String(y.nama).toLowerCase().includes(q)); $('#dpl').innerHTML = opt([['', l.length ? '— Pilih pelajar (' + l.length + ') —' : 'Tiada nama sepadan'], ...l.map(y => [y.id, y.nama])], l.length === 1 ? l[0].id : ''); };
+          $('#dcn').oninput = isi; isi();
+        }
+      };
+      ACT.dsn = () => borang(null);
+      ACT.dse = d => borang(r[d.i]);
+      ACT.dsx = d => { const x = r[d.i]; form('Padam Rekod', [{ t: 'note', c: 'am', l: 'Padam rekod <b>' + esc(x.jenis) + '</b> bagi <b>' + esc(x.pelajar) + '</b> (' + esc(tglM(x.tarikh)) + ')? Rekod akan hilang daripada paparan guru dan ibu bapa.' }], async () => { await call('dsp.del', { id: x.id }); segarSemua(); toast('Rekod dipadam'); V.dsp(); return true; }); };
+      $('#dsj').onchange = lukis; $('#dsc').oninput = () => tapisNama($('#dsc'), '#dso');
+      lukis();
     };
     ACT.rf = () => go(async () => {
       if (T.u.peranan === 'Pentadbir') await call('segar.run'); // termasuk suntingan terus di Google Sheet
@@ -2026,7 +2093,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         tapisNama($('#fcari'), '#bo');
         if (R === 'Guru') {
           cm = await D('cash.list');
-          $('#tm').innerHTML = cm.length ? '<h3 style="margin-top:22px">Rekod tunai saya</h3><p class="nt">Rekod berstatus Menunggu akan disahkan oleh pentadbir selepas wang diserahkan.</p>' + tbl([['tarikh', 'Tarikh'], ['pelajar', 'Pelajar'], ['bulan', 'Tempoh', tpm], ['jumlah', 'Jumlah', x => RM(x.jumlah)], ['status', 'Status', x => chip(x.status)], ['catatan', 'Catatan', x => esc(x.catatan || '')]], cm, (x, i) => x.status === 'Menunggu' ? `<button class="d" data-a="tc" data-i="${i}">Batal</button>` : '') : '';
+          $('#tm').innerHTML = cm.length ? '<h3 style="margin-top:22px">Rekod tunai saya</h3><p class="nt">Rekod berstatus Menunggu akan disahkan oleh pentadbir selepas wang diserahkan.</p>' + tbl([['tarikh', 'Tarikh', x => esc(tglM(x.tarikh))], ['pelajar', 'Pelajar'], ['bulan', 'Tempoh', tpm], ['jumlah', 'Jumlah', x => RM(x.jumlah)], ['status', 'Status', x => chip(x.status)], ['catatan', 'Catatan', x => esc(x.catatan || '')]], cm, (x, i) => x.status === 'Menunggu' ? `<button class="d" data-a="tc" data-i="${i}">Batal</button>` : '') : '';
         }
       });
       /* Buka / tahan pembayaran ibu bapa mengikut tahun & program (seperti keputusan peperiksaan) */
