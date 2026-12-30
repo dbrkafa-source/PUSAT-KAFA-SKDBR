@@ -459,6 +459,8 @@
     .u-gh{margin:18px 0 8px;color:#0d2f5c;font-size:16px;display:flex;align-items:baseline;gap:8px;padding-bottom:6px;border-bottom:2px solid #c9a227}.u-gh small{font-size:12.5px;color:#566a85;font-weight:600}
     .ysek{background:#fff;border:1px solid #dbe6f5;border-top:4px solid #c9a227;border-radius:14px;padding:14px;margin:0 0 20px;box-shadow:0 2px 10px rgba(13,59,118,.06)}.ysek.mg{border-top-color:#1565c0}
     .ysek>header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}.ysek>header h3{margin:0;font-size:18px;color:#0d3b76}.ysek>header small{color:#566a85}
+    .tgk{border:1px solid #f0d9a8;border-left:4px solid #b7791f;background:#fffaf0;border-radius:12px;padding:12px 16px;margin:0 0 14px}.tgk h3{margin:0 0 6px;font-size:15px;color:#8a5a0b}
+    .tgb{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 0;border-top:1px solid #f3e6c8}.tgb small{display:block;color:#6b5b3a}.tgb strong{color:#c62828;white-space:nowrap}
     .ysek h4{margin:16px 0 8px;font-size:14px;color:#0d3b76;text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid #e3ecf8;padding-bottom:6px}
     .ytb .tw{max-height:430px;overflow:auto}.ytb thead th{position:sticky;top:0;background:#eaf2fd;z-index:1}
     #ysb td,#ysb th{padding:6px 10px}#ysb td button{font-size:12px;padding:4px 10px}#ysb>button{margin:0 4px 8px 0}
@@ -897,7 +899,12 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
     /* WhatsApp (pautan wa.me, tiada API): mesej siap isi untuk peringatan yuran */
     const tpm = x => x.program === 'Tahunan' ? 'Yuran Tahunan ' + x.tahun : M[x.bulan - 1] + ' ' + x.tahun;
     const baki = x => Math.max(0, (+x.jumlah || 0) - (+x.dibayar || 0));
-    const tanda = x => x.item && x.item.length > 1 ? x.item.map(k => (k.st === 'Dibayar' ? '✅ ' : k.st ? '⏳ ' : '') + esc(k.n) + ' ' + RM(k.j)) : (x.butiran || []).map(k => esc(k[0]) + ' ' + RM(k[1]));
+    const nmI = s => String(s).replace(/: RM[\d.]+\)$/, ')'); // nama ansuran tanpa amaun
+    const tanda = x => x.item && x.item.length > 1 ? x.item.map(k => (k.st === 'Dibayar' ? '✅ ' : k.st ? '⏳ ' : '') + esc(nmI(k.n)) + ' ' + RM(k.j)) : (x.butiran || []).map(k => esc(k[0]) + ' ' + RM(k[1]));
+    /* Yuran tertunggak (bil dibayar sebahagian) & rekod peringatan */
+    const ingatL = x => { try { const a = JSON.parse(x.ingat || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+    const tertunggak = l => l.filter(x => x.status === 'Separa' && baki(x) > 0);
+    const notaTgk = r => { const l = tertunggak(r); return l.length ? `<section class="tgk"><h3>Peringatan Yuran Tertunggak</h3>${l.map(x => `<div class="tgb"><div><b>${esc(x.pelajar)}</b> — ${esc(tpm(x))}<br><small>Telah dibayar ${RM(x.dibayar)} daripada ${RM(x.jumlah)} • Tarikh akhir ${esc(tglM(x.akhir))}</small>${ingatL(x).length ? `<small>Rekod peringatan: ${ingatL(x).slice(-3).map(g => esc(tglM(g.t)) + ' (' + esc(g.c) + ')').join(' • ')}</small>` : ''}</div><strong>Baki ${RM(baki(x))}</strong></div>`).join('')}</section>` : ''; };
     const pcn = x => { const l = tanda(x); return l.length ? '<small class="pcn">' + l.join('<br>') + '</small>' : ''; };
     const yuranJulat = () => { const a = (T.cfg && T.cfg.yuranJumlah) || [], lo = Math.min(...a), hi = Math.max(...a); return !a.length ? RM((T.cfg || {}).yuranTahunan) : lo === hi ? RM(lo) : RM(lo) + ' hingga ' + RM(hi); };
     const yuranRingkas = () => ((T.cfg && T.cfg.yuranItem) || []).map(x => esc(x.n) + ' ' + RM(x.j) + (x.d.length === (T.cfg.yuranJumlah || []).length ? '' : ' (Darjah ' + x.d.join(', ') + ')')).join(', ') + ' • Jumlah: ' + ((T.cfg && T.cfg.yuranJumlah) || []).map((v, i) => 'D' + (i + 1) + ' ' + RM(v)).join(', ');
@@ -950,7 +957,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       const c = T.cfg || {}, bi = bankInfo(c.bank), due = r.filter(x => x.status === 'Belum Bayar' || x.status === 'Separa'), tot = due.reduce((s, x) => s + baki(x), 0);
       const jad = bi.akaun ? `<tr><th>Bank</th><td>${esc(bi.bank)}</td></tr><tr><th>No. Akaun</th><td><span class="nak">${esc(bi.akaun)}</span><button type="button" data-a="salin" data-v="${esc(bi.akaun)}">Salin</button></td></tr><tr><th>Nama Akaun</th><td>${esc(bi.nama)}</td></tr>` : `<tr><th>Akaun</th><td>${esc(bi.asal)}</td></tr>`;
       const cara = `<section class="ypm"><h3>Maklumat Pembayaran Yuran</h3><div class="ypb"><table class="ypt">${jad}</table>${c.qr ? `<img class="qr" src="${esc(c.qr)}" alt="DuitNow QR">` : ''}
-        <h4>Cara Pembayaran</h4><ol><li>Buat pindahan ke akaun di atas.</li><li>Tekan <b>Bayar Sekarang</b>, pilih bayaran <b>sepenuhnya</b>, <b>sebahagian</b> atau tandakan ✅ <b>item</b> yang dibayar, kemudian muat naik bukti pindahan.</li><li>Resit rasmi dikeluarkan selepas pengesahan pentadbir.</li></ol></div>
+        <h4>Cara Pembayaran</h4><ol><li>Buat pindahan ke akaun di atas.</li><li>Tekan <b>Bayar Sekarang</b>, pilih bayaran <b>sepenuhnya</b> atau tandakan ✅ <b>item</b> yang dibayar, kemudian tekan <b>Simpan</b> (bukti pindahan boleh dilampirkan jika ada).</li><li>Resit rasmi dikeluarkan selepas pengesahan pentadbir.</li></ol></div>
         <footer>Bayaran <b>tunai</b> boleh diserahkan kepada guru kelas atau pentadbir.</footer></section>`;
       const sum = due.length ? `<p class="nt ysm"><span><b>Bil belum dijelaskan:</b> ${due.length}</span><span><b>Jumlah baki:</b> ${RM(tot)}</span></p>` : '';
       const kad = r.map((x, i) => { const bl = x.status === 'Belum Bayar' || x.status === 'Separa', l = tanda(x);
@@ -958,7 +965,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       const tahan = due.filter(x => x.tutup && !x.belum && !x.lewat), semuaTahan = due.length && due.every(x => x.tutup); // pembayaran ditahan oleh pentadbir / di luar sesi
       const nSesi = (due.some(x => x.belum) ? '<p class="nt am">⏳ Ada bil yang <b>belum dibuka untuk bayaran</b>. Lihat tarikh mula pada bil.</p>' : '') + (due.some(x => x.lewat) ? '<p class="nt am">⛔ Ada bil yang <b>tempoh bayarannya telah tamat</b>. Sila hubungi pihak pusat.</p>' : '')
       const nTahan = tahan.length ? `<p class="nt am">⏳ <b>Pembayaran yuran ${[...new Set(tahan.map(x => (x.program === 'Tahunan' ? 'KAFA' : x.program === 'UPKK' ? 'Tusyen' : x.program) + ' ' + x.tahun))].join(', ')} belum dibuka</b> oleh pihak pusat. Anda boleh melihat bil, tetapi <b>jangan buat pembayaran dahulu</b> sehingga dimaklumkan.</p>` : '';
-      return nTahan + nSesi + (semuaTahan ? '' : cara) + sum + (kad || '<p class="em">Tiada bil untuk tempoh ini.</p>');
+      return notaTgk(r) + nTahan + nSesi + (semuaTahan ? '' : cara) + sum + (kad || '<p class="em">Tiada bil untuk tempoh ini.</p>');
     };
     /* ===== Slip laporan pelajar: imej kad rasmi sebagai latar, nilai ditindih mengikut kedudukan ===== */
     const kad = (st, rec, guru) => {
@@ -1150,7 +1157,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       $('#as').onclick = () => go(async () => { const n = await call('parent.children', { id: ibu.id, lulus: !!lulus, ids: [...document.querySelectorAll('#al input:checked')].map(x => x.value) }); segarSemua(); $('#dlg').close(); toast((lulus ? 'Akaun diluluskan. ' : '') + n + ' anak disimpan'); show(T.v); });
     });
     ACT.bt = () => form('Jana Yuran Tahunan', [
-      { t: 'note', l: 'Yuran tahunan dijana untuk setiap murid aktif yang ada kelas KAFA mengikut <b>Tetapan Harga Yuran</b> semasa: ' + yuranRingkas() + '. Ibu bapa boleh membayar sepenuhnya, sebahagian atau mengikut item yang ditanda. Murid yang sudah ada bil bagi tahun itu dilangkau; bil yang belum dibayar sama sekali akan dibetulkan mengikut harga semasa.' },
+      { t: 'note', l: 'Yuran tahunan dijana untuk setiap murid aktif yang ada kelas KAFA mengikut <b>Tetapan Harga Yuran</b> semasa: ' + yuranRingkas() + '. Ibu bapa boleh membayar sepenuhnya atau mengikut item yang ditanda. Murid yang sudah ada bil bagi tahun itu dilangkau; bil yang belum dibayar sama sekali akan dibetulkan mengikut harga semasa.' },
       { k: 'tahun', l: 'Tahun', t: 'number', v: Y, r: 1 }, { k: 'akhir', l: 'Tarikh akhir bayaran', t: 'date', v: Y + '-12-31', r: 1 }
     ], async o => { const n = await call('yuran.tahunan', o); toast(n + ' bil yuran tahunan dijana'); show(T.v); return true; });
     /* Urus murid secara berkumpulan: admin letakkan murid pada kelas KAFA / Mengaji / Tusyen */
@@ -1362,7 +1369,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         .signup(payload);
     }
     /* Maklumat sistem untuk pengaki (footer). Tukar mengikut keperluan. */
-    const SYS = { versi: '1.31.0', kemaskini: '28 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
+    const SYS = { versi: '1.33.0', kemaskini: '28 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
     let LBL = {};
     const hakcipta = () => {
       const o = SYS.pemilik || (T.cfg && T.cfg.org) || (T.pub && T.pub.org) || '';
@@ -1908,11 +1915,21 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       $('#main').innerHTML = `
         <div class="bar"><h2>Yuran</h2>${AD ? '<span><button data-a="rm">Hantar Peringatan</button> <button class="d" data-a="bpd">Padam Yuran Tersalah Jana</button></span>' : ''}</div>
         ${GU ? `<p class="nt">Senarai yuran <b>KAFA (yuran tahunan)</b>, <b>Mengaji</b> dan <b>Tusyen</b> bagi murid di bawah seliaan anda${T.u.bendahari ? ' (sebagai Guru Bendahari: semua murid)' : ''} — sudah bayar, separa, menunggu pengesahan atau belum bayar. ${T.u.bendahari ? 'Jika ibu bapa membayar tanpa memuat naik bukti (tunai, pindahan, cek), tekan <b>✔ Tanda Sudah Bayar</b> pada bil tersebut; resit / bukti boleh dilampirkan (pilihan).' : 'Jika ibu bapa membayar <b>tunai</b> kepada anda, tekan <b>Rekod Tunai</b> pada bil murid tersebut; rekod akan disahkan oleh pentadbir / bendahari selepas wang diserahkan, kemudian resit dikeluarkan kepada ibu bapa.'}</p><div id="gsum"></div>` : ''}
-        <div id="fr"><select id="fb"${R === 'Ibu Bapa' ? ' hidden' : ''}>${mOpt('', 1)}</select>${GU ? `<select id="fpg" aria-label="Program">${opt([['', 'Semua program'], ['Tahunan', 'KAFA (yuran tahunan)'], ['Mengaji', 'Mengaji'], ['UPKK', 'Tusyen']], T.fpg || '')}</select>` : ''}<input id="fy" type="number" value="${Y}" aria-label="Tahun"><select id="fs">${opt([['', 'Semua status'], 'Belum Bayar', 'Separa', 'Menunggu Pengesahan', 'Sudah Bayar'], '')}</select><button class="p" id="ft">Tapis</button><button id="fx">CSV</button></div><div id="bo"></div><div id="tm"></div>`;
-      const c = [['pelajar', 'Pelajar'], GU ? ['program', 'Program', x => x.program === 'Tahunan' ? 'KAFA' + (x.darjah ? '<br><small>Darjah ' + esc(x.darjah) + '</small>' : '') : x.program === 'UPKK' ? 'Tusyen' : esc(x.program)] : ['program', 'Program'], ['bulan', 'Tempoh', tpm], ['jumlah', 'Jumlah', x => RM(x.jumlah) + (x.status === 'Separa' ? '<br><small>dibayar ' + RM(x.dibayar) + '</small>' : '') + pcn(x)], ['akhir', 'Akhir', x => esc(tglM(x.akhir))], ['status', 'Status', x => chip(x.status)]];
+        <div id="fr"><select id="fb"${R === 'Ibu Bapa' ? ' hidden' : ''}>${mOpt('', 1)}</select>${GU ? `<select id="fpg" aria-label="Program">${opt([['', 'Semua program'], ['Tahunan', 'KAFA (yuran tahunan)'], ['Mengaji', 'Mengaji'], ['UPKK', 'Tusyen']], T.fpg || '')}</select>` : ''}<input id="fy" type="number" value="${Y}" aria-label="Tahun"><select id="fs">${opt([['', 'Semua status'], 'Belum Bayar', 'Separa', 'Menunggu Pengesahan', 'Sudah Bayar'], '')}</select>${KW ? '<select id="fdj" aria-label="Darjah"></select><select id="fkl" aria-label="Kelas"></select>' : ''}<button class="p" id="ft">Tapis</button><button id="fx">CSV</button></div><div id="bo"></div><div id="tm"></div>`;
+      const c = [['pelajar', 'Pelajar', x => esc(x.pelajar) + (KW && x.kafaKelas ? '<br><small>Darjah ' + esc(x.kafaDj) + ' • ' + esc(x.kafaKelas) + '</small>' : '')], GU ? ['program', 'Program', x => x.program === 'Tahunan' ? 'KAFA' + (x.darjah ? '<br><small>Darjah ' + esc(x.darjah) + '</small>' : '') : x.program === 'UPKK' ? 'Tusyen' : esc(x.program)] : ['program', 'Program'], ['bulan', 'Tempoh', tpm], ['jumlah', 'Jumlah', x => RM(x.jumlah) + (x.status === 'Separa' ? '<br><small>dibayar ' + RM(x.dibayar) + '</small>' : '') + pcn(x)], ['akhir', 'Akhir', x => esc(tglM(x.akhir))], ['status', 'Status', x => chip(x.status)]];
       let r = [], cm = [];
+      /* Senarai Darjah & Kelas KAFA (pentadbir / bendahari): pilihan kekal semasa paparan disegarkan */
+      const tapisKelas = l => {
+        const dj = String(T.fdj || ''), kl = T.fkl || '', K = {};
+        l.forEach(x => { if (x.kafaId) K[x.kafaId] = { dj: x.kafaDj, nama: x.kafaKelas }; });
+        const ids = Object.keys(K).filter(i => !dj || String(K[i].dj) === dj).sort((a, z) => K[a].dj - K[z].dj || String(K[a].nama).localeCompare(K[z].nama));
+        $('#fdj').innerHTML = opt([['', 'Semua darjah'], ...[1, 2, 3, 4, 5].map(n => [String(n), 'Darjah ' + n])], dj);
+        $('#fkl').innerHTML = opt([['', 'Semua kelas'], ...ids.map(i => [i, (dj ? '' : 'D' + K[i].dj + ' • ') + K[i].nama]), ...(kl && !ids.includes(kl) ? [[kl, 'Kelas dipilih (tiada bil)']] : [])], kl);
+        return l.filter(x => (!dj || String(x.kafaDj) === dj) && (!kl || x.kafaId === kl));
+      };
       const ld = () => go(async () => {
         r = await D('bil.list', { bulan: $('#fb').value, tahun: $('#fy').value, status: $('#fs').value });
+        if (KW) r = tapisKelas(r);
         if (GU) { // ringkasan & tapisan program (paparan guru sahaja)
           T.fpg = $('#fpg').value; if (T.fpg) r = r.filter(x => x.program === T.fpg);
           const n = st => r.filter(x => x.status === st), jum = l => l.reduce((a, x) => a + (+x.jumlah || 0), 0), dib = l => l.reduce((a, x) => a + (x.status === 'Sudah Bayar' ? +x.jumlah || 0 : +x.dibayar || 0), 0);
@@ -1928,12 +1945,16 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
           const kafa = r.filter(x => x.program === 'Tahunan'), lain = r.filter(x => x.program !== 'Tahunan'), bulan = $('#fb').value, abj = (a, z) => String(a.pelajar).localeCompare(String(z.pelajar));
           kafa.sort((a, z) => (+a.darjah || 9) - (+z.darjah || 9) || abj(a, z)); lain.sort((a, z) => a.tahun - z.tahun || a.bulan - z.bulan || String(a.program).localeCompare(z.program) || abj(a, z)); r = [...kafa, ...lain];
           const jad = (l, mula, kosong) => l.length ? `<div class="ytb">${tbl(c, l, (x, i) => act(x, i + mula))}</div>` : `<p class="em">${kosong}</p>`;
+          const tg = tertunggak(r);
+          const jtg = !tg.length ? '<p class="em">Tiada yuran yang dibayar sebahagian bagi tapisan ini.</p>' : tbl([['pelajar', 'Murid'], ['bulan', 'Yuran', x => esc(perkara(x))], ['dibayar', 'Dibayar', x => RM(x.dibayar) + '<br><small>daripada ' + RM(x.jumlah) + '</small>'], ['jumlah', 'Baki', x => '<b>' + RM(baki(x)) + '</b>'], ['ingat', 'Peringatan terakhir', x => { const g = ingatL(x).pop(); return g ? esc(tglM(g.t)) + '<br><small>' + esc(g.c) + ' • ' + ingatL(x).length + ' rekod</small>' : '<small>Belum ada</small>'; }]], tg, x => { const k = r.indexOf(x); return `<span data-tg="${k}">${wa(x)}</span><button data-a="tge" data-i="${k}">E-mel</button><button data-a="tgr" data-i="${k}">Rekod</button>`; });
           $('#bo').innerHTML = `
             <section class="ysek"><header><div><h3>Yuran KAFA</h3><small>Yuran tahunan murid kelas KAFA</small></div><span>${AD ? '<button class="p" data-a="bt">Jana Yuran Tahunan</button> ' : ''}<button data-a="yh">Tetapan Harga Yuran</button></span></header>
               <div id="yvK" class="yvis"></div><div class="ysub"><h4>Senarai bil KAFA (${kafa.length})</h4><button class="wab" data-a="wak">Peringatan WhatsApp: Semua Belum Bayar</button></div><div id="waK"></div>${jad(kafa, 0, bulan ? 'Yuran tahunan tidak mengikut bulan. Pilih "Semua bulan" untuk melihatnya.' : 'Tiada bil KAFA bagi tapisan ini.')}</section>
             <section class="ysek mg"><header><div><h3>Yuran Mengaji &amp; Tusyen UPKK</h3><small id="ysem">Yuran bulanan kelas Mengaji dan Tusyen</small></div>${AD ? '<span><button class="p" data-a="bg">Jana Bil Bulanan</button> <button data-a="ycfg">Tetapan Yuran Mengaji &amp; Tusyen</button></span>' : ''}</header>
-              <div id="yvis" class="yvis"></div><h4>Sesi bayaran bulanan</h4><div id="ysb"><p class="em">Memuatkan…</p></div><div class="ysub"><h4>Senarai bil Mengaji &amp; Tusyen (${lain.length})</h4><button class="wab" data-a="sbw">Peringatan WhatsApp: Semua Belum Bayar</button></div><div id="ysw"></div>${jad(lain, kafa.length, 'Tiada bil Mengaji / Tusyen bagi tapisan ini.')}</section>`;
+              <div id="yvis" class="yvis"></div><h4>Sesi bayaran bulanan</h4><div id="ysb"><p class="em">Memuatkan…</p></div><div class="ysub"><h4>Senarai bil Mengaji &amp; Tusyen (${lain.length})</h4><button class="wab" data-a="sbw">Peringatan WhatsApp: Semua Belum Bayar</button></div><div id="ysw"></div>${jad(lain, kafa.length, 'Tiada bil Mengaji / Tusyen bagi tapisan ini.')}</section>
+            <section class="ysek tg"><header><div><h3>Yuran Tertunggak (Bayaran Sebahagian)</h3><small>Peringatan yang dihantar direkodkan dan boleh dilihat oleh ibu bapa</small></div>${tg.length ? '<span><button data-a="tga">E-mel Peringatan: Semua</button></span>' : ''}</header>${jtg}</section>`;
           visYuran(); sesiYuran(); yuranSemasa();
+          $('#bo').querySelectorAll('[data-tg] a.wab').forEach(a => a.addEventListener('click', () => { const b = r[a.closest('[data-tg]').dataset.tg]; call('tgk.ingat', { id: b.id, cara: 'WhatsApp' }).then(() => { segarSemua(); setTimeout(ld, 300); }).catch(e => toast(e.message, 1)); }));
         }
         if (R === 'Guru') {
           cm = await D('cash.list');
@@ -1950,6 +1971,10 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       /* Yuran bulanan semasa dipaparkan & diubah di sini sahaja */
       const yuranSemasa = async () => { const c = await call('alw.cfg.get'), el = $('#ysem'); if (el) el.textContent = 'Yuran semasa: Mengaji ' + (c.mengaji ? RM(c.mengaji) : 'belum ditetapkan') + ' • Tusyen ' + (c.upkk ? RM(c.upkk) : 'belum ditetapkan') + ' (sebulan)'; };
       ACT.ycfg = () => tetapanYuran(ld);
+      const emelTgk = ids => go(async () => { const h = await call('tgk.ingat', { ids, cara: 'E-mel' }); segarSemua(); toast(h.n + ' peringatan e-mel dihantar' + (h.langkau ? ' • ' + h.langkau + ' tidak dihantar (tiada e-mel / ditahan)' : ''), !h.n); ld(); });
+      ACT.tge = d => emelTgk([r[d.i].id]);
+      ACT.tga = () => emelTgk(tertunggak(r).map(x => x.id));
+      ACT.tgr = d => { const x = r[d.i], l = ingatL(x).slice().reverse(); info('Rekod Peringatan — ' + esc(x.pelajar), `<p class="nt">${esc(perkara(x))} • Baki <b>${RM(baki(x))}</b></p>` + (l.length ? tbl([['t', 'Tarikh', g => esc(tglM(g.t))], ['c', 'Cara'], ['o', 'Oleh']], l) : '<p class="em">Belum ada peringatan.</p>')); };
       /* Sesi bayaran bulanan: pentadbir / bendahari menetapkan tarikh mula & tamat bayar */
       let sx = null;
       const sesiYuran = async () => {
@@ -1962,9 +1987,9 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       const perkara = b => b.program === 'Tahunan' ? 'Yuran Tahunan KAFA ' + b.tahun : (b.program === 'UPKK' ? 'Tusyen UPKK' : b.program) + ' ' + M[b.bulan - 1] + ' ' + b.tahun;
       /* Peringatan pukal: satu baris setiap keluarga, KAFA atau Mengaji & Tusyen */
       const senaraiWA = (jenis, bl, el) => go(async () => {
-        const th = +$('#fy').value || Y, h = await call('sesiwa.list', { jenis, tahun: th, bulan: bl || '' }), l = h.senarai, kunci = g => jenis + '|' + bl + '|' + g.parentId;
+        const th = +$('#fy').value || Y, h = await call('sesiwa.list', { jenis, tahun: th, bulan: bl || '', darjah: T.fdj || '', kelas: T.fkl || '' }), l = h.senarai, kunci = g => jenis + '|' + bl + '|' + g.parentId;
         const mesej = g => `Assalamualaikum${g.nama ? ' ' + g.nama : ''}. Peringatan bayaran yuran:\n${g.bil.map(b => `• ${b.pelajar} — ${perkara(b)}: ${RM(b.baki)} (${b.lewat ? 'tempoh telah tamat ' : 'tarikh akhir '}${tglM(b.akhir)})`).join('\n')}\nJumlah: ${RM(g.jumlah)}\n${g.bil.some(b => !b.lewat) ? 'Sila buat pembayaran melalui portal' : 'Sila hubungi pihak pusat'}. Terima kasih. - ${T.cfg.org}`;
-        const ada = l.filter(g => noWa(g.telefon)).length, tajuk = jenis === 'kafa' ? 'Yuran KAFA ' + th : 'Mengaji & Tusyen ' + (bl ? M[bl - 1] + ' ' : '') + th;
+        const ada = l.filter(g => noWa(g.telefon)).length, kls = T.fkl ? $('#fkl').selectedOptions[0].text.replace(/^D\d • /, '') : '', tajuk = (jenis === 'kafa' ? 'Yuran KAFA ' + th : 'Mengaji & Tusyen ' + (bl ? M[bl - 1] + ' ' : '') + th) + (T.fdj ? ' — Darjah ' + T.fdj : '') + (kls ? ' — ' + kls : '');
         $(el).innerHTML = `<h4>Peringatan WhatsApp — ${esc(tajuk)}</h4>` + (l.length
           ? `<p class="nt">${l.length} keluarga belum membayar (${ada} mempunyai no. telefon). Satu mesej merangkumi semua anak. Tekan <b>Buka seterusnya</b>, hantar di WhatsApp, kemudian kembali ke sini untuk yang berikutnya.</p><div class="wabar"><button class="wab" data-a="wan" data-o="${el}">Buka seterusnya</button> <button data-a="wat" data-o="${el}">Tutup senarai</button></div><div class="ytb">` + tbl([['bil', 'Murid', g => g.bil.map(b => esc(b.pelajar) + (b.program === 'Tahunan' ? '' : ' <small>' + (b.program === 'UPKK' ? 'Tusyen' : 'Mengaji') + ' ' + M[b.bulan - 1] + '</small>')).join('<br>')], ['nama', 'Ibu Bapa / Waris', g => esc(g.nama || '—')], ['jumlah', 'Baki', g => RM(g.jumlah)], ['wa', 'Peringatan', g => noWa(g.telefon) ? `<a class="wab${dihantar.has(kunci(g)) ? ' sdh' : ''}" data-k="${esc(kunci(g))}" href="https://wa.me/${noWa(g.telefon)}?text=${encodeURIComponent(mesej(g))}" target="_blank" rel="noopener">${dihantar.has(kunci(g)) ? 'Telah dibuka' : 'WhatsApp'}</a>` : '<span class="em">Tiada no. telefon</span>']], l) + '</div>'
           : `<p class="em">${h.ditahan ? h.ditahan + ' bil belum boleh diingatkan kerana pembayaran DITAHAN atau sesi belum dibuka. Buka pembayaran dahulu.' : 'Tiada bil belum bayar untuk diingatkan.'}</p>`);
@@ -1996,62 +2021,59 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       ACT.yvs = d => go(async () => { const th = $('#fy').value, b = d.b === '1', l = YP.find(g => g[0] === d.g)[1];
         await call('yuran.vis.set', { tahun: th, program: d.g, buka: b }); segarSemua(); toast(b ? 'Pembayaran ' + l + ' ' + th + ' DIBUKA kepada ibu bapa' : 'Pembayaran ' + l + ' ' + th + ' DITAHAN'); ld(); });
       $('#ft').onclick = ld; if (GU) $('#fpg').onchange = ld;
-      $('#fx').onclick = () => csv('yuran', c.map(x => [x[0], x[1]]), r);
+      if (KW) { $('#fdj').onchange = () => { T.fdj = $('#fdj').value; T.fkl = ''; ld(); }; $('#fkl').onchange = () => { T.fkl = $('#fkl').value; ld(); }; }
+      $('#fx').onclick = () => csv('yuran', c.map(x => [x[0], x[1]]).concat(KW ? [['kafaDj', 'Darjah'], ['kafaKelas', 'Kelas KAFA']] : []), r);
       ACT.by = d => {
         const b = r[d.i], bk = baki(b), c = T.cfg || {}, bi = bankInfo(c.bank);
         const it = b.item && b.item.length ? b.item : [{ n: tpm(b), j: bk, st: '' }], ada = it.filter(x => !x.st), banyak = it.length > 1;
         const tajuk = b.program === 'Tahunan' ? (b.darjah ? 'Darjah ' + b.darjah + ' • ' : '') + 'Yuran Tahunan ' + b.tahun : 'Yuran ' + (b.program === 'UPKK' ? 'Tusyen UPKK' : b.program) + ' • ' + M[b.bulan - 1] + ' ' + b.tahun;
         const pil = (v, t, k, on) => `<label class="pbo"><input type="radio" name="pb" value="${v}"${on ? ' checked' : ''}><span><b>${t}</b><small>${k}</small></span></label>`;
-        const baris = it.map((x, k) => `<label class="itm${x.st ? ' sdh' : ''}${x.st === 'Menunggu' ? ' tg' : ''}"><input type="checkbox" class="itc" value="${k}"${x.st ? ' checked disabled' : ''}><span>${esc(x.n)}${x.st ? '<em>' + (x.st === 'Dibayar' ? '✅ Telah dibayar' : 'Menunggu pengesahan') + '</em>' : ''}</span><b>${RM(x.j)}</b></label>`).join('');
+        const baris = it.map((x, k) => `<label class="itm${x.st ? ' sdh' : ''}${x.st === 'Menunggu' ? ' tg' : ''}"><input type="checkbox" class="itc" value="${k}"${x.st ? ' checked disabled' : ''}><span>${esc(nmI(x.n))}${x.st ? '<em>' + (x.st === 'Dibayar' ? '✅ Telah dibayar' : 'Menunggu pengesahan') + '</em>' : ''}</span><b>${RM(x.j)}</b></label>`).join('');
         const html = `<fieldset class="pbm"><legend>Pilihan bayaran</legend>
           ${pil('penuh', 'Bayar sepenuhnya', 'Jelaskan baki ' + RM(bk) + (banyak ? ' (' + ada.length + ' item)' : ''), 1)}
-          ${pil('sebahagian', 'Bayar sebahagian', 'Masukkan jumlah yang dibayar; baki boleh dijelaskan kemudian')}
-          ${banyak && ada.length > 1 ? pil('item', 'Bayar mengikut item', 'Tandakan ✅ item yang dibayar') : ''}</fieldset>
-          ${!banyak && b.program === 'Tahunan' && b.dibayar > 0 ? '<p class="nt">Pilihan mengikut item tidak tersedia kerana bil ini telah menerima bayaran sebahagian. Baki boleh dibayar sepenuhnya atau sebahagian.</p>' : ''}
-          <div id="pbS" hidden><label>Jumlah dibayar (RM)<input id="pbJ" type="number" min="1" max="${bk}" step="0.01" inputmode="decimal" placeholder="cth. 50.00"></label></div>
+          ${banyak && ada.length > 1 ? pil('item', 'Bayar mengikut item', it.some(x => x.ans) ? 'Tandakan ✅ item yang dibayar (ansuran boleh dibayar 2 kali)' : 'Tandakan ✅ item yang dibayar') : ''}</fieldset>
+          ${!banyak && b.program === 'Tahunan' && b.dibayar > 0 ? '<p class="nt">Pilihan mengikut item tidak tersedia bagi bil ini kerana bayaran terdahulu tidak direkod mengikut item. Sila jelaskan baki sepenuhnya.</p>' : ''}
           <div class="itp" id="pbI"${banyak ? '' : ' hidden'}><header><b id="pbH">Item yang dijelaskan</b><label class="psm" id="pbA" hidden><input type="checkbox" id="itAll"> Pilih semua</label></header><small>${esc(tajuk)}</small>${baris}</div>
           <div class="pbt"><span>Jumlah bayaran</span><b id="itJ">${RM(bk)}</b></div>`;
         form('Bayar Yuran — ' + esc(b.pelajar), [
           { t: 'note', l: 'Jumlah bil: <b>' + RM(b.jumlah) + '</b>' + (b.dibayar > 0 ? ' • Telah dibayar: <b>' + RM(b.dibayar) + '</b>' : '') + ' • Baki: <b>' + RM(bk) + '</b><br>Pindahan ke: <b>' + esc(bi.akaun ? bi.bank + ' • No. Akaun ' + bi.akaun : bi.asal) + '</b>' + (bi.akaun && bi.nama ? '<br>' + esc(bi.nama.toUpperCase()) : '') + (c.qr ? '<img src="' + esc(c.qr) + '" alt="DuitNow QR" style="max-width:200px;width:100%;margin-top:8px;border-radius:8px;display:block">' : '') },
           { t: 'html', l: html },
           { k: 'kaedah', l: 'Jenis bayaran', t: 'select', o: ['Pindahan Bank', ...(c.qr ? ['DuitNow QR'] : [])] },
-          { k: 'rujukan', l: 'No. rujukan transaksi', r: 1 },
-          { k: 'fail', l: 'Bukti (PDF/JPG/PNG, maks 3MB)', t: 'file', r: 1 }
+          { k: 'rujukan', l: 'No. rujukan transaksi (pilihan)' },
+          { k: 'fail', l: 'Bukti (pilihan — PDF/JPG/PNG, maks 3MB)', t: 'file' }
         ], async o => {
           const m = mod(), f = o.fail, q = { bilId: b.id, rujukan: o.rujukan, kaedah: o.kaedah };
-          if (m === 'sebahagian') {
-            const j = Math.round(+$('#pbJ').value * 100) / 100;
-            if (!(j >= 1)) throw new Error('Masukkan jumlah bayaran sebahagian (minimum RM1.00)');
-            if (j > bk + 0.001) throw new Error('Jumlah melebihi baki bil (' + RM(bk) + ')');
-            Object.assign(q, { mod: 'sebahagian', jumlah: j });
-          } else if (m === 'item') {
+          if (m === 'item') {
             const l = cb.filter(e => e.checked).map(e => it[+e.value].n);
             if (!l.length) throw new Error('Sila tandakan sekurang-kurangnya satu item yang dibayar');
             q.item = l;
           } else q.mod = 'penuh';
-          if (!f) throw new Error('Pilih fail bukti pembayaran');
-          if (f.size > 3e6) throw new Error('Saiz fail maksimum 3MB');
-          await call('pay.submit', Object.assign(q, { nama: f.name, mime: f.type, data: await b64(f) }));
-          toast('Bukti pembayaran dihantar');
+          if (f && f.size > 3e6) throw new Error('Saiz fail maksimum 3MB');
+          if (f) Object.assign(q, { nama: f.name, mime: f.type, data: await b64(f) });
+          await call('pay.submit', q);
+          toast('Maklumat bayaran dihantar — menunggu pengesahan');
           ld();
           return true;
         });
         const dl = $('#dlg'), cb = [...dl.querySelectorAll('.itc:not(:disabled)')], all = $('#itAll'), mod = () => (dl.querySelector('input[name=pb]:checked') || {}).value;
         const kira = () => {
           const m = mod(), t = cb.filter(e => e.checked);
-          $('#itJ').textContent = RM(m === 'penuh' ? bk : m === 'sebahagian' ? Math.min(bk, Math.max(0, +$('#pbJ').value || 0)) : t.length === cb.length ? bk : Math.min(bk, t.reduce((a, e) => a + (+it[+e.value].j || 0), 0)));
+          $('#itJ').textContent = RM(m === 'penuh' ? bk : t.length === cb.length ? bk : Math.min(bk, t.reduce((a, e) => a + (+it[+e.value].j || 0), 0)));
           if (all) all.checked = t.length === cb.length;
         };
         const tukar = () => {
           const m = mod();
-          $('#pbS').hidden = m !== 'sebahagian'; $('#pbI').hidden = m === 'sebahagian' || !banyak; $('#pbA').hidden = m !== 'item';
+          $('#pbI').hidden = !banyak; $('#pbA').hidden = m !== 'item';
           $('#pbH').textContent = m === 'item' ? 'Tandakan item yang dibayar' : 'Item yang dijelaskan';
           cb.forEach(e => { e.disabled = m !== 'item'; if (m === 'penuh') e.checked = true; else if (m === 'item' && !e.dataset.u) e.checked = false; e.dataset.u = m === 'item' ? 1 : ''; });
-          if (m === 'sebahagian') $('#pbJ').focus();
           kira();
         };
         dl.querySelectorAll('input[name=pb]').forEach(e => e.onchange = tukar);
-        cb.forEach(e => e.onchange = kira); $('#pbJ').oninput = kira;
+        cb.forEach(e => e.onchange = () => { // bayaran 2 memerlukan bayaran 1
+          const x = it[+e.value], pasangan = cb.find(c => { const y = it[+c.value]; return x.ans && y.ans && y.ans !== x.ans && y.asas === x.asas; });
+          if (pasangan) { if (x.ans === 2 && e.checked) pasangan.checked = true; if (x.ans === 1 && !e.checked) pasangan.checked = false; }
+          kira();
+        });
         if (all) all.onchange = () => { cb.forEach(e => { e.checked = all.checked; }); kira(); };
         tukar();
       };
@@ -2059,16 +2081,16 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       const kiraDj = (item, n) => Array.from({ length: n }, (_, i) => item.filter(x => x.d.includes(i + 1)).reduce((a, x) => a + (+x.j || 0), 0));
       ACT.yh = () => go(async () => {
         const th = +$('#fy').value || Y, g = await call('yrn.get', { tahun: th }), N = g.darjahMaks;
-        const baris = x => `<tr><td><input class="yn" value="${esc(x.n)}" maxlength="60" aria-label="Nama item"></td><td><input class="yj" type="number" min="0" step="0.01" value="${esc(x.j)}" aria-label="Harga"></td>${Array.from({ length: N }, (_, i) => `<td class="yc"><input type="checkbox" class="yd" data-d="${i + 1}"${x.d.includes(i + 1) ? ' checked' : ''} aria-label="Darjah ${i + 1}"></td>`).join('')}<td><button type="button" class="d yx" aria-label="Buang item">✕</button></td></tr>`;
+        const baris = x => `<tr><td><input class="yn" value="${esc(x.n)}" maxlength="60" aria-label="Nama item"></td><td><input class="yj" type="number" min="0" step="0.01" value="${esc(x.j)}" aria-label="Harga"></td><td><input class="ya" type="number" min="0" step="0.01" value="${x.a1 || ''}" placeholder="—" aria-label="Bayaran pertama (ansuran)"></td>${Array.from({ length: N }, (_, i) => `<td class="yc"><input type="checkbox" class="yd" data-d="${i + 1}"${x.d.includes(i + 1) ? ' checked' : ''} aria-label="Darjah ${i + 1}"></td>`).join('')}<td><button type="button" class="d yx" aria-label="Buang item">✕</button></td></tr>`;
         form('Tetapan Harga Yuran Tahunan', [
-          { t: 'note', l: 'Tetapkan nama, harga dan darjah bagi setiap item. <b>Jumlah yuran setiap darjah dikira secara automatik.</b> Perubahan terus dipaparkan kepada pentadbir, guru dan ibu bapa.' },
-          { t: 'html', l: `<div class="tw"><table class="yht"><thead><tr><th>Item</th><th>Harga (RM)</th>${Array.from({ length: N }, (_, i) => `<th class="yc">D${i + 1}</th>`).join('')}<th></th></tr></thead><tbody id="yhB">${g.item.map(baris).join('')}</tbody></table></div>
+          { t: 'note', l: 'Tetapkan nama, harga dan darjah bagi setiap item. <b>Jumlah yuran setiap darjah dikira secara automatik.</b> Isi <b>Bayaran 1</b> jika item boleh dibayar 2 kali; bayaran kedua = harga tolak Bayaran 1. Kosongkan jika tiada ansuran. Perubahan terus dipaparkan kepada pentadbir, guru dan ibu bapa.' },
+          { t: 'html', l: `<div class="tw"><table class="yht"><thead><tr><th>Item</th><th>Harga (RM)</th><th>Bayaran 1 (RM)</th>${Array.from({ length: N }, (_, i) => `<th class="yc">D${i + 1}</th>`).join('')}<th></th></tr></thead><tbody id="yhB">${g.item.map(baris).join('')}</tbody></table></div>
             <div class="bts" style="margin:8px 0"><button type="button" id="yhA">+ Tambah item</button><button type="button" id="yhL">Pulihkan harga asal</button></div>
             <div class="yhs" id="yhS"></div>
             <label>Bil yang sedia ada<select id="yhK"><option value="${th}">Kemas kini ${g.bolehUbah} bil Yuran Tahunan ${th} yang belum menerima sebarang bayaran</option><option value="">Jangan ubah, guna harga baharu untuk bil yang dijana selepas ini sahaja</option></select></label>
             <p class="nt">Bil yang telah dibayar (penuh atau sebahagian) atau sedang menunggu pengesahan <b>tidak diubah</b> supaya resit kekal tepat. Bil itu boleh disemak satu per satu melalui butang <b>Edit</b>.</p>` }
         ], async () => {
-          const item = [...$('#yhB').rows].map(t => ({ n: t.querySelector('.yn').value, j: t.querySelector('.yj').value, d: [...t.querySelectorAll('.yd:checked')].map(e => +e.dataset.d) }));
+          const item = [...$('#yhB').rows].map(t => ({ n: t.querySelector('.yn').value, j: t.querySelector('.yj').value, a1: t.querySelector('.ya').value || 0, d: [...t.querySelectorAll('.yd:checked')].map(e => +e.dataset.d) }));
           const x = await call('yrn.save', { item, kemaskini: $('#yhK').value });
           T.cfg = Object.assign({}, T.cfg, x.cfg); segarSemua();
           toast('Harga yuran disimpan' + (x.bil ? ' • ' + x.bil + ' bil dikemas kini' : '')); ld(); return true;
@@ -2111,12 +2133,13 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         { t: 'note', c: 'am', l: 'Padam bil <b>' + esc(tpm(b)) + '</b> bagi <b>' + esc(b.pelajar) + '</b> (' + RM(b.jumlah) + ')? Bil akan hilang daripada paparan pentadbir, guru dan ibu bapa. Tindakan ini <b>tidak boleh dibatalkan</b> dan dicatat dalam Audit.' },
         { k: 'sebab', l: 'Sebab pemadaman (cth. bil tersalah murid / berulang)', t: 'textarea', r: 1 }
       ], async o => { await call('bil.padam', { id: b.id, sebab: o.sebab }); toast('Bil dipadam'); segarSemua(); ld(); return true; }); };
+      const ans1 = b => { const x = (b.item || []).find(i => i.ans === 1 && !i.st); return x ? ' — ansuran pertama: ' + RM(x.j) : ''; };
       ACT.tn = d => {
         const b = r[d.i], bk = baki(b);
         form('Rekod Bayaran Tunai — ' + esc(b.pelajar), [
           { t: 'note', l: esc(tpm(b)) + ' • Jumlah bil: <b>' + RM(b.jumlah) + '</b>' + (b.dibayar > 0 ? ' • Telah dibayar: <b>' + RM(b.dibayar) + '</b>' : '') + ' • Baki: <b>' + RM(bk) + '</b>' },
           { t: 'note', l: AD ? 'Bayaran akan <b>terus disahkan</b> dan resit dijana.' : 'Rekod ini dihantar kepada <b>pentadbir untuk pengesahan</b>. Serahkan wang kepada pentadbir/bendahari. Ibu bapa akan dimaklumkan melalui e-mel.' },
-          { k: 'jumlah', l: 'Jumlah diterima (RM)', t: 'number', v: bk, r: 1 },
+          { k: 'jumlah', l: 'Jumlah diterima (RM)' + ans1(b), t: 'number', v: bk, r: 1 },
           { k: 'tarikh', l: 'Tarikh diterima', t: 'date', v: td(), r: 1 },
           { k: 'catatan', l: 'Catatan (pilihan)', t: 'textarea' }
         ], async o => {
@@ -2132,7 +2155,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         form('Tanda Sudah Bayar — ' + esc(b.pelajar), [
           { t: 'note', l: esc(tpm(b)) + ' • Jumlah bil: <b>' + RM(b.jumlah) + '</b>' + (b.dibayar > 0 ? ' • Telah dibayar: <b>' + RM(b.dibayar) + '</b>' : '') + ' • Baki: <b>' + RM(bk) + '</b>' },
           { t: 'note', c: 'ok', l: 'Untuk bayaran yang diterima <b>tanpa bukti dimuat naik oleh ibu bapa</b> (tunai, pindahan, cek dan lain-lain). Bayaran <b>terus disahkan</b>, resit sistem dijana dan ibu bapa dimaklumkan melalui e-mel.' },
-          { k: 'jumlah', l: 'Jumlah dibayar (RM) — kurangkan untuk bayaran sebahagian', t: 'number', v: bk, r: 1 },
+          { k: 'jumlah', l: 'Jumlah diterima (RM)' + ans1(b), t: 'number', v: bk, r: 1 },
           { k: 'kaedah', l: 'Kaedah bayaran', t: 'select', o: ['Tunai', 'Pindahan Bank', 'DuitNow QR', 'Cek', 'Lain-lain'], v: 'Tunai' },
           { k: 'tarikh', l: 'Tarikh bayaran', t: 'date', v: td(), r: 1 },
           { k: 'rujukan', l: 'No. rujukan / no. resit manual (pilihan)' },
@@ -2145,7 +2168,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
           const f = o.fail, q = { bilId: b.id, jumlah: j, kaedah: o.kaedah, tarikh: o.tarikh, rujukan: o.rujukan, catatan: o.catatan };
           if (f) { if (f.size > 3e6) throw new Error('Saiz resit maksimum 3MB'); Object.assign(q, { nama: f.name, mime: f.type, data: await b64(f) }); }
           const x = await call('pay.mark', q);
-          segarSemua(); toast((x.status === 'Sudah Bayar' ? 'Ditanda Sudah Bayar' : 'Bayaran sebahagian direkodkan') + ' • Resit ' + x.noResit + (f ? ' (resit dilampirkan)' : ''));
+          segarSemua(); toast((x.status === 'Sudah Bayar' ? 'Ditanda Sudah Bayar' : 'Bayaran direkodkan (masih ada baki)') + ' • Resit ' + x.noResit + (f ? ' (resit dilampirkan)' : ''));
           ld();
           return true;
         });
@@ -2206,7 +2229,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       let r = [];
       const ld = () => go(async () => {
         r = await D('pay.list', { status: $('#pf').value });
-        $('#po').innerHTML = tbl([['tarikh', 'Tarikh'], ['pembayar', 'Pembayar'], ['pelajar', 'Pelajar'], ['program', 'Program'], ['jumlah', 'Jumlah', x => RM(x.jumlah)], ['butiran', 'Perkara', x => x.item && x.item.length ? '<small><b>Item ditanda:</b><br>' + x.item.map(esc).join('<br>') + '</small>' : x.butiran && x.butiran.length ? '<small>' + x.butiran.map(k => esc(k[0]) + ' ' + RM(k[1])).join('<br>') + '</small>' : '-'], ['kaedah', 'Kaedah', x => esc(x.kaedah || '') + (x.direkodNama ? '<br><small>direkod: ' + esc(x.direkodNama) + '</small>' : '')], ['rujukan', 'Rujukan'], ['fail', 'Bukti', x => x.fail ? `<a href="${esc(x.fail)}" target="_blank">Buka</a>` : '-'], ['catatan', 'Catatan', x => esc(x.catatan || '')], ['status', 'Status', x => chip(x.status)]], r, (x, i) => x.status === 'Menunggu' ? `<button class="p" data-a="pl" data-i="${i}">Lulus</button><button class="d" data-a="pt" data-i="${i}">Tolak</button>` : x.status === 'Diluluskan' ? `<button data-a="rc" data-id="${x.id}">Resit</button>` : '');
+        $('#po').innerHTML = tbl([['tarikh', 'Tarikh'], ['pembayar', 'Pembayar'], ['pelajar', 'Pelajar'], ['program', 'Program'], ['jumlah', 'Jumlah', x => RM(x.jumlah)], ['butiran', 'Perkara', x => x.item && x.item.length ? '<small><b>Item ditanda:</b><br>' + x.item.map(nmI).map(esc).join('<br>') + '</small>' : x.butiran && x.butiran.length ? '<small>' + x.butiran.map(k => esc(k[0]) + ' ' + RM(k[1])).join('<br>') + '</small>' : '-'], ['kaedah', 'Kaedah', x => esc(x.kaedah || '') + (x.direkodNama ? '<br><small>direkod: ' + esc(x.direkodNama) + '</small>' : '')], ['rujukan', 'Rujukan'], ['fail', 'Bukti', x => x.fail ? `<a href="${esc(x.fail)}" target="_blank">Buka</a>` : '-'], ['catatan', 'Catatan', x => esc(x.catatan || '')], ['status', 'Status', x => chip(x.status)]], r, (x, i) => x.status === 'Menunggu' ? `<button class="p" data-a="pl" data-i="${i}">Lulus</button><button class="d" data-a="pt" data-i="${i}">Tolak</button>` : x.status === 'Diluluskan' ? `<button data-a="rc" data-id="${x.id}">Resit</button>` : '');
       });
       const dec = (l, lulus) => d => form((lulus ? 'Lulus' : 'Tolak'), [{ k: 'catatan', l: 'Catatan', t: 'textarea', r: !lulus }], async o => {
         await call('pay.decide', { id: r[d.i].id, lulus, catatan: o.catatan });
@@ -2585,7 +2608,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
     const fd = s => s ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(2, 4) : '';
     /* ===== SPBT: dua bahagian — Buku Teks dan Buku Aktiviti ===== */
     const sbTab = () => `<div class="an-tab sbtab" role="tablist">${[['teks', '📘 Buku Teks'], ['akt', '📝 Buku Aktiviti']].map(([k, l]) => { const on = (T.spTab || 'teks') === k; return `<button role="tab" data-a="spTab" data-t="${k}" class="${on ? 'on' : ''}" aria-selected="${on}">${l}</button>`; }).join('')}</div>`;
-    const BA_BAYAR = { ya: ['ok', '✔ Sudah bayar'], tunggu: ['wa', 'Menunggu pengesahan'], sebahagian: ['wa', 'Bayar sebahagian — semak'], belum: ['no', 'Belum bayar'], tiada: ['no', 'Tiada bil yuran'] };
+    const BA_BAYAR = { ya: ['ok', '✔ Sudah bayar'], tunggu: ['wa', 'Menunggu pengesahan'], sebahagian: ['wa', 'Ada baki — semak'], belum: ['no', 'Belum bayar'], tiada: ['no', 'Tiada bil yuran'] };
     const chipBa = k => { const v = BA_BAYAR[k] || BA_BAYAR.tiada; return `<span class="c ${v[0]}">${v[1]}</span>`; };
     async function bukuAktiviti(IB, AD, ED, kf, bk) {
       $('#main').innerHTML = `<div class="bar"><h2>SPBT — Buku Aktiviti</h2></div>${sbTab()}<p class="nt">${IB ? 'Senarai buku aktiviti yang telah diambil oleh anak anda. Paparan sahaja.' : ED ? 'Buku aktiviti hanya boleh diserahkan kepada murid yang <b>sudah membayar</b> yuran Buku Aktiviti.' + (AD ? '' : ' Anda mengurus murid <b>kelas anda sahaja</b>.') : 'Anda belum ditetapkan sebagai guru kelas. Sila hubungi pentadbir.'}</p>
